@@ -149,17 +149,20 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Logo Center */}
-          <div className="flex flex-col items-center cursor-pointer" onClick={() => onNavigate('home')}>
-            <span className="font-serif text-2xl sm:text-3xl font-bold text-dark tracking-[0.15em] uppercase">
+          <div 
+            className="flex flex-col items-center cursor-pointer text-center px-1 select-none" 
+            onClick={() => onNavigate('home')}
+          >
+            <span className="font-serif text-lg sm:text-2xl lg:text-3xl font-bold text-dark tracking-[0.08em] sm:tracking-[0.15em] uppercase whitespace-nowrap transition-all">
               YOUNES SARTORIAL
             </span>
-            <span className="text-[10px] tracking-[0.2em] uppercase text-accent font-bold -mt-0.5">
+            <span className="text-[8px] sm:text-[10px] tracking-[0.15em] sm:tracking-[0.2em] uppercase text-accent font-bold -mt-0.5 whitespace-nowrap">
               يونس سارتوريال • الفخامة الكلاسيكية
             </span>
           </div>
 
           {/* Right Action Icons */}
-          <div className="flex items-center space-x-2 sm:space-x-3.5 rtl:space-x-reverse">
+          <div className="flex items-center space-x-1.5 sm:space-x-3.5 rtl:space-x-reverse shrink-0">
             {/* Wishlist Button */}
             <button
               onClick={onOpenWishlist}
@@ -179,7 +182,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <motion.button
               whileTap={{ scale: 0.95 }}
               onClick={toggleCart}
-              className="relative flex items-center gap-2 py-2 px-3.5 rounded-full bg-dark text-white hover:bg-neutral-800 transition-colors shadow-sm cursor-pointer"
+              className="relative flex items-center gap-1.5 sm:gap-2 py-2 px-3 sm:px-3.5 rounded-full bg-dark text-white hover:bg-neutral-800 transition-colors shadow-sm cursor-pointer"
               aria-label="حقيبة التسوق"
             >
               <ShoppingBag className="w-4 h-4 text-brand-100" />
@@ -200,73 +203,150 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </nav>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Drawer Menu (Luxury Slide-over) */}
       <AnimatePresence>
         {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-brand-50 border-b border-brand-200 px-6 py-6 space-y-4 shadow-xl overflow-hidden text-right"
-          >
-            <div className="flex flex-col space-y-3 text-sm font-bold text-neutral-800">
-              <button
-                onClick={() => {
-                  onNavigate('home');
-                  setIsMobileMenuOpen(false);
-                }}
-                className="text-right py-3 border-b border-brand-200/50 hover:text-accent text-base"
-              >
-                الرئيسية
-              </button>
-              <button
-                onClick={() => {
-                  onNavigate('shop');
-                  setIsMobileMenuOpen(false);
-                }}
-                className="text-right py-3 border-b border-brand-200/50 hover:text-accent text-base"
-              >
-                جميع الملابس والأطقم
-              </button>
-              <button
-                onClick={() => {
-                  onNavigate('track');
-                  setIsMobileMenuOpen(false);
-                }}
-                className="text-right py-3 border-b border-brand-200/50 hover:text-accent text-base flex items-center justify-between"
-              >
-                <span>تتبع مسار شحنتك</span>
-                <Truck className="w-4 h-4 text-accent" />
-              </button>
-              <button
-                onClick={() => {
-                  onOpenPolicy('shipping');
-                  setIsMobileMenuOpen(false);
-                }}
-                className="text-right py-2 text-neutral-600 hover:text-dark text-xs"
-              >
-                سياسة التوصيل (69 ولاية)
-              </button>
-              <button
-                onClick={() => {
-                  onOpenPolicy('returns');
-                  setIsMobileMenuOpen(false);
-                }}
-                className="text-right py-2 text-neutral-600 hover:text-dark text-xs"
-              >
-                سياسة الاستبدال والإرجاع
-              </button>
-              <button
-                onClick={() => {
-                  onOpenPolicy('contact');
-                  setIsMobileMenuOpen(false);
-                }}
-                className="text-right py-2 text-neutral-600 hover:text-dark text-xs"
-              >
-                خدمة العملاء والكونسيرج
-              </button>
-            </div>
-          </motion.div>
+          <div className="fixed inset-0 z-50 overflow-hidden lg:hidden">
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="fixed inset-0 bg-dark/60 backdrop-blur-sm"
+            />
+
+            {/* Drawer */}
+            <motion.div
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', damping: 26, stiffness: 220 }}
+              className="fixed inset-y-0 right-0 max-w-xs w-full bg-[#FAF8F5] shadow-2xl flex flex-col justify-between p-6 overflow-y-auto text-right border-l border-brand-200"
+            >
+              <div className="space-y-6">
+                {/* Drawer Header */}
+                <div className="flex items-center justify-between pb-4 border-b border-brand-200">
+                  <div className="text-right">
+                    <span className="font-serif text-lg font-bold text-dark uppercase block">
+                      YOUNES SARTORIAL
+                    </span>
+                    <span className="text-[9px] text-accent font-bold uppercase tracking-wider block">
+                      الفخامة الكلاسيكية OLD MONEY
+                    </span>
+                  </div>
+                  <button
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="p-2 rounded-full hover:bg-brand-100 text-neutral-600 hover:text-dark transition-colors cursor-pointer"
+                    aria-label="إغلاق القائمة"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+
+                {/* Navigation Links */}
+                <div className="flex flex-col space-y-1 text-sm font-bold text-neutral-800">
+                  <button
+                    onClick={() => {
+                      onNavigate('home');
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className={`text-right py-3 px-3 rounded-xl transition-colors flex items-center justify-between cursor-pointer ${
+                      currentView === 'home' ? 'bg-brand-100 text-accent font-bold' : 'hover:bg-brand-100/50'
+                    }`}
+                  >
+                    <span>الرئيسية</span>
+                    <span className="text-xs text-neutral-400">Home</span>
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      onNavigate('shop');
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className={`text-right py-3 px-3 rounded-xl transition-colors flex items-center justify-between cursor-pointer ${
+                      currentView === 'shop' ? 'bg-brand-100 text-accent font-bold' : 'hover:bg-brand-100/50'
+                    }`}
+                  >
+                    <span>جميع الملابس والأطقم</span>
+                    <span className="text-xs text-neutral-400">Collection</span>
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      onNavigate('track');
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className={`text-right py-3 px-3 rounded-xl transition-colors flex items-center justify-between cursor-pointer ${
+                      currentView === 'track' ? 'bg-brand-100 text-accent font-bold' : 'hover:bg-brand-100/50'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <Truck className="w-4 h-4 text-accent" />
+                      <span>تتبع مسار شحنتك</span>
+                    </div>
+                    <span className="text-xs text-neutral-400">Track Order</span>
+                  </button>
+                </div>
+
+                {/* Policies & Assistance */}
+                <div className="pt-4 border-t border-brand-200/80 space-y-1">
+                  <span className="text-[10px] font-bold text-neutral-400 uppercase tracking-wider block px-3 mb-1">
+                    المساعدة والسياسات
+                  </span>
+                  <button
+                    onClick={() => {
+                      onOpenPolicy('shipping');
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className="w-full text-right py-2 px-3 rounded-lg text-xs text-neutral-600 hover:text-dark hover:bg-brand-100/50 transition-colors"
+                  >
+                    سياسة التوصيل (69 ولاية جزائرية)
+                  </button>
+                  <button
+                    onClick={() => {
+                      onOpenPolicy('returns');
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className="w-full text-right py-2 px-3 rounded-lg text-xs text-neutral-600 hover:text-dark hover:bg-brand-100/50 transition-colors"
+                  >
+                    سياسة الاستبدال السريع
+                  </button>
+                  <button
+                    onClick={() => {
+                      onOpenPolicy('faq');
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className="w-full text-right py-2 px-3 rounded-lg text-xs text-neutral-600 hover:text-dark hover:bg-brand-100/50 transition-colors"
+                  >
+                    الأسئلة الشائعة
+                  </button>
+                  <button
+                    onClick={() => {
+                      onOpenPolicy('contact');
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className="w-full text-right py-2 px-3 rounded-lg text-xs text-neutral-600 hover:text-dark hover:bg-brand-100/50 transition-colors"
+                  >
+                    خدمة العملاء والكونسيرج
+                  </button>
+                </div>
+              </div>
+
+              {/* Drawer Footer Contact */}
+              <div className="pt-6 border-t border-brand-200 space-y-3">
+                <a
+                  href="tel:0657533005"
+                  className="w-full py-3 px-4 bg-dark text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 hover:bg-neutral-800 transition-colors"
+                >
+                  <span>اتصل بنا مباشرة: 0657533005</span>
+                </a>
+                <div className="text-center text-[10px] text-neutral-400">
+                  <span>الدفع عند الاستلام • التوصيل لباب منزلك</span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
         )}
       </AnimatePresence>
     </header>

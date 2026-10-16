@@ -9,6 +9,7 @@ import { ProductProvider } from './context/ProductContext';
 import { CurrencyProvider } from './context/CurrencyContext';
 
 import { Navbar, type ViewMode } from './components/common/Navbar';
+import { MobileBottomBar } from './components/common/MobileBottomBar';
 import { Footer } from './components/common/Footer';
 import { PageTransition } from './components/common/PageTransition';
 import { QuickViewModal } from './components/product/QuickViewModal';
@@ -148,19 +149,28 @@ export function AppContent() {
         target="_blank"
         rel="noopener noreferrer"
         title="محادثة واتساب مباشرة"
-        className="fixed bottom-6 right-6 z-50 p-3.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center group flex-row-reverse"
+        className="fixed bottom-18 sm:bottom-6 right-4 sm:right-6 z-30 p-3 sm:p-3.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center group flex-row-reverse"
       >
-        <MessageCircle className="w-6 h-6 shrink-0" />
+        <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
         <span className="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-500 ease-in-out group-hover:ml-2 text-xs font-bold">
           تواصل عبر واتساب
         </span>
       </a>
 
-      {/* Footer */}
-      <Footer 
+      {/* Mobile Bottom Navigation Bar */}
+      <MobileBottomBar
+        currentView={currentView}
         onNavigate={handleNavigate}
-        onOpenPolicy={(policy) => setActivePolicy(policy)}
+        onOpenWishlist={() => setIsWishlistOpen(true)}
       />
+
+      {/* Footer (with bottom padding for mobile bar) */}
+      <div className="pb-16 lg:pb-0">
+        <Footer 
+          onNavigate={handleNavigate}
+          onOpenPolicy={(policy) => setActivePolicy(policy)}
+        />
+      </div>
     </div>
   );
 }

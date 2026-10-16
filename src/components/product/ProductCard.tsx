@@ -65,31 +65,31 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
           />
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-brand-100/70 via-brand-50 to-brand-100/50 p-6 text-center select-none">
-            <div className="w-16 h-16 rounded-full bg-white/90 border border-brand-300 shadow-sm flex items-center justify-center mb-3">
-              <span className="font-serif text-xl font-bold text-accent tracking-wider">ي</span>
+          <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-brand-100/70 via-brand-50 to-brand-100/50 p-4 sm:p-6 text-center select-none">
+            <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-full bg-white/90 border border-brand-300 shadow-sm flex items-center justify-center mb-2 sm:mb-3">
+              <span className="font-serif text-lg sm:text-xl font-bold text-accent tracking-wider">ي</span>
             </div>
-            <p className="font-serif text-xs font-bold text-dark line-clamp-2 px-2">{product.name}</p>
-            <span className="text-[10px] text-neutral-400 font-bold mt-1.5">
+            <p className="font-serif text-[11px] sm:text-xs font-bold text-dark line-clamp-2 px-1">{product.name}</p>
+            <span className="text-[9px] sm:text-[10px] text-neutral-400 font-bold mt-1">
               متجر يونس
             </span>
           </div>
         )}
 
         {/* Badges */}
-        <div className="absolute top-3 right-3 flex flex-col gap-1.5 z-10 pointer-events-none">
+        <div className="absolute top-2 right-2 sm:top-3 sm:right-3 flex flex-col gap-1 z-10 pointer-events-none">
           {product.isNew && (
-            <span className="px-2.5 py-1 bg-dark text-white text-[10px] font-bold uppercase tracking-wider rounded-full flex items-center gap-1 shadow-sm">
-              <Sparkles className="w-3 h-3 text-accent" /> {t('badgeNew')}
+            <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 bg-dark text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-wider rounded-full flex items-center gap-1 shadow-sm">
+              <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-accent" /> {t('badgeNew')}
             </span>
           )}
           {product.isBestSeller && (
-            <span className="px-2.5 py-1 bg-accent text-dark text-[10px] font-bold uppercase tracking-wider rounded-full shadow-sm">
+            <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 bg-accent text-dark text-[9px] sm:text-[10px] font-bold uppercase tracking-wider rounded-full shadow-sm">
               {t('badgeBestSeller')}
             </span>
           )}
           {product.isSale && (
-            <span className="px-2.5 py-1 bg-rose-700 text-white text-[10px] font-bold uppercase tracking-wider rounded-full shadow-sm">
+            <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 bg-rose-700 text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-wider rounded-full shadow-sm">
               {t('badgeSale')}
             </span>
           )}
@@ -99,14 +99,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <motion.button
           whileTap={{ scale: 0.85 }}
           onClick={handleWishlistClick}
-          className={`absolute top-3 left-3 z-10 p-2.5 rounded-full backdrop-blur-md transition-colors shadow-sm cursor-pointer ${
+          className={`absolute top-2 left-2 sm:top-3 sm:left-3 z-10 p-2 sm:p-2.5 rounded-full backdrop-blur-md transition-colors shadow-sm cursor-pointer ${
             isLiked
               ? 'bg-rose-500 text-white'
-              : 'bg-white/80 text-dark hover:bg-white hover:text-rose-500'
+              : 'bg-white/85 text-dark hover:bg-white hover:text-rose-500'
           }`}
           aria-label="حفظ في المفضلة"
         >
-          <Heart className={`w-4 h-4 ${isLiked ? 'fill-current' : ''}`} />
+          <Heart className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${isLiked ? 'fill-current' : ''}`} />
         </motion.button>
 
         {/* Quick View Button (Desktop only) */}
@@ -124,29 +124,28 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       </div>
 
       {/* Product Content Details */}
-      <div className="p-3.5 sm:p-4 flex flex-col flex-1 justify-between bg-white text-right">
+      <div className="p-3 sm:p-4 flex flex-col flex-1 justify-between bg-white text-right">
         <div>
-          <div className="flex items-center justify-between text-[11px] sm:text-xs text-neutral-500 mb-1">
-            <span className="font-bold text-accent">{product.categoryLabel}</span>
-            <div className="flex items-center gap-1 text-amber-600 font-bold text-[11px]">
-              <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+          <div className="flex items-center justify-between text-[10px] sm:text-xs text-neutral-500 mb-1">
+            <span className="font-bold text-accent truncate max-w-[65%]">{product.categoryLabel}</span>
+            <div className="flex items-center gap-0.5 sm:gap-1 text-amber-600 font-bold text-[10px] sm:text-[11px] shrink-0">
+              <Star className="w-2.5 h-2.5 sm:w-3 sm:h-3 fill-amber-400 text-amber-400" />
               <span>{product.rating}</span>
-              <span className="text-neutral-400 font-normal">({product.reviewCount})</span>
             </div>
           </div>
 
-          <h3 className="font-serif text-base sm:text-lg font-bold text-dark line-clamp-1 group-hover:text-accent transition-colors">
+          <h3 className="font-serif text-sm sm:text-base lg:text-lg font-bold text-dark line-clamp-1 group-hover:text-accent transition-colors leading-snug">
             {product.name}
           </h3>
-          <p className="text-[11px] sm:text-xs text-neutral-500 line-clamp-1 mt-0.5">{product.subtitle}</p>
+          <p className="text-[10px] sm:text-xs text-neutral-500 line-clamp-1 mt-0.5">{product.subtitle}</p>
         </div>
 
-        <div className="mt-3 pt-3 border-t border-brand-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div className="mt-2.5 sm:mt-3 pt-2 sm:pt-3 border-t border-brand-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           {/* Price */}
-          <div className="flex items-baseline gap-2">
-            <span className="font-bold text-sm sm:text-base text-dark font-serif">{formatPrice(product.price)}</span>
+          <div className="flex items-baseline gap-1.5 flex-wrap">
+            <span className="font-bold text-xs sm:text-sm lg:text-base text-dark font-serif">{formatPrice(product.price)}</span>
             {product.originalPrice && (
-              <span className="text-[10px] sm:text-[11px] text-neutral-400 line-through font-serif">
+              <span className="text-[9px] sm:text-[11px] text-neutral-400 line-through font-serif">
                 {formatPrice(product.originalPrice)}
               </span>
             )}
@@ -156,10 +155,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <motion.button
             whileTap={{ scale: 0.94 }}
             onClick={handleQuickAdd}
-            className="w-full sm:w-auto py-2 px-3 sm:px-3.5 bg-dark hover:bg-neutral-800 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer shrink-0"
+            className="w-full sm:w-auto py-1.5 sm:py-2 px-2.5 sm:px-3.5 bg-dark hover:bg-neutral-800 text-white rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-all cursor-pointer shrink-0"
             title="إضافة سريعة للحقيبة"
           >
-            <ShoppingBag className="w-3.5 h-3.5 text-accent" />
+            <ShoppingBag className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-accent" />
             <span>{t('addToBag')}</span>
           </motion.button>
         </div>

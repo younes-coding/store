@@ -264,18 +264,18 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
           {/* Quantity & Actions */}
           <div className="space-y-3 pt-4">
-            <div className="flex gap-4">
-              <div className="flex items-center border border-brand-200 rounded-xl bg-brand-50 px-3">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+              <div className="flex items-center justify-between sm:justify-start border border-brand-200 rounded-xl bg-brand-50 px-3 py-1 sm:py-0">
                 <button
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="text-neutral-500 hover:text-dark p-2 font-bold cursor-pointer"
+                  className="text-neutral-500 hover:text-dark p-2 font-bold cursor-pointer text-sm"
                 >
                   -
                 </button>
                 <span className="w-8 text-center text-xs font-bold text-dark">{quantity}</span>
                 <button
                   onClick={() => setQuantity(quantity + 1)}
-                  className="text-neutral-500 hover:text-dark p-2 font-bold cursor-pointer"
+                  className="text-neutral-500 hover:text-dark p-2 font-bold cursor-pointer text-sm"
                 >
                   +
                 </button>
@@ -283,7 +283,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
               <button
                 onClick={handleAddToCart}
-                className="flex-1 py-4 bg-dark hover:bg-neutral-800 text-white rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-3 shadow-luxury transition-all group cursor-pointer"
+                className="flex-1 py-3.5 sm:py-4 bg-dark hover:bg-neutral-800 text-white rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2.5 sm:gap-3 shadow-luxury transition-all group cursor-pointer"
               >
                 <ShoppingBag className="w-4 h-4 text-accent group-hover:scale-110 transition-transform" />
                 <span>إضافة لحقيبة التسوق — {formatPrice(product.price * quantity)}</span>
@@ -301,12 +301,12 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           </div>
 
           {/* Trust value props */}
-          <div className="grid grid-cols-2 gap-3 py-4 border-y border-brand-200/80 text-xs text-neutral-700 font-bold">
-            <div className="flex items-center gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:gap-3 py-4 border-y border-brand-200/80 text-[11px] sm:text-xs text-neutral-700 font-bold">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <Truck className="w-4 h-4 text-accent shrink-0" />
-              <span>توصيل لكافة الـ 69 ولاية مع المعاينة</span>
+              <span>توصيل لـ 69 ولاية مع المعاينة</span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <RotateCcw className="w-4 h-4 text-accent shrink-0" />
               <span>ضمان استبدال المقاس مجاناً</span>
             </div>
@@ -324,15 +324,15 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
       {/* Related Products Grid */}
       {relatedProducts.length > 0 && (
-        <div className="space-y-8 pt-16 border-t border-brand-200 mt-16">
+        <div className="space-y-6 sm:space-y-8 pt-12 sm:pt-16 border-t border-brand-200 mt-12 sm:mt-16">
           <div className="text-right">
             <span className="text-xs font-bold uppercase tracking-wider text-accent">مختارات متناسقة</span>
-            <h2 className="font-serif text-3xl font-bold text-dark">
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-dark">
               قطع تكمل أناقتك الكلاسيكية
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
             {relatedProducts.map(rel => (
               <ProductCard
                 key={rel.id}
@@ -344,6 +344,21 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           </div>
         </div>
       )}
+
+      {/* Sticky Bottom Quick Add Bar for Mobile */}
+      <div className="fixed bottom-13 inset-x-0 z-30 lg:hidden bg-white/95 backdrop-blur-xl border-t border-brand-200/90 p-2.5 sm:p-3 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3">
+        <div className="text-right pr-1">
+          <span className="text-[10px] text-neutral-400 block font-medium">السعر</span>
+          <span className="font-serif text-sm sm:text-base font-bold text-dark">{formatPrice(product.price * quantity)}</span>
+        </div>
+        <button
+          onClick={handleAddToCart}
+          className="flex-1 py-2.5 sm:py-3 bg-dark hover:bg-neutral-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-all"
+        >
+          <ShoppingBag className="w-3.5 h-3.5 text-accent" />
+          <span>إضافة سريعة للحقيبة</span>
+        </button>
+      </div>
     </div>
   );
 };

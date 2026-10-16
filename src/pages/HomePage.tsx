@@ -126,7 +126,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.1 }}
-                className="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold text-dark tracking-tight leading-[1.15]"
+                className="font-serif text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-dark tracking-tight leading-[1.2] sm:leading-[1.15]"
               >
                 {heroTitleLine1Text} <br />
                 <span className="text-accent font-serif">{heroTitleLine2Text}</span>
@@ -136,7 +136,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.2 }}
-                className="text-base sm:text-lg text-neutral-600 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal"
+                className="text-sm sm:text-base lg:text-lg text-neutral-600 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal"
               >
                 {heroDescText}
               </motion.p>
@@ -145,11 +145,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.3 }}
-                className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2"
+                className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2 w-full sm:w-auto"
               >
                 <button
                   onClick={() => onNavigateToShop()}
-                  className="w-full sm:w-auto px-8 py-4 bg-dark hover:bg-neutral-800 text-white rounded-full font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-3 shadow-luxury group transition-all duration-300 cursor-pointer"
+                  className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 bg-dark hover:bg-neutral-800 text-white rounded-full font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2.5 sm:gap-3 shadow-luxury group transition-all duration-300 cursor-pointer"
                 >
                   <span>{t('heroCtaExplore')}</span>
                   <ArrowRight className="w-4 h-4 text-accent group-hover:-translate-x-1 transition-transform rotate-180" />
@@ -157,7 +157,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                 <button
                   onClick={() => onNavigateToShop('shirts')}
-                  className="w-full sm:w-auto px-8 py-4 bg-white hover:bg-brand-100 text-dark border border-brand-200 rounded-full font-bold text-xs uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
+                  className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 bg-white hover:bg-brand-100 text-dark border border-brand-200 rounded-full font-bold text-xs uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
                 >
                   {t('heroCtaClothing')}
                 </button>
@@ -168,19 +168,19 @@ export const HomePage: React.FC<HomePageProps> = ({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.4 }}
-                className="grid grid-cols-3 gap-6 pt-8 border-t border-brand-200/80 max-w-md mx-auto lg:mx-0"
+                className="grid grid-cols-3 gap-2 sm:gap-6 pt-6 sm:pt-8 border-t border-brand-200/80 max-w-md mx-auto lg:mx-0"
               >
                 <div>
-                  <span className="block font-serif text-2xl sm:text-3xl font-bold text-dark">100%</span>
-                  <span className="text-xs text-neutral-500 font-semibold">{t('heroStatFiber')}</span>
+                  <span className="block font-serif text-lg sm:text-2xl lg:text-3xl font-bold text-dark">100%</span>
+                  <span className="text-[10px] sm:text-xs text-neutral-500 font-semibold">{t('heroStatFiber')}</span>
                 </div>
                 <div>
-                  <span className="block font-serif text-2xl sm:text-3xl font-bold text-dark">4.9★</span>
-                  <span className="text-xs text-neutral-500 font-semibold">{t('heroStatRating')}</span>
+                  <span className="block font-serif text-lg sm:text-2xl lg:text-3xl font-bold text-dark">4.9★</span>
+                  <span className="text-[10px] sm:text-xs text-neutral-500 font-semibold">{t('heroStatRating')}</span>
                 </div>
                 <div>
-                  <span className="block font-serif text-2xl sm:text-3xl font-bold text-dark">تلمسان، الجزائر</span>
-                  <span className="text-xs text-neutral-500 font-semibold">المقر الرئيسي </span>
+                  <span className="block font-serif text-sm sm:text-xl lg:text-2xl font-bold text-dark truncate">تلمسان</span>
+                  <span className="text-[10px] sm:text-xs text-neutral-500 font-semibold">المقر الرئيسي</span>
                 </div>
               </motion.div>
             </div>
@@ -274,7 +274,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {dynamicCategories.map((catRaw) => {
             const cat = getLocalizedCategory(catRaw, language);
             const dynamicCategoryProduct = products.find(p => p.category === cat.id && p.images && p.images.length > 0);
@@ -283,10 +283,10 @@ export const HomePage: React.FC<HomePageProps> = ({
             return (
               <motion.div
                 key={cat.id}
-                whileHover={{ y: -8 }}
+                whileHover={{ y: -6 }}
                 transition={{ duration: 0.3 }}
                 onClick={() => onNavigateToShop(cat.id)}
-                className="group relative h-96 rounded-3xl overflow-hidden shadow-sm hover:shadow-floating cursor-pointer border border-brand-200/60 bg-[#15191E]"
+                className="group relative h-64 sm:h-96 rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-floating cursor-pointer border border-brand-200/60 bg-[#15191E]"
               >
                 {displayImage ? (
                   <img
@@ -295,34 +295,34 @@ export const HomePage: React.FC<HomePageProps> = ({
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                 ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#1E252D] to-[#12161A]">
-                    <div className="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-3">
-                      <span className="font-serif text-2xl font-bold text-accent">ي</span>
+                  <div className="w-full h-full flex flex-col items-center justify-center p-4 sm:p-6 text-center bg-gradient-to-b from-[#1E252D] to-[#12161A]">
+                    <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-2 sm:mb-3">
+                      <span className="font-serif text-xl sm:text-2xl font-bold text-accent">ي</span>
                     </div>
-                    <span className="text-xs text-accent font-bold">
+                    <span className="text-[11px] sm:text-xs text-accent font-bold">
                       قسم كلاسيكي
                     </span>
                   </div>
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/40 to-transparent" />
 
-                <div className="absolute inset-0 p-6 flex flex-col justify-between text-white text-right">
+                <div className="absolute inset-0 p-3.5 sm:p-6 flex flex-col justify-between text-white text-right">
                   <div className="flex justify-start">
-                    <span className="px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-bold text-white">
+                    <span className="px-2.5 sm:px-3 py-0.5 sm:py-1 bg-white/20 backdrop-blur-md rounded-full text-[10px] sm:text-xs font-bold text-white">
                       {products.filter(p => p.category === cat.id).length || cat.count} {t('itemsCount')}
                     </span>
                   </div>
 
-                  <div className="space-y-2">
-                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-white group-hover:text-accent transition-colors">
+                  <div className="space-y-1 sm:space-y-2">
+                    <h3 className="font-serif text-base sm:text-2xl font-bold text-white group-hover:text-accent transition-colors">
                       {cat.label}
                     </h3>
-                    <p className="text-xs text-neutral-300 font-normal line-clamp-2 leading-relaxed">
+                    <p className="hidden sm:block text-xs text-neutral-300 font-normal line-clamp-2 leading-relaxed">
                       {cat.description}
                     </p>
-                    <div className="pt-2 flex items-center text-xs font-bold text-accent gap-2 group-hover:-translate-x-1 transition-transform">
-                      <span>{language === 'ar' ? `استكشف تشكيلة ال${cat.label}` : `Explore ${cat.label}`}</span>
-                      <ArrowRight className="w-3.5 h-3.5 rotate-180" />
+                    <div className="pt-1 sm:pt-2 flex items-center text-[11px] sm:text-xs font-bold text-accent gap-1.5 sm:gap-2 group-hover:-translate-x-1 transition-transform">
+                      <span>{language === 'ar' ? `استكشف التشكيلة` : `Explore`}</span>
+                      <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 rotate-180" />
                     </div>
                   </div>
                 </div>
@@ -333,18 +333,18 @@ export const HomePage: React.FC<HomePageProps> = ({
       </AnimatedSection>
 
       {/* Featured / New Arrivals Section */}
-      <AnimatedSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div className="text-center space-y-3">
+      <AnimatedSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
+        <div className="text-center space-y-2 sm:space-y-3">
           <span className="text-xs font-bold uppercase tracking-wider text-accent">مختارات النخبة</span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-dark">
+          <h2 className="font-serif text-2xl sm:text-4xl font-bold text-dark">
             أحدث القطع والتشكيلات الواصلة
           </h2>
-          <p className="text-sm text-neutral-600 max-w-xl mx-auto">
+          <p className="text-xs sm:text-sm text-neutral-600 max-w-xl mx-auto px-2">
             استكشف تشكيلتنا الفاخرة المنتقاة بعناية من البدلات المفصلة، أحذية اللوفر الجلدية، ساعات اليد الكلاسيكية، ونظارات التورتويس الإيطالية.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
           {featuredProducts.map((product: Product) => (
             <ProductCard
               key={product.id}
@@ -355,10 +355,10 @@ export const HomePage: React.FC<HomePageProps> = ({
           ))}
         </div>
 
-        <div className="text-center pt-4">
+        <div className="text-center pt-2 sm:pt-4">
           <button
             onClick={() => onNavigateToShop()}
-            className="px-8 py-4 bg-dark hover:bg-neutral-800 text-white rounded-full font-bold text-xs uppercase tracking-wider inline-flex items-center gap-3 shadow-luxury transition-all cursor-pointer"
+            className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 bg-dark hover:bg-neutral-800 text-white rounded-full font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2.5 sm:gap-3 shadow-luxury transition-all cursor-pointer"
           >
             <span>تصفح كامل المعروضات ({products.length} قطعة فاخرة)</span>
             <ArrowRight className="w-4 h-4 text-accent rotate-180" />
@@ -368,22 +368,22 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* Heritage Brand Highlight Banner */}
       <AnimatedSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative rounded-[2.5rem] overflow-hidden bg-dark text-white shadow-2xl border border-neutral-800 grid grid-cols-1 lg:grid-cols-12 items-center">
-          <div className="p-8 sm:p-12 lg:p-16 lg:col-span-7 space-y-6 z-10 text-right">
-            <span className="px-3.5 py-1.5 rounded-full bg-accent/20 border border-accent/40 text-accent text-xs font-bold inline-block">
+        <div className="relative rounded-2xl sm:rounded-[2.5rem] overflow-hidden bg-dark text-white shadow-2xl border border-neutral-800 grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div className="p-6 sm:p-12 lg:p-16 lg:col-span-7 space-y-4 sm:space-y-6 z-10 text-right">
+            <span className="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-accent/20 border border-accent/40 text-accent text-xs font-bold inline-block">
               {heritageTag}
             </span>
-            <h2 className="font-serif text-4xl sm:text-5xl font-bold text-white leading-tight">
+            <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
               {heritageTitle} <br />
               <span className="text-accent">{heritageSubtitle}</span>
             </h2>
-            <p className="text-sm text-neutral-300 font-light leading-relaxed max-w-lg">
+            <p className="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed max-w-lg">
               {heritageText}
             </p>
             <div className="pt-2">
               <button
                 onClick={() => onNavigateToShop()}
-                className="px-8 py-4 bg-accent hover:bg-accent-hover text-dark font-bold rounded-full text-xs uppercase tracking-wider inline-flex items-center gap-2 shadow-lg transition-colors cursor-pointer"
+                className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 bg-accent hover:bg-accent-hover text-dark font-bold rounded-full text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 shadow-lg transition-colors cursor-pointer"
               >
                 <span>استكشف التشكيلة الكاملة</span>
                 <ArrowRight className="w-4 h-4 rotate-180" />
@@ -391,7 +391,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
           </div>
 
-          <div className="lg:col-span-5 h-80 lg:h-full min-h-[300px] relative bg-gradient-to-br from-[#1d2229] to-[#0d1013] flex items-center justify-center p-8 text-center">
+          <div className="lg:col-span-5 h-64 sm:h-80 lg:h-full min-h-[240px] sm:min-h-[300px] relative bg-gradient-to-br from-[#1d2229] to-[#0d1013] flex items-center justify-center p-6 sm:p-8 text-center">
             {heritageImg ? (
               <>
                 <img
@@ -403,10 +403,10 @@ export const HomePage: React.FC<HomePageProps> = ({
               </>
             ) : (
               <div className="space-y-4">
-                <div className="w-20 h-20 rounded-full border border-accent/50 mx-auto flex items-center justify-center bg-white/5">
-                  <span className="font-serif text-3xl font-bold text-accent">ي</span>
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-accent/50 mx-auto flex items-center justify-center bg-white/5">
+                  <span className="font-serif text-2xl sm:text-3xl font-bold text-accent">ي</span>
                 </div>
-                <h4 className="font-serif text-xl font-bold text-white">يونس سارتوريال — المقر الرئيسي (تلمسان، الجزائر)</h4>
+                <h4 className="font-serif text-lg sm:text-xl font-bold text-white">يونس سارتوريال — المقر الرئيسي (تلمسان، الجزائر)</h4>
                 <p className="text-xs text-neutral-400 max-w-xs mx-auto">
                   الفخامة الكلاسيكية الهادئة Old Money
                 </p>
@@ -418,32 +418,32 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* Brand Values */}
       <AnimatedSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 py-12 px-8 rounded-3xl bg-white border border-brand-200 shadow-sm text-center">
-          <div className="space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-brand-100 flex items-center justify-center mx-auto text-accent">
-              <Compass className="w-6 h-6" />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 py-8 sm:py-12 px-6 sm:px-8 rounded-2xl sm:rounded-3xl bg-white border border-brand-200 shadow-sm text-center">
+          <div className="space-y-2 sm:space-y-3">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-brand-100 flex items-center justify-center mx-auto text-accent">
+              <Compass className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <h3 className="font-serif text-xl font-bold text-dark">حياكة كلاسيكية إنجليزية رفيعة</h3>
+            <h3 className="font-serif text-lg sm:text-xl font-bold text-dark">حياكة كلاسيكية إنجليزية رفيعة</h3>
             <p className="text-xs text-neutral-500 leading-relaxed">
               كل قطعة تتبع أدق معايير الأناقة الكلاسيكية بالأكتاف الطبيعية المريحة، والكسرات الأمامية المنسابة، والأزرار الطبيعية الفاخرة.
             </p>
           </div>
 
-          <div className="space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-brand-100 flex items-center justify-center mx-auto text-accent">
-              <ShieldCheck className="w-6 h-6" />
+          <div className="space-y-2 sm:space-y-3">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-brand-100 flex items-center justify-center mx-auto text-accent">
+              <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <h3 className="font-serif text-xl font-bold text-dark">أقمشة وألياف نبيلة نقية 100%</h3>
+            <h3 className="font-serif text-lg sm:text-xl font-bold text-dark">أقمشة وألياف نبيلة نقية 100%</h3>
             <p className="text-xs text-neutral-500 leading-relaxed">
               منتقاة من أرقى معامل الصوف البكر الإيطالي، ومزارع الكشمير المنغولي النقي، وحقول القطن المصري جيزة 87 طويل التيلة.
             </p>
           </div>
 
-          <div className="space-y-3">
-            <div className="w-12 h-12 rounded-2xl bg-brand-100 flex items-center justify-center mx-auto text-accent">
-              <Award className="w-6 h-6" />
+          <div className="space-y-2 sm:space-y-3">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-brand-100 flex items-center justify-center mx-auto text-accent">
+              <Award className="w-5 h-5 sm:w-6 sm:h-6" />
             </div>
-            <h3 className="font-serif text-xl font-bold text-dark">قطع تتوارثها الأجيال</h3>
+            <h3 className="font-serif text-lg sm:text-xl font-bold text-dark">قطع تتوارثها الأجيال</h3>
             <p className="text-xs text-neutral-500 leading-relaxed">
               أزياء وتحف صُممت لتزداد عراقة وجمالاً مع مرور السنوات، محتفظة بأناقتها ووقارها عبر الأجيال.
             </p>
@@ -452,31 +452,31 @@ export const HomePage: React.FC<HomePageProps> = ({
       </AnimatedSection>
 
       {/* Editorial Testimonials */}
-      <AnimatedSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <AnimatedSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
         <div className="text-center space-y-2">
           <span className="text-xs font-bold uppercase tracking-wider text-accent">آراء وتجارب النخبة</span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-dark">
+          <h2 className="font-serif text-2xl sm:text-4xl font-bold text-dark">
             أصداء عملاء YOUNES SARTORIAL في الجزائر
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
           {TESTIMONIALS.map((testimonial, idx) => (
             <div
               key={idx}
-              className="p-8 rounded-3xl bg-brand-50 border border-brand-200 flex flex-col justify-between space-y-6 shadow-sm text-right"
+              className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-brand-50 border border-brand-200 flex flex-col justify-between space-y-4 sm:space-y-6 shadow-sm text-right"
             >
-              <p className="text-sm text-neutral-700 leading-relaxed">
+              <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
                 "{testimonial.quoteAr || testimonial.quote || testimonial.comment}"
               </p>
 
-              <div className="flex items-center gap-4 pt-4 border-t border-brand-200">
-                <div className="w-12 h-12 rounded-full bg-dark text-accent flex items-center justify-center font-serif text-sm font-bold border-2 border-accent shrink-0">
+              <div className="flex items-center gap-3 sm:gap-4 pt-3 sm:pt-4 border-t border-brand-200">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-dark text-accent flex items-center justify-center font-serif text-xs sm:text-sm font-bold border-2 border-accent shrink-0">
                   {testimonial.author ? testimonial.author.charAt(0) : 'ي'}
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-dark">{testimonial.author || testimonial.name}</h4>
-                  <span className="text-xs text-neutral-500">{testimonial.location}</span>
+                  <h4 className="text-xs sm:text-sm font-bold text-dark">{testimonial.author || testimonial.name}</h4>
+                  <span className="text-[11px] sm:text-xs text-neutral-500">{testimonial.location}</span>
                 </div>
               </div>
             </div>

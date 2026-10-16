@@ -193,7 +193,7 @@ export const OrderTrackingPage: React.FC<{
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="أدخل رقم الهاتف المسجل في طلبك (مثال: 0657533005)..."
-              className="w-full pr-11 pl-4 py-3.5 text-xs bg-brand-50 border border-brand-200 rounded-2xl focus:outline-none focus:border-accent text-dark font-medium text-right font-mono"
+              className="w-full pr-11 pl-4 py-3.5 text-base sm:text-xs bg-brand-50 border border-brand-200 rounded-2xl focus:outline-none focus:border-accent text-dark font-medium text-right font-mono"
             />
           </div>
           <button

@@ -366,7 +366,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigateToShop, on
                     value={formData.fullName}
                     onChange={handleInputChange}
                     placeholder="مثال: يونس محمد"
-                    className="w-full px-4 py-3 text-xs bg-brand-50 border border-brand-200 rounded-xl focus:outline-none focus:border-accent text-dark font-medium"
+                    className="w-full px-4 py-3 text-base sm:text-xs bg-brand-50 border border-brand-200 rounded-xl focus:outline-none focus:border-accent text-dark font-medium"
                   />
                 </div>
 
@@ -381,14 +381,14 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigateToShop, on
                     value={formData.phone}
                     onChange={handleInputChange}
                     placeholder="05 / 06 / 07 XX XX XX XX"
-                    className="w-full px-4 py-3 text-xs bg-brand-50 border border-brand-200 rounded-xl focus:outline-none focus:border-accent text-dark font-medium"
+                    className="w-full px-4 py-3 text-base sm:text-xs bg-brand-50 border border-brand-200 rounded-xl focus:outline-none focus:border-accent text-dark font-medium"
                   />
                 </div>
               </div>
             </div>
 
             {/* Step 2: Shipping Destination */}
-            <div className="bg-white p-6 sm:p-8 rounded-3xl border border-brand-200 shadow-sm space-y-6">
+            <div className="bg-white p-5 sm:p-8 rounded-3xl border border-brand-200 shadow-sm space-y-6">
               <div className="flex items-center gap-3 pb-4 border-b border-brand-100">
                 <span className="w-7 h-7 rounded-full bg-dark text-white text-xs font-bold flex items-center justify-center">
                   ٢
@@ -408,7 +408,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigateToShop, on
                     required
                     value={formData.wilaya}
                     onChange={handleInputChange}
-                    className="w-full px-4 py-3 text-xs bg-brand-50 border border-brand-200 rounded-xl focus:outline-none focus:border-accent text-dark font-semibold cursor-pointer max-h-48"
+                    className="w-full px-4 py-3 text-base sm:text-xs bg-brand-50 border border-brand-200 rounded-xl focus:outline-none focus:border-accent text-dark font-semibold cursor-pointer max-h-48"
                   >
                     {availableWilayas.map((wilaya) => (
                       <option key={wilaya} value={wilaya}>
@@ -444,7 +444,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigateToShop, on
                     value={formData.city}
                     onChange={handleInputChange}
                     placeholder="مثال: تلمسان، المنصورة، شتوان، ندرومة، الحناية..."
-                    className="w-full px-4 py-3 text-xs bg-brand-50 border border-brand-200 rounded-xl focus:outline-none focus:border-accent text-dark font-medium"
+                    className="w-full px-4 py-3 text-base sm:text-xs bg-brand-50 border border-brand-200 rounded-xl focus:outline-none focus:border-accent text-dark font-medium"
                   />
                 </div>
 
@@ -459,7 +459,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigateToShop, on
                     value={formData.address}
                     onChange={handleInputChange}
                     placeholder="مثال: حي إمامة، شارع باستور، عمارة 5 شقة 12"
-                    className="w-full px-4 py-3 text-xs bg-brand-50 border border-brand-200 rounded-xl focus:outline-none focus:border-accent text-dark font-medium"
+                    className="w-full px-4 py-3 text-base sm:text-xs bg-brand-50 border border-brand-200 rounded-xl focus:outline-none focus:border-accent text-dark font-medium"
                   />
                 </div>
 
@@ -473,7 +473,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigateToShop, on
                     value={formData.notes}
                     onChange={handleInputChange}
                     placeholder="طلب تغليف هدايا ملكي، توجيهات لمسؤول التوصيل..."
-                    className="w-full px-4 py-3 text-xs bg-brand-50 border border-brand-200 rounded-xl focus:outline-none focus:border-accent text-dark font-medium resize-none"
+                    className="w-full px-4 py-3 text-base sm:text-xs bg-brand-50 border border-brand-200 rounded-xl focus:outline-none focus:border-accent text-dark font-medium resize-none"
                   />
                 </div>
               </div>

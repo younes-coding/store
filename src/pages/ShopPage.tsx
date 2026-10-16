@@ -132,14 +132,14 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   }, [products, filters, sortBy, activeCategoryObj]);
 
   return (
-    <div className="pt-28 pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-right">
+    <div className="pt-24 sm:pt-28 pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-right">
       {/* Header Banner */}
-      <div className="mb-10 text-center sm:text-right space-y-2 pb-8 border-b border-brand-200">
-        <span className="text-xs font-bold uppercase tracking-wider text-accent">YOUNES SARTORIAL — الفخامة الكلاسيكية OLD MONEY</span>
-        <h1 className="font-serif text-4xl sm:text-5xl font-bold text-dark">
+      <div className="mb-6 sm:mb-10 text-center sm:text-right space-y-2 pb-6 sm:pb-8 border-b border-brand-200">
+        <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-accent">YOUNES SARTORIAL — الفخامة الكلاسيكية OLD MONEY</span>
+        <h1 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-dark">
           {categoryTitle}
         </h1>
-        <p className="text-sm text-neutral-600 max-w-2xl font-normal leading-relaxed">
+        <p className="text-xs sm:text-sm text-neutral-600 max-w-2xl font-normal leading-relaxed">
           {categoryDescription ? (
             <span>
               <strong className="text-dark font-semibold">{t('showingResults')} {filteredProducts.length} {t('garmentsFound')}</strong> — {categoryDescription}
@@ -152,32 +152,65 @@ export const ShopPage: React.FC<ShopPageProps> = ({
         </p>
       </div>
 
+      {/* Horizontal Category Quick-Chips (Scrollable on mobile) */}
+      <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-4 -mx-4 px-4 sm:mx-0 sm:px-0">
+        <button
+          onClick={() => handleFilterChange({ ...filters, category: 'all' })}
+          className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold shrink-0 transition-all cursor-pointer ${
+            filters.category === 'all'
+              ? 'bg-dark text-white shadow-sm'
+              : 'bg-white text-neutral-700 border border-brand-200 hover:border-dark'
+          }`}
+        >
+          الكل ({products.length})
+        </button>
+        {dynamicCategories.map((cat: any) => {
+          const count = products.filter(p => p.category === cat.id).length;
+          return (
+            <button
+              key={cat.id}
+              onClick={() => handleFilterChange({ ...filters, category: cat.id })}
+              className={`px-3.5 sm:px-4 py-2 rounded-full text-xs font-bold shrink-0 transition-all cursor-pointer ${
+                filters.category === cat.id
+                  ? 'bg-dark text-white shadow-sm'
+                  : 'bg-white text-neutral-700 border border-brand-200 hover:border-dark'
+              }`}
+            >
+              {cat.labelAr || cat.label} {count > 0 && `(${count})`}
+            </button>
+          );
+        })}
+      </div>
+
       {/* Control Bar (Sort, Mobile Filter Button, Grid Toggle) */}
-      <div className="flex flex-row items-center justify-between mb-8 pb-6 border-b border-brand-200/60">
-        <div className="flex items-center gap-3">
-          <span className="text-xs font-bold text-dark hidden sm:inline">
-            ترتيب المعروضات:
+      <div className="flex flex-row items-center justify-between mb-6 pb-4 border-b border-brand-200/60">
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-bold text-neutral-500">
+            {filteredProducts.length} قطعة
           </span>
         </div>
 
         {/* Actions Left in RTL */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           {/* Mobile Filter Button */}
           <button
             onClick={() => setIsMobileFilterOpen(true)}
-            className="lg:hidden px-4 py-2.5 bg-white border border-brand-200 rounded-xl text-xs font-bold text-dark flex items-center gap-2 shadow-sm cursor-pointer"
+            className="lg:hidden px-3.5 py-2 bg-white border border-brand-200 rounded-xl text-xs font-bold text-dark flex items-center gap-1.5 shadow-sm cursor-pointer"
           >
-            <Filter className="w-4 h-4 text-accent" />
+            <Filter className="w-3.5 h-3.5 text-accent" />
             <span>{t('filterByCategory')}</span>
+            {(filters.sizes.length > 0 || filters.colors.length > 0 || filters.isSaleOnly || filters.isNewOnly) && (
+              <span className="w-2 h-2 rounded-full bg-accent" />
+            )}
           </button>
 
           {/* Sort Dropdown */}
-          <div className="flex items-center gap-2">
-            <SlidersHorizontal className="w-4 h-4 text-neutral-400 hidden sm:inline" />
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <SlidersHorizontal className="w-3.5 h-3.5 text-neutral-400 hidden sm:inline" />
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="bg-white border border-brand-200 rounded-xl px-3 py-2.5 text-xs font-bold text-dark focus:outline-none focus:border-accent shadow-sm cursor-pointer"
+              className="bg-white border border-brand-200 rounded-xl px-2.5 sm:px-3 py-2 text-xs font-bold text-dark focus:outline-none focus:border-accent shadow-sm cursor-pointer"
             >
               <option value="featured">{t('sortFeatured')}</option>
               <option value="newest">{t('badgeNew')}</option>
@@ -222,17 +255,17 @@ export const ShopPage: React.FC<ShopPageProps> = ({
         {/* Product Grid */}
         <main className="lg:col-span-9">
           {isLoading ? (
-            <div className={`grid grid-cols-1 sm:grid-cols-2 ${gridCols === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-6`}>
+            <div className={`grid grid-cols-2 ${gridCols === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-3 sm:gap-6`}>
               {[1, 2, 3, 4, 5, 6].map(n => (
                 <SkeletonCard key={n} />
               ))}
             </div>
           ) : filteredProducts.length === 0 ? (
-            <div className="text-center py-20 bg-white rounded-3xl border border-brand-200 p-8 space-y-4 shadow-sm">
+            <div className="text-center py-16 sm:py-20 bg-white rounded-3xl border border-brand-200 p-6 sm:p-8 space-y-4 shadow-sm">
               <div className="w-16 h-16 bg-brand-100 rounded-full flex items-center justify-center mx-auto text-neutral-400">
                 <Filter className="w-8 h-8 text-brand-400" />
               </div>
-              <h3 className="font-serif text-2xl font-bold text-dark">لم يتم العثور على أي قطع</h3>
+              <h3 className="font-serif text-xl sm:text-2xl font-bold text-dark">لم يتم العثور على أي قطع</h3>
               <p className="text-xs text-neutral-500 max-w-sm mx-auto">
                 لا توجد قطع تطابق خيارات التصفية الحالية. جرّب ضبط المقاس، اللون، أو مسح الفلاتر.
               </p>
@@ -246,9 +279,9 @@ export const ShopPage: React.FC<ShopPageProps> = ({
           ) : (
             <motion.div
               layout
-              className={`grid grid-cols-1 sm:grid-cols-2 ${
+              className={`grid grid-cols-2 ${
                 gridCols === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
-              } gap-6`}
+              } gap-3 sm:gap-6`}
             >
               <AnimatePresence>
                 {filteredProducts.map(product => (
