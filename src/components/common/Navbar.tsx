@@ -161,12 +161,12 @@ export const Navbar: React.FC<NavbarProps> = ({
             </span>
           </div>
 
-          {/* Right Action Icons */}
+          {/* Action Icons (Left side in RTL) - Show ONLY Shopping Bag on mobile */}
           <div className="flex items-center space-x-1.5 sm:space-x-3.5 rtl:space-x-reverse shrink-0">
-            {/* Wishlist Button */}
+            {/* Wishlist Button: Hidden on mobile (already present in bottom bar & menu), visible on desktop */}
             <button
               onClick={onOpenWishlist}
-              className="relative p-2 text-dark hover:text-accent transition-colors rounded-full hover:bg-brand-100/50 cursor-pointer"
+              className="hidden lg:flex relative p-2 text-dark hover:text-accent transition-colors rounded-full hover:bg-brand-100/50 cursor-pointer"
               title="المفضلة والقطع المحفوظة"
               aria-label="المفضلة"
             >
@@ -178,11 +178,11 @@ export const Navbar: React.FC<NavbarProps> = ({
               )}
             </button>
 
-            {/* Cart Button */}
+            {/* Shopping Bag Button (حقيبة التسوق فقط) */}
             <motion.button
               whileTap={{ scale: 0.95 }}
               onClick={toggleCart}
-              className="relative flex items-center gap-1.5 sm:gap-2 py-2 px-3 sm:px-3.5 rounded-full bg-dark text-white hover:bg-neutral-800 transition-colors shadow-sm cursor-pointer"
+              className="relative flex items-center justify-center gap-1.5 py-2 px-3 sm:px-3.5 rounded-full bg-dark text-white hover:bg-neutral-800 transition-colors shadow-sm cursor-pointer shrink-0"
               aria-label="حقيبة التسوق"
             >
               <ShoppingBag className="w-4 h-4 text-brand-100" />
@@ -193,7 +193,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   initial={{ scale: 0.6, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0.6, opacity: 0 }}
-                  className="w-5 h-5 bg-accent text-dark text-[11px] font-bold rounded-full flex items-center justify-center"
+                  className="w-5 h-5 bg-accent text-dark text-[11px] font-bold rounded-full flex items-center justify-center shadow-xs"
                 >
                   {totalItems}
                 </motion.span>
