@@ -70,7 +70,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const heroNewArrivalPiece = secondaryPieceWithImage || localizedProducts[1] || localizedProducts[0] || heroRunwayPiece;
 
   // Live overrides from Admin Dashboard with zero-flicker caching
-  const heroImageSrc = homepageSettings?.heroImage || '/products/old-money-outfit-1.jpg';
+  const heroImageSrc = homepageSettings?.heroImage || '/boutique-luxury.jpg';
   const heroSeasonTagText = homepageSettings?.heroSeasonTag || t('heroSeasonTag');
   const heroTitleLine1Text = homepageSettings?.heroTitleLine1 || t('heroTitleLine1');
   const heroTitleLine2Text = homepageSettings?.heroTitleLine2 || t('heroTitleLine2');
@@ -102,22 +102,22 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <div className="space-y-24 pb-20">
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center pt-28 pb-16 overflow-hidden bg-brand-50">
+      <section className="relative min-h-0 lg:min-h-[88vh] flex items-center justify-center pt-28 sm:pt-32 pb-10 sm:pb-16 overflow-hidden bg-brand-50">
         {/* Background Subtle Gradient Glow */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-brand-200/50 via-brand-50 to-brand-100/40 pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-center">
             {/* Right Content in RTL (Left in LTR) */}
-            <div className="lg:col-span-6 space-y-8 text-center lg:text-right">
+            <div className="lg:col-span-6 space-y-4 sm:space-y-7 text-center lg:text-right">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-brand-200 shadow-sm"
+                className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white border border-brand-200 shadow-sm"
               >
-                <Sparkles className="w-4 h-4 text-accent" />
-                <span className="text-xs font-bold text-dark">
+                <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent shrink-0" />
+                <span className="text-[11px] sm:text-xs font-bold text-dark">
                   {heroSeasonTagText}
                 </span>
               </motion.div>
@@ -126,7 +126,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.1 }}
-                className="font-serif text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-dark tracking-tight leading-[1.2] sm:leading-[1.15]"
+                className="font-serif text-[28px] sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-dark tracking-tight leading-[1.2] sm:leading-[1.15]"
               >
                 {heroTitleLine1Text} <br />
                 <span className="text-accent font-serif">{heroTitleLine2Text}</span>
@@ -136,7 +136,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.2 }}
-                className="text-sm sm:text-base lg:text-lg text-neutral-600 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal"
+                className="text-xs sm:text-base lg:text-lg text-neutral-600 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal"
               >
                 {heroDescText}
               </motion.p>
@@ -145,11 +145,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.3 }}
-                className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-2 w-full sm:w-auto"
+                className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5 sm:gap-4 pt-1 sm:pt-2 w-full sm:w-auto"
               >
                 <button
                   onClick={() => onNavigateToShop()}
-                  className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 bg-dark hover:bg-neutral-800 text-white rounded-full font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2.5 sm:gap-3 shadow-luxury group transition-all duration-300 cursor-pointer"
+                  className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-dark hover:bg-neutral-800 text-white rounded-full font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2.5 sm:gap-3 shadow-luxury group transition-all duration-300 cursor-pointer"
                 >
                   <span>{t('heroCtaExplore')}</span>
                   <ArrowRight className="w-4 h-4 text-accent group-hover:-translate-x-1 transition-transform rotate-180" />
@@ -157,7 +157,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                 <button
                   onClick={() => onNavigateToShop('shirts')}
-                  className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 bg-white hover:bg-brand-100 text-dark border border-brand-200 rounded-full font-bold text-xs uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
+                  className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-white hover:bg-brand-100 text-dark border border-brand-200 rounded-full font-bold text-xs uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
                 >
                   {t('heroCtaClothing')}
                 </button>
@@ -168,7 +168,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.4 }}
-                className="grid grid-cols-3 gap-2 sm:gap-6 pt-6 sm:pt-8 border-t border-brand-200/80 max-w-md mx-auto lg:mx-0"
+                className="grid grid-cols-3 gap-2 sm:gap-6 pt-4 sm:pt-8 border-t border-brand-200/80 max-w-md mx-auto lg:mx-0"
               >
                 <div>
                   <span className="block font-serif text-lg sm:text-2xl lg:text-3xl font-bold text-dark">100%</span>
@@ -185,7 +185,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </motion.div>
             </div>
 
-            {/* Left Visual Composition in RTL (Right in LTR) */}
+            {/* Left Visual Composition in RTL (Appears directly under the text on mobile) */}
             <div className="lg:col-span-6 relative">
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
@@ -193,16 +193,27 @@ export const HomePage: React.FC<HomePageProps> = ({
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="relative mx-auto max-w-md lg:max-w-none"
               >
-                {/* Main Hero Dynamic Visual */}
-                <div className="relative aspect-[4/5] rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white bg-gradient-to-br from-[#1b2028] via-[#14181d] to-[#0d1013]">
+                {/* Modern Luxury Boutique Visual */}
+                <div
+                  onClick={() => onNavigateToShop()}
+                  role="button"
+                  tabIndex={0}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      onNavigateToShop();
+                    }
+                  }}
+                  className="group relative aspect-[4/3] sm:aspect-[4/5] rounded-3xl sm:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white bg-gradient-to-br from-[#1b2028] via-[#14181d] to-[#0d1013] cursor-pointer"
+                >
                   {heroImageSrc ? (
                     <>
                       <img
                         src={heroImageSrc}
-                        alt="الواجهة الرئيسية يونس سارتوريال"
-                        className="w-full h-full object-cover object-center"
+                        alt={t('heroBoutiqueTitle')}
+                        className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-700"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-dark/80 via-transparent to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/15 to-transparent" />
                     </>
                   ) : (
                     <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center relative overflow-hidden">
@@ -219,10 +230,18 @@ export const HomePage: React.FC<HomePageProps> = ({
                     </div>
                   )}
 
-                  <div className="absolute bottom-6 left-6 right-6 p-6 rounded-2xl glass-panel-dark text-white space-y-1 text-right">
+                  {/* Top Boutique Pill Badge */}
+                  <div className="absolute top-3 right-3 sm:top-5 sm:right-5 px-3 py-1.5 rounded-full bg-dark/75 backdrop-blur-md border border-accent/40 text-white flex items-center gap-2 shadow-lg">
+                    <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+                    <span className="text-[10px] sm:text-xs font-bold tracking-wide text-brand-50">
+                      {t('heroBoutiqueTag')}
+                    </span>
+                  </div>
+
+                  <div className="absolute bottom-3 left-3 right-3 p-4 sm:bottom-6 sm:left-6 sm:right-6 sm:p-6 rounded-2xl glass-panel-dark text-white space-y-1 text-right">
                     <span className="text-[10px] text-accent font-bold uppercase tracking-wider">{t('heroFeaturedPiece')}</span>
-                    <h3 className="font-serif text-xl font-bold text-white">{heroRunwayPiece.name}</h3>
-                    <p className="text-xs text-neutral-300 font-light line-clamp-1">{heroRunwayPiece.subtitle}</p>
+                    <h3 className="font-serif text-base sm:text-xl font-bold text-white">{t('heroBoutiqueTitle')}</h3>
+                    <p className="text-[11px] sm:text-xs text-neutral-300 font-light line-clamp-1">{t('heroBoutiqueSubtitle')}</p>
                   </div>
                 </div>
 

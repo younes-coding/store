@@ -38,7 +38,13 @@ export const TRANSLATIONS: Translations = {
   heroStatFiber: { en: 'Noble Fibers', ar: 'أقمشة وألياف نبيلة' },
   heroStatRating: { en: 'Customer Rating', ar: 'تقييم العملاء' },
   heroStatAtelier: { en: 'Old Money Style', ar: 'طابع أولد موني أصيل' },
-  heroFeaturedPiece: { en: 'Featured Sartorial Piece', ar: 'القطعة الكلاسيكية البارزة' },
+  heroFeaturedPiece: { en: 'Modern Luxury Boutique', ar: 'بوتيك عصري للأزياء الفاخرة' },
+  heroBoutiqueTag: { en: 'YOUNES SARTORIAL BOUTIQUE', ar: 'بوتيك يونس سارتوريال العصري' },
+  heroBoutiqueTitle: { en: 'YOUNES SARTORIAL Flagship Boutique', ar: 'بوتيك يونس سارتوريال — الأناقة الفاخرة' },
+  heroBoutiqueSubtitle: {
+    en: 'Tailored blazers, Egyptian cotton shirts, pure cashmere & Italian leather loafers',
+    ar: 'بدلات مفصلة، قمصان قطن مصري، كشمير خالص وأحذية إيطالية فاخرة'
+  },
   heroNewArrival: { en: 'New Arrival', ar: 'وصل حديثاً' },
 
   // Category Showcase Section

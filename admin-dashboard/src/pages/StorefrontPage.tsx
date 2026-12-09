@@ -25,7 +25,7 @@ export const StorefrontPage: React.FC = () => {
     heroTitleLine1: 'الأناقة الكلاسيكية الرجالية',
     heroTitleLine2: 'فخامة هادئة تتوارثها الأجيال.',
     heroDescription: 'تشكيلة حصرية للرجل الأنيق من قمصان البولو الصيفية المحبوكة بياقات إيطالية مفتوحة، وأقمشة القطن المصري والتريكو فائق النعومة.',
-    heroImage: '/products/shirt-black-tipping-polo.jpg',
+    heroImage: '/boutique-luxury.jpg',
     heroFloatingTitle: 'وصل حديثاً',
     heroFloatingSubtitle: 'قميص بولو تريكو بأكمام طويلة أزرق رمادي',
     heroFloatingPrice: '6200',
