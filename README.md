@@ -32,14 +32,6 @@ haute-fashion-store/
 
 ---
 
-## 🔑 Admin Credentials
-
-- **Admin Portal URL**: `http://localhost:5176`
-- **Email**: `admin@younes.com`
-- **Password**: `admin123456`
-
----
-
 ## 🚀 Quick Local Setup
 
 ### 1. Backend Server (`backend/`)

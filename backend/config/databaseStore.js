@@ -8,16 +8,7 @@ const DB_FILE_PATH = path.join(__dirname, '..', 'data', 'database.json');
 
 // Initial default state
 const getInitialDatabase = () => ({
-  admins: [
-    {
-      id: 'adm-001',
-      email: 'bounouayounes@gmail.com',
-      password: '$2a$10$//v7yR/GPhjz7Ofkm3hnKOgiowbrxeBaEZLUdHZmpM8AKJbIr5/7u', // younes13 (bcrypt hashed)
-      name: 'يونس',
-      role: 'superadmin',
-      createdAt: new Date().toISOString()
-    }
-  ],
+  admins: [],
   categories: [
     {
       _id: "shirts",

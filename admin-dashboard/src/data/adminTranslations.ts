@@ -119,6 +119,5 @@ export const ADMIN_TRANSLATIONS: AdminTranslations = {
   loginSubtitle: { en: 'Enter your credentials to access store metrics and catalog control.', ar: 'أدخل بيانات الاعتماد الخاصة بك للوصول للتحليلات وإدارة الكتالوج.' },
   emailField: { en: 'Admin Email', ar: 'البريد الإلكتروني للإداري' },
   passwordField: { en: 'Password', ar: 'كلمة السر' },
-  signInButton: { en: 'Sign In to Portal', ar: 'تسجيل الدخول للوحة التحكم' },
-  demoCredentialsNote: { en: 'Admin: admin@younes.com | Password: admin123456', ar: 'بيانات الدخول الإدارية: admin@younes.com | كلمة السر: admin123456' }
+  signInButton: { en: 'Sign In to Portal', ar: 'تسجيل الدخول للوحة التحكم' }
 };

@@ -52,14 +52,16 @@ const seedData = async () => {
     if (currentData.admins && currentData.admins.length > 0) {
       await Admin.insertMany(currentData.admins);
       console.log(`[Seed] Seeded ${currentData.admins.length} Admin User(s).`);
-    } else {
+    } else if (process.env.ADMIN_EMAIL && process.env.ADMIN_PASSWORD) {
       await Admin.create({
-        name: 'يونس سارتوريال',
-        email: 'admin@younessartorial.dz',
-        password: 'admin123456',
+        name: process.env.ADMIN_NAME || 'يونس سارتوريال',
+        email: process.env.ADMIN_EMAIL,
+        password: process.env.ADMIN_PASSWORD,
         role: 'admin'
       });
-      console.log(`[Seed] Created Default Admin User: admin@younessartorial.dz (Password: admin123456)`);
+      console.log('[Seed] Created Admin User from environment configuration.');
+    } else {
+      console.log('[Seed] Skipped default admin creation (set ADMIN_EMAIL and ADMIN_PASSWORD env vars to seed an admin).');
     }
 
     // 2. Seed Categories
