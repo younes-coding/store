@@ -6,7 +6,6 @@ import { ProductCard } from '../components/product/ProductCard';
 import { TESTIMONIALS, getLocalizedProduct, getLocalizedCategory, type Product } from '../data/products';
 import { useLanguage } from '../context/LanguageContext';
 import { useProducts } from '../context/ProductContext';
-import { useCurrency } from '../context/CurrencyContext';
 
 interface HomePageProps {
   onNavigateToShop: (category?: string) => void;
@@ -21,7 +20,6 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const { language, t } = useLanguage();
   const { products, categories: dynamicCategories } = useProducts();
-  const { formatPrice } = useCurrency();
 
   const [homepageSettings, setHomepageSettings] = useState<any>(() => {
     try {
@@ -56,42 +54,12 @@ export const HomePage: React.FC<HomePageProps> = ({
   const localizedProducts = products.map(p => getLocalizedProduct(p, language));
   const featuredProducts = localizedProducts.slice(0, 6);
 
-  // Dynamic pieces for hero section fallback
-  const pieceWithImage = localizedProducts.find(p => p.images && p.images.length > 0);
-  const heroRunwayPiece = pieceWithImage || localizedProducts[0] || {
-    id: 'ys-hero',
-    name: 'بليزر مايفير بصدر مزدوج',
-    subtitle: 'صوف إيطالي بكر 100% بقصة كلاسيكية راقية',
-    price: 680,
-    images: []
-  };
-
-  const secondaryPieceWithImage = localizedProducts.filter(p => p.id !== heroRunwayPiece.id).find(p => p.images && p.images.length > 0);
-  const heroNewArrivalPiece = secondaryPieceWithImage || localizedProducts[1] || localizedProducts[0] || heroRunwayPiece;
-
   // Live overrides from Admin Dashboard with zero-flicker caching
   const heroImageSrc = homepageSettings?.heroImage || '/boutique-luxury.jpg';
   const heroSeasonTagText = homepageSettings?.heroSeasonTag || t('heroSeasonTag');
   const heroTitleLine1Text = homepageSettings?.heroTitleLine1 || t('heroTitleLine1');
   const heroTitleLine2Text = homepageSettings?.heroTitleLine2 || t('heroTitleLine2');
   const heroDescText = homepageSettings?.heroDescription || t('heroDescription');
-
-  const floatingImg = homepageSettings?.heroFloatingImage || '/products/shirt-slate-blue-knit-long.jpg';
-  const floatingTitle = homepageSettings?.heroFloatingTitle || t('heroNewArrival');
-  const floatingSubtitle = homepageSettings?.heroFloatingSubtitle || heroNewArrivalPiece.name;
-  
-  // Format price: if custom DZD price is provided in settings, format it directly in DZD
-  const formatFloatingPrice = () => {
-    if (homepageSettings?.heroFloatingPrice !== undefined && homepageSettings?.heroFloatingPrice !== null && homepageSettings?.heroFloatingPrice !== '') {
-      const numericVal = parseFloat(String(homepageSettings.heroFloatingPrice).replace(/[^0-9.]/g, ''));
-      if (!isNaN(numericVal)) {
-        return formatPrice(numericVal);
-      }
-      return String(homepageSettings.heroFloatingPrice).replace(/\./g, '');
-    }
-    return formatPrice(heroNewArrivalPiece.price);
-  };
-  const floatingPriceDisplay = formatFloatingPrice();
 
   const heritageImg = homepageSettings?.heritageBannerImage || '/products/old-money-outfit-2.jpg';
   const heritageTag = homepageSettings?.heritageBannerTag || 'الفخامة الكلاسيكية والأصالة';
@@ -101,177 +69,125 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   return (
     <div className="space-y-24 pb-20">
-      {/* Hero Section */}
-      <section className="relative min-h-0 lg:min-h-[88vh] flex items-center justify-center pt-28 sm:pt-32 pb-10 sm:pb-16 overflow-hidden bg-brand-50">
-        {/* Background Subtle Gradient Glow */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-brand-200/50 via-brand-50 to-brand-100/40 pointer-events-none" />
+      {/* Hero Section: Text & Frosted Cards Over Full-Bleed Modern Luxury Boutique */}
+      <section className="relative min-h-[85vh] lg:min-h-[92vh] flex items-center justify-center pt-28 sm:pt-36 pb-12 sm:pb-16 overflow-hidden bg-brand-50">
+        {/* Full-Bleed Boutique Background Image */}
+        <div className="absolute inset-0 pointer-events-none">
+          <img
+            src={heroImageSrc}
+            alt={t('heroBoutiqueTitle')}
+            className="w-full h-full object-cover object-center"
+          />
+          {/* Luminous Cream Overlay for High Typography Contrast */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FAF8F5]/80 via-[#FAF8F5]/55 to-[#FAF8F5]/92" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(250,248,245,0.88)_0%,rgba(250,248,245,0.42)_60%,rgba(250,248,245,0.72)_100%)]" />
+        </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 lg:gap-12 items-center">
-            {/* Right Content in RTL (Left in LTR) */}
-            <div className="lg:col-span-6 space-y-4 sm:space-y-7 text-center lg:text-right">
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white border border-brand-200 shadow-sm"
-              >
-                <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-accent shrink-0" />
-                <span className="text-[11px] sm:text-xs font-bold text-dark">
-                  {heroSeasonTagText}
-                </span>
-              </motion.div>
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center space-y-6 sm:space-y-8">
+          {/* Top Ornamental Badge */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="inline-flex items-center justify-center gap-3 sm:gap-4"
+          >
+            <span className="hidden sm:block w-10 h-px bg-accent/70" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-brand-200/80 shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-accent shrink-0" />
+              <span className="text-[11px] sm:text-xs font-bold text-brand-700">
+                {heroSeasonTagText}
+              </span>
+            </div>
+            <span className="hidden sm:block w-10 h-px bg-accent/70" />
+          </motion.div>
 
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.1 }}
-                className="font-serif text-[28px] sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-dark tracking-tight leading-[1.2] sm:leading-[1.15]"
-              >
-                {heroTitleLine1Text} <br />
-                <span className="text-accent font-serif">{heroTitleLine2Text}</span>
-              </motion.h1>
+          {/* Centered Main Headline */}
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="font-serif text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-dark tracking-tight leading-[1.2] sm:leading-[1.15]"
+          >
+            {heroTitleLine1Text}
+            <span className="block text-accent mt-1 sm:mt-2">{heroTitleLine2Text}</span>
+          </motion.h1>
 
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.2 }}
-                className="text-xs sm:text-base lg:text-lg text-neutral-600 max-w-xl mx-auto lg:mx-0 leading-relaxed font-normal"
-              >
-                {heroDescText}
-              </motion.p>
+          {/* Centered Subtitle */}
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="text-xs sm:text-base lg:text-lg text-neutral-700 max-w-2xl mx-auto leading-relaxed font-medium"
+          >
+            {heroDescText}
+          </motion.p>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.3 }}
-                className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-2.5 sm:gap-4 pt-1 sm:pt-2 w-full sm:w-auto"
-              >
-                <button
-                  onClick={() => onNavigateToShop()}
-                  className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-dark hover:bg-neutral-800 text-white rounded-full font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2.5 sm:gap-3 shadow-luxury group transition-all duration-300 cursor-pointer"
-                >
-                  <span>{t('heroCtaExplore')}</span>
-                  <ArrowRight className="w-4 h-4 text-accent group-hover:-translate-x-1 transition-transform rotate-180" />
-                </button>
+          {/* Centered CTA Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.3 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-1"
+          >
+            <button
+              onClick={() => onNavigateToShop()}
+              className="w-full sm:w-auto px-7 sm:px-9 py-3.5 sm:py-4 bg-gradient-to-r from-accent to-brand-500 hover:from-accent-hover hover:to-brand-600 text-white rounded-full font-bold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2.5 shadow-luxury group transition-all duration-300 cursor-pointer"
+            >
+              <span>{t('heroCtaExplore')}</span>
+              <ArrowRight className="w-4 h-4 group-hover:-translate-x-1 transition-transform rotate-180" />
+            </button>
 
-                <button
-                  onClick={() => onNavigateToShop('shirts')}
-                  className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-white hover:bg-brand-100 text-dark border border-brand-200 rounded-full font-bold text-xs uppercase tracking-wider transition-colors shadow-sm cursor-pointer"
-                >
-                  {t('heroCtaClothing')}
-                </button>
-              </motion.div>
+            <button
+              onClick={() => onNavigateToShop('shirts')}
+              className="w-full sm:w-auto px-7 sm:px-9 py-3.5 sm:py-4 bg-white/90 hover:bg-white text-dark border border-brand-300/80 rounded-full font-bold text-xs sm:text-sm tracking-wide transition-colors shadow-sm backdrop-blur-sm cursor-pointer"
+            >
+              {t('heroCtaClothing')}
+            </button>
+          </motion.div>
 
-              {/* Stats */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-                className="grid grid-cols-3 gap-2 sm:gap-6 pt-4 sm:pt-8 border-t border-brand-200/80 max-w-md mx-auto lg:mx-0"
-              >
-                <div>
-                  <span className="block font-serif text-lg sm:text-2xl lg:text-3xl font-bold text-dark">100%</span>
-                  <span className="text-[10px] sm:text-xs text-neutral-500 font-semibold">{t('heroStatFiber')}</span>
-                </div>
-                <div>
-                  <span className="block font-serif text-lg sm:text-2xl lg:text-3xl font-bold text-dark">4.9★</span>
-                  <span className="text-[10px] sm:text-xs text-neutral-500 font-semibold">{t('heroStatRating')}</span>
-                </div>
-                <div>
-                  <span className="block font-serif text-sm sm:text-xl lg:text-2xl font-bold text-dark truncate">تلمسان</span>
-                  <span className="text-[10px] sm:text-xs text-neutral-500 font-semibold">المقر الرئيسي</span>
-                </div>
-              </motion.div>
+          {/* Bottom 3 Frosted Highlight Cards */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 pt-4 sm:pt-6 text-right"
+          >
+            <div className="flex items-start gap-3.5 p-4 sm:p-5 rounded-2xl bg-white/85 backdrop-blur-md border border-brand-200/80 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-brand-100/90 flex items-center justify-center text-accent shrink-0">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="font-serif text-sm sm:text-base font-bold text-dark">100% {t('heroStatFiber')}</h3>
+                <p className="text-[11px] sm:text-xs text-neutral-600 mt-0.5 leading-relaxed">
+                  {t('heroCardFiberDesc')}
+                </p>
+              </div>
             </div>
 
-            {/* Left Visual Composition in RTL (Appears directly under the text on mobile) */}
-            <div className="lg:col-span-6 relative">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="relative mx-auto max-w-md lg:max-w-none"
-              >
-                {/* Modern Luxury Boutique Visual */}
-                <div
-                  onClick={() => onNavigateToShop()}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      onNavigateToShop();
-                    }
-                  }}
-                  className="group relative aspect-[4/3] sm:aspect-[4/5] rounded-3xl sm:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white bg-gradient-to-br from-[#1b2028] via-[#14181d] to-[#0d1013] cursor-pointer"
-                >
-                  {heroImageSrc ? (
-                    <>
-                      <img
-                        src={heroImageSrc}
-                        alt={t('heroBoutiqueTitle')}
-                        className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-700"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-dark/80 via-dark/15 to-transparent" />
-                    </>
-                  ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center relative overflow-hidden">
-                      <div className="w-32 h-32 rounded-full border-2 border-accent/40 bg-white/5 backdrop-blur-md flex flex-col items-center justify-center mb-6 shadow-inner">
-                        <span className="font-serif text-4xl font-bold text-accent">YS</span>
-                        <span className="text-[10px] tracking-widest text-accent/80 font-mono mt-1">SARTORIAL</span>
-                      </div>
-                      <h3 className="font-serif text-2xl sm:text-3xl font-bold text-white mb-2 tracking-wider">
-                        YOUNES SARTORIAL
-                      </h3>
-                      <p className="text-xs text-neutral-300 font-normal max-w-xs">
-                        يونس سارتوريال — الفخامة الكلاسيكية والتراث الملكي
-                      </p>
-                    </div>
-                  )}
-
-                  {/* Top Boutique Pill Badge */}
-                  <div className="absolute top-3 right-3 sm:top-5 sm:right-5 px-3 py-1.5 rounded-full bg-dark/75 backdrop-blur-md border border-accent/40 text-white flex items-center gap-2 shadow-lg">
-                    <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-                    <span className="text-[10px] sm:text-xs font-bold tracking-wide text-brand-50">
-                      {t('heroBoutiqueTag')}
-                    </span>
-                  </div>
-
-                  <div className="absolute bottom-3 left-3 right-3 p-4 sm:bottom-6 sm:left-6 sm:right-6 sm:p-6 rounded-2xl glass-panel-dark text-white space-y-1 text-right">
-                    <span className="text-[10px] text-accent font-bold uppercase tracking-wider">{t('heroFeaturedPiece')}</span>
-                    <h3 className="font-serif text-base sm:text-xl font-bold text-white">{t('heroBoutiqueTitle')}</h3>
-                    <p className="text-[11px] sm:text-xs text-neutral-300 font-light line-clamp-1">{t('heroBoutiqueSubtitle')}</p>
-                  </div>
-                </div>
-
-                {/* Floating Secondary Card Accent */}
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.7, delay: 0.5 }}
-                  className="absolute -bottom-6 -right-6 hidden sm:flex items-center gap-4 p-4 rounded-2xl bg-white shadow-floating border border-brand-200 max-w-xs"
-                >
-                  {floatingImg ? (
-                    <img
-                      src={floatingImg}
-                      alt={floatingSubtitle}
-                      className="w-14 h-16 object-cover rounded-xl shrink-0 border border-brand-200 bg-neutral-100"
-                    />
-                  ) : (
-                    <div className="w-14 h-16 rounded-xl bg-brand-100 flex items-center justify-center text-dark font-serif font-bold shrink-0">
-                      ي
-                    </div>
-                  )}
-                  <div className="min-w-0 text-right">
-                    <span className="text-[10px] text-accent font-bold uppercase">{floatingTitle}</span>
-                    <h4 className="font-serif text-xs font-bold text-dark truncate">{floatingSubtitle}</h4>
-                    <span className="text-xs font-bold text-dark">{floatingPriceDisplay}</span>
-                  </div>
-                </motion.div>
-              </motion.div>
+            <div className="flex items-start gap-3.5 p-4 sm:p-5 rounded-2xl bg-white/85 backdrop-blur-md border border-brand-200/80 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-brand-100/90 flex items-center justify-center text-accent shrink-0">
+                <Award className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="font-serif text-sm sm:text-base font-bold text-dark">4.9★ {t('heroStatRating')}</h3>
+                <p className="text-[11px] sm:text-xs text-neutral-600 mt-0.5 leading-relaxed">
+                  {t('heroCardRatingDesc')}
+                </p>
+              </div>
             </div>
-          </div>
+
+            <div className="flex items-start gap-3.5 p-4 sm:p-5 rounded-2xl bg-white/85 backdrop-blur-md border border-brand-200/80 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-brand-100/90 flex items-center justify-center text-accent shrink-0">
+                <Compass className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="font-serif text-sm sm:text-base font-bold text-dark">{t('heroCardLocationTitle')}</h3>
+                <p className="text-[11px] sm:text-xs text-neutral-600 mt-0.5 leading-relaxed">
+                  {t('heroCardLocationDesc')}
+                </p>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </section>
 

@@ -38,6 +38,22 @@ export const TRANSLATIONS: Translations = {
   heroStatFiber: { en: 'Noble Fibers', ar: 'أقمشة وألياف نبيلة' },
   heroStatRating: { en: 'Customer Rating', ar: 'تقييم العملاء' },
   heroStatAtelier: { en: 'Old Money Style', ar: 'طابع أولد موني أصيل' },
+  heroCardFiberDesc: {
+    en: 'Selected Egyptian cotton, pure cashmere & Italian merino wool.',
+    ar: 'خامات منتقاة من القطن المصري الفاخر والكشمير والصوف الإيطالي.'
+  },
+  heroCardRatingDesc: {
+    en: 'Trusted by discerning clients across Algeria for quality and elegance.',
+    ar: 'ثقة نخبة العملاء في الجزائر بفضل الجودة العالية والتفاصيل المتقنة.'
+  },
+  heroCardLocationTitle: {
+    en: 'Tlemcen Flagship Boutique',
+    ar: 'تلمسان — المقر الرئيسي'
+  },
+  heroCardLocationDesc: {
+    en: 'Express delivery to all 69 Wilayas with inspection before payment.',
+    ar: 'توصيل سريع لكافة الـ 69 ولاية مع إمكانية المعاينة قبل الدفع.'
+  },
   heroFeaturedPiece: { en: 'Modern Luxury Boutique', ar: 'بوتيك عصري للأزياء الفاخرة' },
   heroBoutiqueTag: { en: 'YOUNES SARTORIAL BOUTIQUE', ar: 'بوتيك يونس سارتوريال العصري' },
   heroBoutiqueTitle: { en: 'YOUNES SARTORIAL Flagship Boutique', ar: 'بوتيك يونس سارتوريال — الأناقة الفاخرة' },
