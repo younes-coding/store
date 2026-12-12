@@ -53,7 +53,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       exit={{ opacity: 0, scale: 0.95 }}
       whileHover={{ y: -6 }}
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-      className="group flex flex-col bg-white rounded-2xl overflow-hidden border border-brand-200/60 shadow-sm hover:shadow-floating transition-all duration-300 cursor-pointer text-right"
+      className="fashion-product group flex flex-col bg-white rounded-2xl overflow-hidden border border-brand-200/60 shadow-sm hover:shadow-floating transition-all duration-300 cursor-pointer text-right"
       onClick={() => onSelect(product)}
     >
       {/* Image Container with Badges & Hover Actions */}

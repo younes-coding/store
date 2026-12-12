@@ -35,7 +35,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 transition-all duration-300">
+    <header className="editorial-navbar fixed top-0 left-0 right-0 z-40 transition-all duration-300">
       {/* Top Banner Announcement */}
       <div className="bg-dark text-brand-100 text-xs py-2 px-4 font-medium tracking-wider flex items-center justify-between border-b border-neutral-800">
         <div className="hidden md:flex items-center gap-4 text-[11px] text-neutral-400">

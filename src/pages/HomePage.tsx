@@ -68,7 +68,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   const heritageText = homepageSettings?.heritageBannerText || 'نختار لك أرقى الأقمشة الإيطالية والإنجليزية المصنوعة بحرفية يدوية استثنائية من صوف الميرينو والقطن المصري والكشمير المنغولي، لتمنحك إطلالة أرستقراطية متكاملة تبرز حضورك الراقي في كل مناسبة.';
 
   return (
-    <div className="space-y-24 pb-20">
+    <div className="fashion-home space-y-24 pb-20">
       {/* Hero Section: Text & Frosted Cards Over Full-Bleed Modern Luxury Boutique */}
       <section className="relative min-h-[85vh] lg:min-h-[92vh] flex items-center justify-center pt-28 sm:pt-36 pb-12 sm:pb-16 overflow-hidden bg-brand-50">
         {/* Full-Bleed Boutique Background Image */}
