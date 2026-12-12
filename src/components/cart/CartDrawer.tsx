@@ -36,9 +36,9 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.16 }}
             onClick={closeCart}
-            className="absolute inset-0 bg-dark/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-dark/55"
           />
 
           <div className="fixed inset-y-0 left-0 max-w-full flex pr-0 sm:pr-10">
@@ -47,7 +47,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
-              transition={{ type: 'spring', damping: 28, stiffness: 220 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
               className="w-screen max-w-full sm:max-w-md bg-brand-50 shadow-2xl flex flex-col justify-between border-r border-brand-200 text-right"
             >
               {/* Header */}
@@ -90,7 +90,6 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     {cart.map(item => (
                       <motion.div
                         key={item.id}
-                        layout
                         initial={{ opacity: 0, y: 15 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, height: 0, marginBottom: 0 }}

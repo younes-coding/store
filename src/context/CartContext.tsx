@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { type Product, type ProductColor } from '../data/products';
 
 export interface CartItem {
@@ -30,6 +30,7 @@ interface CartContextType {
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
+const CartActionsContext = createContext<Pick<CartContextType, 'addToCart'> | undefined>(undefined);
 
 const FREE_SHIPPING_THRESHOLD = 250;
 const STANDARD_SHIPPING_COST = 20;
@@ -60,7 +61,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const closeCart = () => setIsCartOpen(false);
   const toggleCart = () => setIsCartOpen(prev => !prev);
 
-  const addToCart = (
+  const addToCart = useCallback((
     product: Product,
     selectedColor: ProductColor,
     selectedSize: string,
@@ -88,8 +89,8 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
       }
     });
 
-    openCart();
-  };
+    setIsCartOpen(true);
+  }, []);
 
   const removeFromCart = (cartItemId: string) => {
     setCart(prev => prev.filter(item => item.id !== cartItemId));
@@ -135,6 +136,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const finalTotal = Math.max(0, subtotal - appliedDiscount + shippingCost);
 
   return (
+    <CartActionsContext.Provider value={{ addToCart }}>
     <CartContext.Provider
       value={{
         cart,
@@ -158,7 +160,14 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     >
       {children}
     </CartContext.Provider>
+    </CartActionsContext.Provider>
   );
+};
+
+export const useCartActions = () => {
+  const context = useContext(CartActionsContext);
+  if (!context) throw new Error('useCartActions must be used within a CartProvider');
+  return context;
 };
 
 export const useCart = () => {

@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Heart, Eye, ShoppingBag, Star, Sparkles } from 'lucide-react';
 import { getLocalizedProduct, type Product } from '../../data/products';
 import { useWishlist } from '../../context/WishlistContext';
-import { useCart } from '../../context/CartContext';
+import { useCartActions } from '../../context/CartContext';
 import { useToast } from '../../context/ToastContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { useCurrency } from '../../context/CurrencyContext';
@@ -22,7 +22,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const { language, t } = useLanguage();
   const product = getLocalizedProduct(rawProduct, language);
   const { isInWishlist, toggleWishlist } = useWishlist();
-  const { addToCart } = useCart();
+  const { addToCart } = useCartActions();
   const { showToast } = useToast();
   const { formatPrice } = useCurrency();
   const selectedColor = product.colors[0] || { name: 'افتراضي', hex: '#1A1A1A' };

@@ -120,8 +120,8 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigateToShop, on
         if (data.success && data.data) {
           const loadedWilayas = Array.isArray(data.data.wilayas) && data.data.wilayas.length > 0 ? data.data.wilayas : [];
           setStoreSettings({
-            standardShippingCost: Number(data.data.standardShippingCost) ?? 600,
-            freeShippingThreshold: Number(data.data.freeShippingThreshold) ?? 0,
+            standardShippingCost: Number(data.data.standardShippingCost ?? 600),
+            freeShippingThreshold: Number(data.data.freeShippingThreshold ?? 0),
             wilayaShippingRates: data.data.wilayaShippingRates || {},
             wilayas: loadedWilayas
           });
@@ -154,7 +154,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigateToShop, on
     if (storeSettings.wilayaShippingRates && storeSettings.wilayaShippingRates[formData.wilaya] !== undefined) {
       return Number(storeSettings.wilayaShippingRates[formData.wilaya]);
     }
-    return Number(storeSettings.standardShippingCost) ?? 600;
+    return Number(storeSettings.standardShippingCost ?? 600);
   }, [formData.wilaya, subtotal, storeSettings]);
 
   const orderGrandTotal = subtotal + wilayaShippingCost;

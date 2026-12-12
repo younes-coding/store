@@ -115,7 +115,7 @@ export const OrdersPage: React.FC = () => {
       {/* Orders Table */}
       <div className="bg-white rounded-3xl border border-brand-200 overflow-hidden shadow-sm">
         {isLoading ? (
-          <div className="overflow-x-auto">
+          <div className="admin-table-scroll overflow-x-auto">
             <table className="w-full text-right text-xs">
               <thead>
                 <tr className="border-b border-brand-200 bg-brand-50 text-neutral-600 uppercase tracking-wider font-semibold">
@@ -138,7 +138,7 @@ export const OrdersPage: React.FC = () => {
         ) : filteredOrders.length === 0 ? (
           <div className="py-20 text-center text-xs text-neutral-500">لا توجد طلبات تطابق الفلتر المختار.</div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="admin-table-scroll overflow-x-auto">
             <table className="w-full text-right text-xs">
               <thead>
                 <tr className="border-b border-brand-200 bg-brand-50 text-neutral-600 uppercase tracking-wider font-semibold">
@@ -224,7 +224,7 @@ export const OrdersPage: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative max-w-2xl w-full bg-white rounded-3xl p-6 sm:p-8 border border-brand-200 shadow-2xl z-10 space-y-6 max-h-[90vh] overflow-y-auto"
+              className="admin-modal-panel relative max-w-2xl w-full bg-white rounded-3xl p-4 sm:p-8 border border-brand-200 shadow-2xl z-10 space-y-6 max-h-[calc(100dvh-1.5rem)] sm:max-h-[90vh] overflow-y-auto"
             >
               <div className="flex items-center justify-between pb-4 border-b border-brand-200">
                 <div>

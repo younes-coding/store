@@ -43,3 +43,20 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Keep wide data tables usable on phones without widening the page. */
+.admin-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-inline: contain;
+}
+
+.admin-table-scroll table {
+  min-width: 680px;
+}
+
+@media (max-width: 640px) {
+  .admin-page-card { border-radius: 1rem; }
+  .admin-modal-panel { max-height: calc(100dvh - 1.5rem); overflow-y: auto; }
+}

@@ -182,7 +182,7 @@ export const CategoriesPage: React.FC = () => {
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="relative max-w-lg w-full bg-white rounded-3xl p-6 sm:p-8 border border-brand-200 shadow-2xl z-10 space-y-6"
+              className="admin-modal-panel relative max-w-lg w-full bg-white rounded-3xl p-4 sm:p-8 border border-brand-200 shadow-2xl z-10 space-y-6"
             >
               <div className="flex items-center justify-between pb-4 border-b border-brand-200">
                 <h3 className="font-serif text-2xl font-light text-dark">

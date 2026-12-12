@@ -192,7 +192,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigateToTab }) =
           </div>
 
           {isLoading ? (
-            <div className="overflow-x-auto">
+            <div className="admin-table-scroll overflow-x-auto">
               <table className="w-full text-right text-xs">
                 <thead>
                   <tr className="border-b border-brand-200 text-neutral-500 uppercase tracking-wider font-semibold">
@@ -213,7 +213,7 @@ export const OverviewPage: React.FC<OverviewPageProps> = ({ onNavigateToTab }) =
           ) : recentOrders.length === 0 ? (
             <div className="py-12 text-center text-xs text-neutral-500">لا توجد طلبات عملاء مسجلة حالياً.</div>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="admin-table-scroll overflow-x-auto">
               <table className="w-full text-right text-xs">
                 <thead>
                   <tr className="border-b border-brand-200 text-neutral-500 uppercase tracking-wider font-semibold">
