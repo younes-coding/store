@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Filter, SlidersHorizontal, Grid3X3, LayoutGrid } from 'lucide-react';
 import { ProductCard } from '../components/product/ProductCard';
 import { ProductFilter, type FilterState } from '../components/product/ProductFilter';
-import { SkeletonCard } from '../components/common/SkeletonCard';
 import { type Product } from '../data/products';
 import { useLanguage } from '../context/LanguageContext';
 import { useProducts } from '../context/ProductContext';
@@ -34,7 +33,6 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [gridCols, setGridCols] = useState<3 | 4>(3);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
 
   // Sync category if initialCategory changes from nav links
   React.useEffect(() => {
@@ -44,13 +42,10 @@ export const ShopPage: React.FC<ShopPageProps> = ({
   }, [initialCategory]);
 
   const handleFilterChange = (newFilters: FilterState) => {
-    setIsLoading(true);
     setFilters(newFilters);
-    setTimeout(() => setIsLoading(false), 200);
   };
 
   const handleResetFilters = () => {
-    setIsLoading(true);
     setFilters({
       category: 'all',
       sizes: [],
@@ -58,7 +53,6 @@ export const ShopPage: React.FC<ShopPageProps> = ({
       isSaleOnly: false,
       isNewOnly: false
     });
-    setTimeout(() => setIsLoading(false), 200);
   };
 
   const activeCategoryObj = dynamicCategories.find(c => 
@@ -254,13 +248,7 @@ export const ShopPage: React.FC<ShopPageProps> = ({
 
         {/* Product Grid */}
         <main className="lg:col-span-9">
-          {isLoading ? (
-            <div className={`grid grid-cols-2 ${gridCols === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-3 sm:gap-6`}>
-              {[1, 2, 3, 4, 5, 6].map(n => (
-                <SkeletonCard key={n} />
-              ))}
-            </div>
-          ) : filteredProducts.length === 0 ? (
+          {filteredProducts.length === 0 ? (
             <div className="text-center py-16 sm:py-20 bg-white rounded-3xl border border-brand-200 p-6 sm:p-8 space-y-4 shadow-sm">
               <div className="w-16 h-16 bg-brand-100 rounded-full flex items-center justify-center mx-auto text-neutral-400">
                 <Filter className="w-8 h-8 text-brand-400" />

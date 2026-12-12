@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 import { CartProvider } from './context/CartContext';
 import { WishlistProvider } from './context/WishlistContext';
@@ -40,13 +39,13 @@ export function AppContent() {
     } else if (view === 'shop' && !category) {
       setSelectedCategory('all');
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const handleSelectProduct = (product: Product) => {
     setSelectedProduct(product);
     setCurrentView('detail');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const handleTrackOrderFromCheckout = (orderId: string) => {
@@ -67,7 +66,7 @@ export function AppContent() {
 
       {/* Main View with Smooth Page Transitions */}
       <div className="flex-1">
-        <AnimatePresence mode="wait">
+        <>
           {currentView === 'home' && (
             <PageTransition key="home">
               <HomePage
@@ -116,7 +115,7 @@ export function AppContent() {
               />
             </PageTransition>
           )}
-        </AnimatePresence>
+        </>
       </div>
 
       {/* Global Drawers & Modals */}
