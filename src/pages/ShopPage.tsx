@@ -265,23 +265,20 @@ export const ShopPage: React.FC<ShopPageProps> = ({
               </button>
             </div>
           ) : (
-            <motion.div
-              layout
+            <div
               className={`grid grid-cols-2 ${
                 gridCols === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
               } gap-3 sm:gap-6`}
             >
-              <AnimatePresence>
-                {filteredProducts.map(product => (
+              {filteredProducts.map(product => (
                   <ProductCard
                     key={product.id}
                     product={product}
                     onSelect={onSelectProduct}
                     onQuickView={onQuickView}
                   />
-                ))}
-              </AnimatePresence>
-            </motion.div>
+              ))}
+            </div>
           )}
         </main>
       </div>

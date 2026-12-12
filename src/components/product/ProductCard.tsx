@@ -46,20 +46,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   };
 
   return (
-    <motion.div
-      layout
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      whileHover={{ y: -6 }}
-      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+    <div
       className="fashion-product group flex flex-col bg-white rounded-2xl overflow-hidden border border-brand-200/60 shadow-sm hover:shadow-floating transition-all duration-300 cursor-pointer text-right"
       onClick={() => onSelect(product)}
     >
       {/* Image Container with Badges & Hover Actions */}
       <div className="relative aspect-[3/4] w-full overflow-hidden bg-brand-100/40">
         {product.images && product.images.length > 0 && product.images[0] ? (
-          <motion.img
+          <img
             src={product.images[0]}
             alt={product.name}
             loading="lazy"
@@ -165,6 +159,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </motion.button>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
