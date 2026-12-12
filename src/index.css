@@ -129,3 +129,22 @@ body { background: var(--paper); color: var(--ink); }
   .fashion-home > section:first-child { min-height:78vh; }
   .fashion-product > div:last-child { padding:.65rem 0; }
 }
+
+/* Consistent finish across storefront controls and content surfaces. */
+:focus-visible { outline: 2px solid #81734f; outline-offset: 3px; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.fashion-home > section:not(:first-child) { scroll-margin-top: 7rem; }
+.fashion-home > section:not(:first-child) > div:first-child h2 { line-height:1.25; }
+.fashion-home > section:not(:first-child) button { transition:color .18s ease, background-color .18s ease; }
+.fashion-product > div:last-child button { min-height:2.6rem; }
+.editorial-navbar nav .bg-dark { background:#262720; }
+.editorial-navbar nav .text-accent { color:#766b4d; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}
+
+@media (max-width: 768px) {
+  .backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-xl { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+  .fashion-product { content-visibility:auto; contain-intrinsic-size:auto 28rem; }
+}

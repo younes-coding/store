@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Sparkles } from 'lucide-react';
 import { AuthProvider, useAuth } from './context/AuthContext';
@@ -6,13 +6,14 @@ import { ToastProvider } from './context/ToastContext';
 import { AdminLanguageProvider, useAdminLanguage } from './context/AdminLanguageContext';
 import { Sidebar, type AdminTab } from './components/Sidebar';
 import { LoginPage } from './pages/LoginPage';
-import { OverviewPage } from './pages/OverviewPage';
-import { ProductsPage } from './pages/ProductsPage';
-import { OrdersPage } from './pages/OrdersPage';
-import { CategoriesPage } from './pages/CategoriesPage';
-import { SettingsPage } from './pages/SettingsPage';
-import { StorefrontPage } from './pages/StorefrontPage';
 import { LiveOrdersProvider, useLiveOrders } from './context/LiveOrdersContext';
+
+const OverviewPage = lazy(() => import('./pages/OverviewPage').then(module => ({ default: module.OverviewPage })));
+const ProductsPage = lazy(() => import('./pages/ProductsPage').then(module => ({ default: module.ProductsPage })));
+const OrdersPage = lazy(() => import('./pages/OrdersPage').then(module => ({ default: module.OrdersPage })));
+const CategoriesPage = lazy(() => import('./pages/CategoriesPage').then(module => ({ default: module.CategoriesPage })));
+const SettingsPage = lazy(() => import('./pages/SettingsPage').then(module => ({ default: module.SettingsPage })));
+const StorefrontPage = lazy(() => import('./pages/StorefrontPage').then(module => ({ default: module.StorefrontPage })));
 
 function DashboardLayout() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -43,7 +44,7 @@ function DashboardLayout() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col lg:flex-row bg-brand-50 text-dark overflow-x-hidden">
+    <div className="admin-dashboard-shell min-h-screen flex flex-col lg:flex-row bg-brand-50 text-dark overflow-x-hidden">
       {/* Mobile Sticky Luxury Header Bar */}
       <header className="lg:hidden sticky top-0 z-40 bg-dark text-white px-4 py-3.5 flex items-center justify-between border-b border-neutral-800 shadow-md">
         <div className="flex items-center gap-3">
@@ -102,7 +103,7 @@ function DashboardLayout() {
       />
 
       {/* Main Content View with Dynamic Responsive Padding */}
-      <main className="flex-1 p-3.5 sm:p-6 lg:p-10 max-w-7xl mx-auto w-full min-w-0 overflow-y-auto">
+      <main className="admin-content flex-1 p-3.5 sm:p-6 lg:p-10 max-w-7xl mx-auto w-full min-w-0 overflow-y-auto">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
@@ -111,6 +112,7 @@ function DashboardLayout() {
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.15, ease: 'easeOut' }}
           >
+            <Suspense fallback={<div className="min-h-[50vh]" aria-label="Loading section" />}>
             {activeTab === 'overview' && (
               <OverviewPage onNavigateToTab={(tab) => setActiveTab(tab)} />
             )}
@@ -119,6 +121,7 @@ function DashboardLayout() {
             {activeTab === 'orders' && <OrdersPage />}
             {activeTab === 'categories' && <CategoriesPage />}
             {activeTab === 'settings' && <SettingsPage />}
+            </Suspense>
           </motion.div>
         </AnimatePresence>
       </main>

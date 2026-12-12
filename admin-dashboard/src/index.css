@@ -60,3 +60,33 @@
   .admin-page-card { border-radius: 1rem; }
   .admin-modal-panel { max-height: calc(100dvh - 1.5rem); overflow-y: auto; }
 }
+
+:root {
+  --admin-ink: #24251f;
+  --admin-paper: #f5f4ef;
+  --admin-line: #e4e2d9;
+}
+
+.admin-dashboard-shell { background:var(--admin-paper); color:var(--admin-ink); }
+.admin-content > div > div { min-width:0; }
+.admin-content h1 { font-size:clamp(1.65rem, 3vw, 2.2rem); line-height:1.2; }
+.admin-sidebar { border-color:#30312b; }
+.admin-table-scroll { scrollbar-color:#b8b5a8 transparent; scrollbar-width:thin; }
+.admin-table-scroll table { border-collapse:separate; border-spacing:0; }
+.admin-table-scroll thead { background:#f4f2ec; }
+.admin-table-scroll th { color:#696a60; font-size:.68rem; letter-spacing:.04em; white-space:nowrap; }
+.admin-table-scroll td { vertical-align:middle; }
+
+@media (max-width: 640px) {
+  .admin-content { padding:1rem; }
+  .admin-content .space-y-8 { row-gap:1.25rem; }
+  .admin-content .rounded-3xl { border-radius:1rem; }
+  .admin-content .p-6 { padding:1rem; }
+  .admin-content .admin-table-scroll { margin-inline:-.25rem; }
+  .admin-content input, .admin-content select, .admin-content textarea { min-height:2.75rem; }
+  .admin-modal-panel { width:min(100%, 40rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+}

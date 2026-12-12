@@ -163,7 +163,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   return (
     <>
       {/* Desktop Persistent Sidebar */}
-      <aside className="hidden lg:flex w-64 border-l border-neutral-800 flex-col shrink-0 h-screen sticky top-0 z-30">
+      <aside className="admin-sidebar hidden lg:flex w-64 border-l border-neutral-800 flex-col shrink-0 h-screen sticky top-0 z-30">
         {sidebarContent}
       </aside>
 

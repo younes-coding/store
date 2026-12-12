@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { CartProvider } from './context/CartContext';
 import { WishlistProvider } from './context/WishlistContext';
@@ -16,12 +16,13 @@ import { CartDrawer } from './components/cart/CartDrawer';
 import { WishlistDrawer } from './components/cart/WishlistDrawer';
 import { PolicyModal, type PolicyType } from './components/common/PolicyModal';
 
-import { HomePage } from './pages/HomePage';
-import { ShopPage } from './pages/ShopPage';
-import { ProductDetailPage } from './pages/ProductDetailPage';
-import { CheckoutPage } from './pages/CheckoutPage';
-import { OrderTrackingPage } from './pages/OrderTrackingPage';
 import { type Product } from './data/products';
+
+const HomePage = lazy(() => import('./pages/HomePage').then(module => ({ default: module.HomePage })));
+const ShopPage = lazy(() => import('./pages/ShopPage').then(module => ({ default: module.ShopPage })));
+const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage').then(module => ({ default: module.ProductDetailPage })));
+const CheckoutPage = lazy(() => import('./pages/CheckoutPage').then(module => ({ default: module.CheckoutPage })));
+const OrderTrackingPage = lazy(() => import('./pages/OrderTrackingPage').then(module => ({ default: module.OrderTrackingPage })));
 
 export function AppContent() {
   const [currentView, setCurrentView] = useState<ViewMode>('home');
@@ -66,7 +67,7 @@ export function AppContent() {
 
       {/* Main View with Smooth Page Transitions */}
       <div className="flex-1">
-        <>
+        <Suspense fallback={<div className="min-h-[50vh]" aria-label="Loading page" />}>
           {currentView === 'home' && (
             <PageTransition key="home">
               <HomePage
@@ -115,7 +116,7 @@ export function AppContent() {
               />
             </PageTransition>
           )}
-        </>
+        </Suspense>
       </div>
 
       {/* Global Drawers & Modals */}

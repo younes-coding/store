@@ -76,6 +76,9 @@ export const HomePage: React.FC<HomePageProps> = ({
           <img
             src={heroImageSrc}
             alt={t('heroBoutiqueTitle')}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-center"
           />
           {/* Luminous Cream Overlay for High Typography Contrast */}
@@ -227,6 +230,8 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <img
                     src={displayImage}
                     alt={cat.label}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                   />
                 ) : (
@@ -331,6 +336,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               <>
                 <img
                   src={heritageImg}
+                  loading="lazy"
+                  decoding="async"
                   alt="تشكيلة متجر يونس سارتوريال"
                   className="w-full h-full object-cover"
                 />

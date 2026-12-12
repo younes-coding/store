@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 import { type Product, type ProductColor } from '../data/products';
 
 export interface CartItem {
@@ -134,9 +134,10 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const appliedDiscount = Math.round((subtotal * discountPercent) / 100);
   const shippingCost = subtotal >= FREE_SHIPPING_THRESHOLD || subtotal === 0 ? 0 : STANDARD_SHIPPING_COST;
   const finalTotal = Math.max(0, subtotal - appliedDiscount + shippingCost);
+  const cartActions = useMemo(() => ({ addToCart }), [addToCart]);
 
   return (
-    <CartActionsContext.Provider value={{ addToCart }}>
+    <CartActionsContext.Provider value={cartActions}>
     <CartContext.Provider
       value={{
         cart,
