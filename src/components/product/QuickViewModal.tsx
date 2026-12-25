@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { X, Star, ShoppingBag, Heart, Check, ArrowLeft } from 'lucide-react';
 import { type Product, type ProductColor } from '../../data/products';
 import { useCart } from '../../context/CartContext';
@@ -43,17 +44,26 @@ const QuickViewModalContent: React.FC<QuickViewModalContentProps> = ({
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto p-4 sm:p-6 md:p-10 flex items-center justify-center">
       {/* Backdrop Overlay */}
-      <div
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
         onClick={onClose}
-        className="fixed inset-0 bg-dark/70"
+        className="fixed inset-0 bg-dark/70 backdrop-blur-md"
       />
 
       {/* Modal Window */}
-      <div className="relative bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl z-10 border border-brand-200">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95, y: 20 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.95, y: 20 }}
+        transition={{ type: 'spring', damping: 25, stiffness: 300 }}
+        className="relative bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl z-10 border border-brand-200"
+      >
           {/* Close button */}
           <button
             onClick={onClose}
-            className="absolute top-4 left-4 z-20 p-2.5 rounded-full bg-white/90 text-dark hover:bg-dark hover:text-white transition-colors shadow-sm cursor-pointer"
+            className="absolute top-4 left-4 z-20 p-2.5 rounded-full bg-white/80 backdrop-blur-md text-dark hover:bg-dark hover:text-white transition-colors shadow-sm"
             aria-label="إغلاق النافذة"
           >
             <X className="w-5 h-5" />
@@ -64,11 +74,12 @@ const QuickViewModalContent: React.FC<QuickViewModalContentProps> = ({
             <div className="p-6 bg-brand-50 flex flex-col justify-between">
               <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-white shadow-sm mb-4">
                 {product.images && product.images.length > 0 && product.images[selectedImage] ? (
-                  <img
+                  <motion.img
                     key={selectedImage}
+                    initial={{ opacity: 0.8 }}
+                    animate={{ opacity: 1 }}
                     src={product.images[selectedImage]}
                     alt={product.name}
-                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 ) : (
@@ -109,8 +120,8 @@ const QuickViewModalContent: React.FC<QuickViewModalContentProps> = ({
                   <span className="font-semibold text-accent">
                     {product.categoryLabel}
                   </span>
-                  <div className="flex items-center gap-1 text-accent font-medium">
-                    <Star className="w-4 h-4 fill-accent" />
+                  <div className="flex items-center gap-1 text-amber-500 font-medium">
+                    <Star className="w-4 h-4 fill-amber-400" />
                     <span>{product.rating}</span>
                     <span>({product.reviewCount} تقييم)</span>
                   </div>
@@ -199,7 +210,7 @@ const QuickViewModalContent: React.FC<QuickViewModalContentProps> = ({
                     onClick={() => toggleWishlist(product.id)}
                     className={`p-3.5 rounded-xl border transition-colors flex items-center justify-center ${
                       isLiked
-                        ? 'border-accent bg-accent-light/40 text-accent'
+                        ? 'border-rose-500 bg-rose-50 text-rose-500'
                         : 'border-brand-200 text-dark hover:bg-brand-100'
                     }`}
                     title="قائمة الأمنيات"
@@ -221,7 +232,7 @@ const QuickViewModalContent: React.FC<QuickViewModalContentProps> = ({
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
   );
 };
@@ -232,7 +243,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
   onViewFullDetail
 }) => {
   return (
-    <>
+    <AnimatePresence>
       {product && (
         <QuickViewModalContent
           key={product.id}
@@ -241,7 +252,7 @@ export const QuickViewModal: React.FC<QuickViewModalProps> = ({
           onViewFullDetail={onViewFullDetail}
         />
       )}
-    </>
+    </AnimatePresence>
   );
 };
 

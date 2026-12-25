@@ -1,14 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import {
+import { motion, AnimatePresence } from 'framer-motion';
+import { 
   Phone,
   Smartphone,
-  Package,
-  Truck,
-  CheckCircle2,
-  Clock,
-  MessageCircle,
-  ArrowRight,
-  MapPin,
+  Package, 
+  Truck, 
+  CheckCircle2, 
+  Clock, 
+  MessageCircle, 
+  ArrowRight, 
+  MapPin, 
   Calendar,
   AlertCircle
 } from 'lucide-react';
@@ -225,15 +226,25 @@ export const OrderTrackingPage: React.FC<{
 
       {/* Error Notice */}
       {error && (
-        <div className="bg-brand-100 border border-brand-200 text-brand-700 p-4 sm:p-5 rounded-2xl text-xs flex items-start sm:items-center gap-3 max-w-2xl mx-auto mb-10 shadow-sm leading-relaxed">
-          <AlertCircle className="w-5 h-5 shrink-0 text-accent mt-0.5 sm:mt-0" />
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="bg-amber-50 border border-amber-200 text-amber-900 p-4 sm:p-5 rounded-2xl text-xs flex items-start sm:items-center gap-3 max-w-2xl mx-auto mb-10 shadow-sm leading-relaxed"
+        >
+          <AlertCircle className="w-5 h-5 shrink-0 text-amber-600 mt-0.5 sm:mt-0" />
           <span>{error}</span>
-        </div>
+        </motion.div>
       )}
 
       {/* Tracked Order Details View */}
-      {order && (
-        <div className="space-y-8">
+      <AnimatePresence>
+        {order && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
+            className="space-y-8"
+          >
             {/* Top Status Header Card */}
             <div className="bg-white p-6 sm:p-8 rounded-3xl border border-brand-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-2">
@@ -242,12 +253,12 @@ export const OrderTrackingPage: React.FC<{
                     <Smartphone className="w-3.5 h-3.5 text-accent" />
                     <span>طلبية: {order.customer.fullName}</span>
                   </span>
-                  <span className={`text-xs font-bold px-3 py-1.5 rounded-xl border ${
-                    order.status === 'Delivered'
-                      ? 'bg-accent-light/45 text-dark border-accent/40'
+                  <span className={`text-xs font-bold px-3 py-1.5 rounded-xl ${
+                    order.status === 'Delivered' 
+                      ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
                       : order.status === 'Cancelled'
-                      ? 'bg-dark text-brand-50 border-dark'
-                      : 'bg-brand-100 text-dark border-brand-200'
+                      ? 'bg-red-100 text-red-800 border border-red-200'
+                      : 'bg-amber-100 text-amber-800 border border-amber-200'
                   }`}>
                     {order.status === 'Pending' && '⏳ قيد المراجعة والتأكيد'}
                     {order.status === 'Processing' && '🧵 جاري التجهيز والتغليف الملكي'}
@@ -271,7 +282,7 @@ export const OrderTrackingPage: React.FC<{
               <div className="flex items-center gap-3">
                 <button
                   onClick={handleWhatsAppInquiry}
-                  className="px-4 py-2.5 bg-[#5C6F5D] hover:bg-[#4B5C4C] text-white rounded-xl text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer shadow-sm"
+                  className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-semibold flex items-center gap-2 transition-colors cursor-pointer shadow-sm"
                 >
                   <MessageCircle className="w-4 h-4" />
                   استفسار فوري عبر واتساب
@@ -399,8 +410,9 @@ export const OrderTrackingPage: React.FC<{
                 </div>
               </div>
             </div>
-        </div>
-      )}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

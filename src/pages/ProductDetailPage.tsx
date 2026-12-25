@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Star,
   ShoppingBag,
@@ -104,13 +105,18 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
         <div className="lg:col-span-7 space-y-4">
           <div className="relative aspect-[3/4] w-full rounded-3xl overflow-hidden bg-brand-100/50 shadow-md border border-brand-200">
             {product.images && product.images.length > 0 && product.images[activeImageIndex] ? (
-              <img
-                key={activeImageIndex}
-                src={product.images[activeImageIndex]}
-                alt={product.name}
-                decoding="async"
-                className="w-full h-full object-cover"
-              />
+              <AnimatePresence mode="wait">
+                <motion.img
+                  key={activeImageIndex}
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.35 }}
+                  src={product.images[activeImageIndex]}
+                  alt={product.name}
+                  className="w-full h-full object-cover"
+                />
+              </AnimatePresence>
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-brand-100/80 to-brand-50 p-8 text-center select-none">
                 <div className="w-24 h-24 rounded-full bg-white shadow-md border border-brand-200 flex items-center justify-center mb-4">
@@ -135,8 +141,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               </button>
               <button
                 onClick={handleWishlistToggle}
-                className={`p-3 rounded-full transition-colors shadow-sm cursor-pointer ${
-                  isLiked ? 'bg-accent text-white' : 'bg-white/90 text-dark hover:bg-white hover:text-accent'
+                className={`p-3 rounded-full backdrop-blur-md transition-colors shadow-sm cursor-pointer ${
+                  isLiked ? 'bg-rose-500 text-white' : 'bg-white/90 text-dark hover:bg-white hover:text-rose-500'
                 }`}
                 title="حفظ في المفضلة"
               >
@@ -146,8 +152,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
             {/* Live Stock Badge */}
             {product.stockCount <= 5 && (
-              <div className="absolute bottom-4 right-4 bg-dark/90 text-white px-3.5 py-1.5 rounded-full text-xs font-bold border border-accent/40 flex items-center gap-1.5 shadow-lg">
-                <span className="w-2 h-2 rounded-full bg-accent" />
+              <div className="absolute bottom-4 right-4 bg-dark/90 text-white backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold border border-amber-500/30 flex items-center gap-1.5 shadow-lg">
+                <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
                 <span>إصدار محدود — متبقي {product.stockCount} قطع فقط</span>
               </div>
             )}
@@ -180,8 +186,8 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               <span className="font-bold text-accent text-sm tracking-wider">
                 {product.categoryLabel}
               </span>
-              <div className="flex items-center gap-1.5 text-accent font-bold">
-                <Star className="w-4 h-4 fill-accent" />
+              <div className="flex items-center gap-1.5 text-amber-500 font-bold">
+                <Star className="w-4 h-4 fill-amber-400" />
                 <span>{product.rating}</span>
                 <span className="text-neutral-400 font-normal">({product.reviewCount} تقييم حقيقي)</span>
               </div>
@@ -287,7 +293,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             {/* Direct Instant WhatsApp Order Button */}
             <button
               onClick={handleWhatsAppQuickOrder}
-              className="w-full py-3.5 bg-[#5C6F5D] hover:bg-[#4B5C4C] text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-colors shadow-sm cursor-pointer"
+              className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer"
             >
               <MessageCircle className="w-4 h-4" />
               <span>طلب مباشر بنقرة واحدة عبر WhatsApp (دفع عند الاستلام)</span>

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { X, ShieldCheck, Truck, RotateCcw, HelpCircle, PhoneCall, Mail, MapPin, CheckCircle2 } from 'lucide-react';
 import { type FaqItem, DEFAULT_FAQS } from '../../data/faqs';
 
@@ -44,15 +45,24 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ type, onClose }) => {
   if (!type) return null;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 sm:p-6 text-right">
-      {/* Backdrop */}
-      <div
-        onClick={onClose}
-        className="fixed inset-0 bg-dark/70"
-      />
+    <AnimatePresence>
+      <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 sm:p-6 text-right">
+        {/* Backdrop */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={onClose}
+          className="fixed inset-0 bg-dark/70 backdrop-blur-sm"
+        />
 
-      {/* Modal Box */}
-      <div className="relative bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-brand-200 z-10 max-h-[85vh] overflow-y-auto">
+        {/* Modal Box */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95, y: 20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={{ opacity: 0, scale: 0.95, y: 20 }}
+          className="relative bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl border border-brand-200 z-10 max-h-[85vh] overflow-y-auto"
+        >
           {/* Close button */}
           <button
             onClick={onClose}
@@ -77,7 +87,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ type, onClose }) => {
               <div className="space-y-4 text-xs text-neutral-600 leading-relaxed">
                 <div className="p-4 bg-brand-50 rounded-2xl border border-brand-200 space-y-2">
                   <h4 className="font-bold text-dark flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-accent" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                     مدة التوصيل:
                   </h4>
                   <ul className="list-disc list-inside space-y-1 mr-2">
@@ -89,7 +99,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ type, onClose }) => {
 
                 <div className="p-4 bg-brand-50 rounded-2xl border border-brand-200 space-y-2">
                   <h4 className="font-bold text-dark flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-accent" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                     المعاينة قبل الدفع:
                   </h4>
                   <p>
@@ -99,7 +109,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ type, onClose }) => {
 
                 <div className="p-4 bg-brand-50 rounded-2xl border border-brand-200 space-y-2">
                   <h4 className="font-bold text-dark flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-accent" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
                     التغليف الملكي الفاخر:
                   </h4>
                   <p>
@@ -209,7 +219,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ type, onClose }) => {
 
               <button
                 onClick={() => window.open(`https://wa.me/213${storeSettings.contactPhone.replace(/^0/, '').replace(/\s+/g, '')}`, '_blank')}
-                className="w-full py-3.5 bg-[#5C6F5D] hover:bg-[#4B5C4C] text-white rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 محادثة مباشرة عبر WhatsApp
               </button>
@@ -248,7 +258,8 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ type, onClose }) => {
               إغلاق
             </button>
           </div>
+        </motion.div>
       </div>
-    </div>
+    </AnimatePresence>
   );
 };

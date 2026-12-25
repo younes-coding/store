@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { motion } from 'framer-motion';
 import { ArrowRight, ShoppingBag, CheckCircle, Truck } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
@@ -424,7 +425,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigateToShop, on
                     </div>
                     <span className="font-bold text-dark">
                       {wilayaShippingCost === 0 ? (
-                        <span className="text-accent bg-accent-light/40 px-2.5 py-0.5 rounded-full text-xs font-bold">توصيل مجاني</span>
+                        <span className="text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full text-xs font-bold">توصيل مجاني</span>
                       ) : (
                         <span className="text-dark font-serif text-sm">{formatPrice(wilayaShippingCost)}</span>
                       )}
@@ -518,7 +519,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigateToShop, on
 
                 <div className="flex justify-between items-center">
                   <span>رسوم التوصيل ({formData.wilaya.split('(')[0].trim()})</span>
-                  <span className={`font-semibold ${wilayaShippingCost === 0 ? 'text-accent font-bold' : 'text-dark font-serif'}`}>
+                  <span className={`font-semibold ${wilayaShippingCost === 0 ? 'text-emerald-700 font-bold' : 'text-dark font-serif'}`}>
                     {wilayaShippingCost === 0 ? 'توصيل مجاني' : formatPrice(wilayaShippingCost)}
                   </span>
                 </div>
@@ -530,10 +531,11 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigateToShop, on
               </div>
 
               {/* Submit CTA */}
-              <button
+              <motion.button
+                whileTap={{ scale: 0.98 }}
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-4 bg-brand-500 hover:bg-[#4B5C4C] disabled:bg-brand-300 text-white rounded-xl font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-luxury active:scale-[0.99] transition-transform cursor-pointer"
+                className="w-full py-4 bg-dark hover:bg-neutral-800 disabled:bg-neutral-400 text-white rounded-xl font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-luxury transition-all cursor-pointer"
               >
                 {isSubmitting ? (
                   <span className="flex items-center gap-2">
@@ -542,11 +544,11 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigateToShop, on
                   </span>
                 ) : (
                   <>
-                    <CheckCircle className="w-4 h-4 text-accent-light" />
+                    <CheckCircle className="w-4 h-4 text-accent" />
                     <span>تأكيد وإرسال الطلب ({formatPrice(orderGrandTotal)})</span>
                   </>
                 )}
-              </button>
+              </motion.button>
             </div>
           </div>
         </form>

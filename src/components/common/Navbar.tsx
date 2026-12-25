@@ -3,6 +3,7 @@ import { ShoppingBag, Heart, Menu, X, Sparkles, Truck } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useWishlist } from '../../context/WishlistContext';
 import { useLanguage } from '../../context/LanguageContext';
+import { motion, AnimatePresence } from 'framer-motion';
 
 export type ViewMode = 'home' | 'shop' | 'detail' | 'checkout' | 'track';
 
@@ -55,7 +56,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         <div className="flex-1 md:flex-initial text-center flex items-center justify-center gap-2">
-          <Sparkles className="w-3.5 h-3.5 text-accent shrink-0" />
+          <Sparkles className="w-3.5 h-3.5 text-accent animate-pulse shrink-0" />
           <span className="truncate">{t('topBanner')}</span>
         </div>
 
@@ -94,7 +95,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <span>{t('navHome')}</span>
               {currentView === 'home' && (
-                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent rounded-full" />
+                <motion.div
+                  layoutId="activeNavTab"
+                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent rounded-full"
+                />
               )}
             </button>
 
@@ -106,7 +110,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <span>{t('navCollection')}</span>
               {currentView === 'shop' && (
-                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent rounded-full" />
+                <motion.div
+                  layoutId="activeNavTab"
+                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent rounded-full"
+                />
               )}
             </button>
 
@@ -119,7 +126,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               <Truck className="w-4 h-4 text-accent" />
               <span>تتبع الطلب</span>
               {currentView === 'track' && (
-                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent rounded-full" />
+                <motion.div
+                  layoutId="activeNavTab"
+                  className="absolute bottom-0 left-0 right-0 h-0.5 bg-accent rounded-full"
+                />
               )}
             </button>
 
@@ -169,32 +179,51 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             {/* Shopping Bag Button (حقيبة التسوق فقط) */}
-            <button
+            <motion.button
+              whileTap={{ scale: 0.95 }}
               onClick={toggleCart}
-              className="relative flex items-center justify-center gap-1.5 py-2 px-3 sm:px-3.5 rounded-full bg-dark text-white hover:bg-neutral-800 active:scale-95 transition-transform shadow-sm cursor-pointer shrink-0"
+              className="relative flex items-center justify-center gap-1.5 py-2 px-3 sm:px-3.5 rounded-full bg-dark text-white hover:bg-neutral-800 transition-colors shadow-sm cursor-pointer shrink-0"
               aria-label="حقيبة التسوق"
             >
               <ShoppingBag className="w-4 h-4 text-brand-100" />
               <span className="text-xs font-bold hidden sm:inline">{t('navBag')}</span>
-              <span className="w-5 h-5 bg-accent text-dark text-[11px] font-bold rounded-full flex items-center justify-center shadow-xs">
-                {totalItems}
-              </span>
-            </button>
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={totalItems}
+                  initial={{ scale: 0.6, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.6, opacity: 0 }}
+                  className="w-5 h-5 bg-accent text-dark text-[11px] font-bold rounded-full flex items-center justify-center shadow-xs"
+                >
+                  {totalItems}
+                </motion.span>
+              </AnimatePresence>
+            </motion.button>
           </div>
         </div>
       </nav>
 
       {/* Mobile Drawer Menu (Luxury Slide-over) */}
-      {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-50 overflow-hidden lg:hidden">
-          {/* Backdrop */}
-          <div
-            onClick={() => setIsMobileMenuOpen(false)}
-            className="fixed inset-0 bg-dark/60"
-          />
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <div className="fixed inset-0 z-50 overflow-hidden lg:hidden">
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="fixed inset-0 bg-dark/60 backdrop-blur-sm"
+            />
 
-          {/* Drawer */}
-          <div className="fixed inset-y-0 right-0 max-w-xs w-full bg-[#F7F1E8] shadow-2xl flex flex-col justify-between p-6 overflow-y-auto text-right border-l border-brand-200">
+            {/* Drawer */}
+            <motion.div
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', damping: 26, stiffness: 220 }}
+              className="fixed inset-y-0 right-0 max-w-xs w-full bg-[#FAF8F5] shadow-2xl flex flex-col justify-between p-6 overflow-y-auto text-right border-l border-brand-200"
+            >
               <div className="space-y-6">
                 {/* Drawer Header */}
                 <div className="flex items-center justify-between pb-4 border-b border-brand-200">
@@ -312,13 +341,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                 >
                   <span>اتصل بنا مباشرة: 0657533005</span>
                 </a>
-                <div className="text-center text-[10px] text-neutral-500">
+                <div className="text-center text-[10px] text-neutral-400">
                   <span>الدفع عند الاستلام • التوصيل لباب منزلك</span>
                 </div>
               </div>
+            </motion.div>
           </div>
-        </div>
-      )}
+        )}
+      </AnimatePresence>
     </header>
   );
 };

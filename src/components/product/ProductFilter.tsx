@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, ChevronUp, X, Filter, RefreshCw } from 'lucide-react';
 import { CATEGORIES } from '../../data/products';
 import { useProducts } from '../../context/ProductContext';
@@ -121,9 +122,9 @@ export const ProductFilter: React.FC<ProductFilterProps> = ({
             ))}
 
             {filters.isSaleOnly && (
-              <span className="px-2.5 py-1 bg-accent-light/40 text-dark rounded-full text-xs font-bold border border-accent/30 flex items-center gap-1">
+              <span className="px-2.5 py-1 bg-rose-50 text-rose-700 rounded-full text-xs font-bold border border-rose-200 flex items-center gap-1">
                 التخفيضات فقط
-                <X className="w-3 h-3 cursor-pointer text-brand-600 hover:text-dark mr-1" onClick={() => onFilterChange({ ...filters, isSaleOnly: false })} />
+                <X className="w-3 h-3 cursor-pointer text-rose-500 hover:text-rose-700 mr-1" onClick={() => onFilterChange({ ...filters, isSaleOnly: false })} />
               </span>
             )}
           </div>
@@ -140,8 +141,14 @@ export const ProductFilter: React.FC<ProductFilterProps> = ({
           {openSections.categories ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
         </button>
 
-        {openSections.categories && (
-          <div className="space-y-1.5 overflow-hidden">
+        <AnimatePresence initial={false}>
+          {openSections.categories && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="space-y-1.5 overflow-hidden"
+            >
               <button
                 onClick={() => handleCategorySelect('all')}
                 className={`w-full flex items-center justify-between text-xs py-2 px-3 rounded-xl transition-colors cursor-pointer ${
@@ -177,8 +184,9 @@ export const ProductFilter: React.FC<ProductFilterProps> = ({
                   </button>
                 );
               })}
-          </div>
-        )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Sizes Grid */}
@@ -191,8 +199,14 @@ export const ProductFilter: React.FC<ProductFilterProps> = ({
           {openSections.sizes ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
         </button>
 
-        {openSections.sizes && (
-          <div className="flex flex-wrap gap-2 overflow-hidden">
+        <AnimatePresence initial={false}>
+          {openSections.sizes && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="flex flex-wrap gap-2 overflow-hidden"
+            >
               {AVAILABLE_SIZES.map(size => {
                 const isSelected = filters.sizes.includes(size);
                 return (
@@ -209,8 +223,9 @@ export const ProductFilter: React.FC<ProductFilterProps> = ({
                   </button>
                 );
               })}
-          </div>
-        )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Color Badges */}
@@ -223,8 +238,14 @@ export const ProductFilter: React.FC<ProductFilterProps> = ({
           {openSections.colors ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
         </button>
 
-        {openSections.colors && (
-          <div className="flex flex-wrap gap-2 overflow-hidden">
+        <AnimatePresence initial={false}>
+          {openSections.colors && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="flex flex-wrap gap-2 overflow-hidden"
+            >
               {AVAILABLE_COLORS.map(colorName => {
                 const isSelected = filters.colors.includes(colorName);
                 return (
@@ -241,8 +262,9 @@ export const ProductFilter: React.FC<ProductFilterProps> = ({
                   </button>
                 );
               })}
-          </div>
-        )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Checkbox Badges */}
