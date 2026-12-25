@@ -97,7 +97,7 @@ export const ProductReviews: React.FC<{
         <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-right">
           <div className="w-24 h-24 rounded-2xl bg-brand-50 border border-brand-200 flex flex-col items-center justify-center">
             <span className="font-serif text-3xl font-bold text-dark">{rating.toFixed(1)}</span>
-            <div className="flex text-amber-400 mt-1">
+            <div className="flex text-accent mt-1">
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="w-3.5 h-3.5 fill-current" />
               ))}
@@ -110,7 +110,7 @@ export const ProductReviews: React.FC<{
             <p className="text-xs text-neutral-500 mt-1">
               جميع التقييمات صادرة من عملاء حقيقيين استلموا وعاينوا أزياء LUMIÈRE
             </p>
-            <span className="inline-block mt-2 text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+            <span className="inline-block mt-2 text-xs font-semibold text-accent bg-accent-light/40 px-3 py-1 rounded-full border border-accent/30">
               ✓ 98% من العملاء يوصون باقتناء هذه القطعة
             </span>
           </div>
@@ -142,7 +142,7 @@ export const ProductReviews: React.FC<{
                 >
                   <Star
                     className={`w-6 h-6 ${
-                      star <= newRating ? 'text-amber-400 fill-amber-400' : 'text-neutral-300'
+                      star <= newRating ? 'text-accent fill-accent' : 'text-brand-300'
                     } transition-colors`}
                   />
                 </button>
@@ -208,7 +208,7 @@ export const ProductReviews: React.FC<{
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <div className="flex text-amber-400">
+                <div className="flex text-accent">
                   {[...Array(rev.rating)].map((_, i) => (
                     <Star key={i} className="w-3.5 h-3.5 fill-current" />
                   ))}
@@ -233,8 +233,8 @@ export const ProductReviews: React.FC<{
               </div>
 
               {rev.verified && (
-                <span className="flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
-                  <CheckCircle className="w-3 h-3 text-emerald-600" />
+                <span className="flex items-center gap-1 text-[10px] font-semibold text-accent bg-accent-light/40 px-2 py-0.5 rounded-full border border-accent/30">
+                  <CheckCircle className="w-3 h-3 text-accent" />
                   مشتري مؤكد
                 </span>
               )}

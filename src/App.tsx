@@ -52,7 +52,7 @@ export function AppContent() {
   const handleTrackOrderFromCheckout = (orderId: string) => {
     setTrackedOrderId(orderId);
     setCurrentView('track');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   return (
@@ -149,7 +149,7 @@ export function AppContent() {
         target="_blank"
         rel="noopener noreferrer"
         title="محادثة واتساب مباشرة"
-        className="fixed bottom-18 sm:bottom-6 right-4 sm:right-6 z-30 p-3 sm:p-3.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-110 flex items-center justify-center group flex-row-reverse"
+        className="fixed bottom-18 sm:bottom-6 right-4 sm:right-6 z-30 p-3 sm:p-3.5 bg-[#5C6F5D] hover:bg-[#4B5C4C] text-white rounded-full shadow-lg transition-transform duration-200 active:scale-95 flex items-center justify-center group flex-row-reverse"
       >
         <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" />
         <span className="max-w-0 overflow-hidden whitespace-nowrap group-hover:max-w-xs transition-all duration-500 ease-in-out group-hover:ml-2 text-xs font-bold">

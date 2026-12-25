@@ -1,5 +1,4 @@
 import React, { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Filter, SlidersHorizontal, Grid3X3, LayoutGrid } from 'lucide-react';
 import { ProductCard } from '../components/product/ProductCard';
 import { ProductFilter, type FilterState } from '../components/product/ProductFilter';
@@ -284,35 +283,24 @@ export const ShopPage: React.FC<ShopPageProps> = ({
       </div>
 
       {/* Mobile Filter Slide-Over Drawer */}
-      <AnimatePresence>
-        {isMobileFilterOpen && (
-          <div className="fixed inset-0 z-50 overflow-hidden lg:hidden">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setIsMobileFilterOpen(false)}
-              className="absolute inset-0 bg-dark/60 backdrop-blur-sm"
+      {isMobileFilterOpen && (
+        <div className="fixed inset-0 z-50 overflow-hidden lg:hidden">
+          <div
+            onClick={() => setIsMobileFilterOpen(false)}
+            className="absolute inset-0 bg-dark/60"
+          />
+          <div className="fixed inset-y-0 right-0 max-w-xs w-full bg-brand-50 shadow-2xl overflow-y-auto">
+            <ProductFilter
+              filters={filters}
+              onFilterChange={handleFilterChange}
+              onResetFilters={handleResetFilters}
+              totalResults={filteredProducts.length}
+              isMobileDrawer={true}
+              onCloseMobile={() => setIsMobileFilterOpen(false)}
             />
-            <motion.div
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 25, stiffness: 220 }}
-              className="fixed inset-y-0 right-0 max-w-xs w-full bg-brand-50 shadow-2xl overflow-y-auto"
-            >
-              <ProductFilter
-                filters={filters}
-                onFilterChange={handleFilterChange}
-                onResetFilters={handleResetFilters}
-                totalResults={filteredProducts.length}
-                isMobileDrawer={true}
-                onCloseMobile={() => setIsMobileFilterOpen(false)}
-              />
-            </motion.div>
           </div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
     </div>
   );
 };

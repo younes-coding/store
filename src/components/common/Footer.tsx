@@ -14,7 +14,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenPolicy }) => {
   };
 
   return (
-    <footer className="bg-dark text-brand-100 pt-16 pb-12 border-t border-neutral-800 text-right">
+    <footer className="bg-dark text-brand-100 pt-16 pb-12 border-t border-dark-muted text-right">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Top Badges Row */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pb-12 border-b border-neutral-800">
@@ -152,7 +152,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenPolicy }) => {
             {/* Direct WhatsApp Concierge Button */}
             <button
               onClick={handleWhatsAppChat}
-              className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
+              className="w-full py-3.5 bg-[#5C6F5D] hover:bg-[#4B5C4C] text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
             >
               <MessageCircle className="w-4 h-4" />
               <span>محادثة فورية مع خدمة العملاء عبر WhatsApp</span>

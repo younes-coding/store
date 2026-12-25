@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X, ArrowRight, Sparkles } from 'lucide-react';
 import { getLocalizedProduct, type Product } from '../../data/products';
 import { useLanguage } from '../../context/LanguageContext';
@@ -39,25 +38,15 @@ export const SearchModal: React.FC<SearchModalProps> = ({
       );
 
   return (
-    <AnimatePresence>
-      <div className="fixed inset-0 z-50 overflow-hidden flex flex-col items-center justify-start pt-16 sm:pt-24 px-4">
-        {/* Backdrop */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          onClick={onClose}
-          className="fixed inset-0 bg-dark/75 backdrop-blur-md"
-        />
+    <div className="fixed inset-0 z-50 overflow-hidden flex flex-col items-center justify-start pt-16 sm:pt-24 px-4">
+      {/* Backdrop */}
+      <div
+        onClick={onClose}
+        className="fixed inset-0 bg-dark/70"
+      />
 
-        {/* Search Container */}
-        <motion.div
-          initial={{ opacity: 0, y: -20, scale: 0.96 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: -20, scale: 0.96 }}
-          transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-          className="relative max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl z-10 border border-brand-200"
-        >
+      {/* Search Container */}
+      <div className="relative max-w-2xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl z-10 border border-brand-200">
           {/* Input Header */}
           <div className="p-4 sm:p-6 border-b border-brand-200 flex items-center gap-3 bg-brand-50">
             <Search className="w-6 h-6 text-accent shrink-0" />
@@ -150,8 +139,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
               </div>
             )}
           </div>
-        </motion.div>
+        </div>
       </div>
-    </AnimatePresence>
   );
 };

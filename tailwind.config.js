@@ -8,26 +8,26 @@ export default {
     extend: {
       colors: {
         brand: {
-          50: '#FAF8F5',
-          100: '#F4ECE1',
-          200: '#E8D9C5',
-          300: '#D5BE9F',
-          400: '#BE9E75',
-          500: '#A48154',
-          600: '#86643C',
-          700: '#66492A',
-          800: '#45301B',
-          900: '#23180D',
+          50: '#F7F1E8',
+          100: '#EFE9DF',
+          200: '#E1DCD3',
+          300: '#D4CFC6',
+          400: '#8E8A82',
+          500: '#5C6F5D',
+          600: '#4A4741',
+          700: '#35332F',
+          800: '#252422',
+          900: '#1C1B1A',
         },
         dark: {
-          DEFAULT: '#121212',
-          surface: '#1A1A1A',
-          muted: '#2A2A2A',
+          DEFAULT: '#1C1B1A',
+          surface: '#1C1B1A',
+          muted: '#2D2B28',
         },
         accent: {
-          DEFAULT: '#C5A059',
-          hover: '#B28C44',
-          light: '#EADBB8',
+          DEFAULT: '#5C6F5D',
+          hover: '#4B5C4C',
+          light: '#CED4B8',
         }
       },
       fontFamily: {

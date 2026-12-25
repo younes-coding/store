@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { X, Heart, ShoppingBag, Trash2 } from 'lucide-react';
 import { useWishlist } from '../../context/WishlistContext';
 import { useCart } from '../../context/CartContext';
@@ -45,33 +44,23 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
   };
 
   return (
-    <AnimatePresence>
+    <>
       {isOpen && (
         <div className="fixed inset-0 z-50 overflow-hidden">
           {/* Backdrop Overlay */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+          <div
             onClick={onClose}
-            className="absolute inset-0 bg-dark/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-dark/60"
           />
 
           <div className="fixed inset-y-0 left-0 max-w-full flex pr-0 sm:pr-10">
             {/* Side Drawer Box */}
-            <motion.div
-              initial={{ x: '-100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '-100%' }}
-              transition={{ type: 'spring', damping: 28, stiffness: 220 }}
-              className="w-screen max-w-full sm:max-w-md bg-brand-50 shadow-2xl flex flex-col justify-between border-r border-brand-200 text-right"
-            >
+            <div className="w-screen max-w-full sm:max-w-md bg-brand-50 shadow-2xl flex flex-col justify-between border-r border-brand-200 text-right">
               {/* Header */}
               <div className="p-6 border-b border-brand-200 flex items-center justify-between bg-white">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-rose-50 flex items-center justify-center text-rose-600">
-                    <Heart className="w-5 h-5 fill-rose-600" />
+                  <div className="w-9 h-9 rounded-full bg-brand-100 flex items-center justify-center text-accent">
+                    <Heart className="w-5 h-5 fill-accent" />
                   </div>
                   <div>
                     <h2 className="font-serif text-xl font-bold text-dark">
@@ -95,7 +84,7 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
               <div className="flex-1 overflow-y-auto p-6 space-y-4">
                 {wishlist.length === 0 ? (
                   <div className="h-full flex flex-col items-center justify-center text-center py-16">
-                    <div className="w-20 h-20 rounded-full bg-rose-50 flex items-center justify-center mb-4 text-rose-300">
+                    <div className="w-20 h-20 rounded-full bg-brand-100 flex items-center justify-center mb-4 text-accent">
                       <Heart className="w-10 h-10" />
                     </div>
                     <h3 className="font-serif text-2xl font-light text-dark mb-2">
@@ -115,22 +104,19 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
                     </button>
                   </div>
                 ) : (
-                  <AnimatePresence>
+                  <div className="space-y-4">
                     {wishlistProducts.map(product => (
-                      <motion.div
+                      <div
                         key={product.id}
-                        layout
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, height: 0, marginBottom: 0 }}
-                        transition={{ duration: 0.25 }}
                         className="flex gap-4 p-4 rounded-2xl bg-white border border-brand-200 shadow-sm relative group"
                       >
                         {/* Image */}
                         <img
                           src={product.images[0]}
                           alt={product.name}
-                          className="w-20 h-24 object-cover rounded-xl bg-neutral-100 shrink-0 border border-brand-200 cursor-pointer"
+                          loading="lazy"
+                          decoding="async"
+                          className="w-20 h-24 object-cover rounded-xl bg-brand-100 shrink-0 border border-brand-200 cursor-pointer"
                           onClick={() => {
                             onSelectProduct(product);
                             onClose();
@@ -170,16 +156,16 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
                             {/* Remove button */}
                             <button
                               onClick={() => toggleWishlist(product.id)}
-                              className="p-2 text-neutral-400 hover:text-rose-500 hover:bg-rose-50 rounded-xl transition-colors cursor-pointer"
+                              className="p-2 text-neutral-400 hover:text-dark hover:bg-brand-100 rounded-xl transition-colors cursor-pointer"
                               title="إزالة من المفضلة"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
                           </div>
                         </div>
-                      </motion.div>
+                      </div>
                     ))}
-                  </AnimatePresence>
+                  </div>
                 )}
               </div>
 
@@ -199,10 +185,10 @@ export const WishlistDrawer: React.FC<WishlistDrawerProps> = ({
                   </button>
                 </div>
               )}
-            </motion.div>
+            </div>
           </div>
         </div>
       )}
-    </AnimatePresence>
+    </>
   );
 };

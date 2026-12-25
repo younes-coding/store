@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { CheckCircle2, PackageCheck, Printer, Sparkles, MapPin, Phone, Truck, X } from 'lucide-react';
 import { type CartItem } from '../../context/CartContext';
 import { useCurrency } from '../../context/CurrencyContext';
@@ -37,13 +36,8 @@ export const OrderSuccessModal: React.FC<OrderSuccessModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto p-4 sm:p-6 md:p-10 flex items-center justify-center bg-dark/80 backdrop-blur-md">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9, y: 30 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={{ type: 'spring', damping: 25, stiffness: 260 }}
-        className="relative bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-10 z-10 shadow-2xl border border-brand-200 text-right"
-      >
+    <div className="fixed inset-0 z-50 overflow-y-auto p-4 sm:p-6 md:p-10 flex items-center justify-center bg-dark/75">
+      <div className="relative bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-10 z-10 shadow-2xl border border-brand-200 text-right">
         {/* Close Button (X) */}
         <button
           type="button"
@@ -57,14 +51,9 @@ export const OrderSuccessModal: React.FC<OrderSuccessModalProps> = ({
 
         {/* Top Celebration Icon */}
         <div className="text-center space-y-3 pb-6 border-b border-brand-200">
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ type: 'spring', delay: 0.2, stiffness: 300 }}
-            className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto shadow-inner"
-          >
+          <div className="w-16 h-16 rounded-full bg-brand-100 text-brand-500 flex items-center justify-center mx-auto shadow-inner">
             <CheckCircle2 className="w-10 h-10" />
-          </motion.div>
+          </div>
 
           <div className="flex items-center justify-center gap-2">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-accent bg-brand-100 px-3 py-1 rounded-full">
@@ -100,8 +89,8 @@ export const OrderSuccessModal: React.FC<OrderSuccessModalProps> = ({
                 <Phone className="w-3.5 h-3.5 text-accent" /> معلومات التواصل والدفع
               </span>
               <p className="font-mono">{customerData.phone}</p>
-              <p className="mt-2 text-[11px] text-emerald-700 font-semibold flex items-center gap-1">
-                <PackageCheck className="w-3.5 h-3.5 text-emerald-600" /> الدفع عند الاستلام بعد المعاينة (2-3 أيام)
+              <p className="mt-2 text-[11px] text-accent font-semibold flex items-center gap-1">
+                <PackageCheck className="w-3.5 h-3.5 text-accent" /> الدفع عند الاستلام بعد المعاينة (2-3 أيام)
               </p>
             </div>
           </div>
@@ -160,7 +149,7 @@ export const OrderSuccessModal: React.FC<OrderSuccessModalProps> = ({
             <span>العودة للتسوق</span>
           </button>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 };

@@ -12,10 +12,29 @@ interface ProductContextType {
 const ProductContext = createContext<ProductContextType | undefined>(undefined);
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const PRODUCTS_CACHE_KEY = 'younes_products_cache_v1';
+const CATEGORIES_CACHE_KEY = 'younes_categories_cache_v1';
+
+const readCached = <T,>(key: string, fallback: T): T => {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) return parsed as T;
+    }
+  } catch {
+    // Ignore storage read errors
+  }
+  return fallback;
+};
 
 export const ProductProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [products, setProducts] = useState<Product[]>(DEFAULT_PRODUCTS);
-  const [categories, setCategories] = useState<CategoryOption[]>(DEFAULT_CATEGORIES);
+  const [products, setProducts] = useState<Product[]>(() =>
+    readCached<Product[]>(PRODUCTS_CACHE_KEY, DEFAULT_PRODUCTS)
+  );
+  const [categories, setCategories] = useState<CategoryOption[]>(() =>
+    readCached<CategoryOption[]>(CATEGORIES_CACHE_KEY, DEFAULT_CATEGORIES)
+  );
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -26,11 +45,10 @@ export const ProductProvider: React.FC<{ children: React.ReactNode }> = ({ child
       if (res.ok) {
         const json = await res.json();
         if (json.success && Array.isArray(json.data) && json.data.length > 0) {
-          // Normalize IDs: ensure each product has .id (backend gives _id or id)
           const normalized: Product[] = json.data.map((p: any) => ({
             ...p,
             id: p.id || p._id,
-            colors: Array.isArray(p.colors) ? p.colors : [{ name: 'Default', hex: '#1A1A1A' }],
+            colors: Array.isArray(p.colors) ? p.colors : [{ name: 'Default', hex: '#1C1B1A' }],
             sizes: Array.isArray(p.sizes) ? p.sizes : ['M', 'L', 'XL', 'XXL'],
             images: Array.isArray(p.images) ? p.images : [],
             details: Array.isArray(p.details) ? p.details : [],
@@ -38,13 +56,15 @@ export const ProductProvider: React.FC<{ children: React.ReactNode }> = ({ child
             relatedIds: Array.isArray(p.relatedIds) ? p.relatedIds : []
           }));
           setProducts(normalized);
+          try {
+            localStorage.setItem(PRODUCTS_CACHE_KEY, JSON.stringify(normalized));
+          } catch {
+            // Ignore quota errors
+          }
         }
-      } else {
-        setProducts(DEFAULT_PRODUCTS);
       }
     } catch (err: any) {
-      console.warn('[Younes Shop API] Live API fallback to default products:', err.message);
-      setProducts(DEFAULT_PRODUCTS);
+      console.warn('[Younes Shop API] Live API fallback to cached/default products:', err.message);
       setError(err.message);
     } finally {
       setIsLoading(false);
@@ -67,6 +87,11 @@ export const ProductProvider: React.FC<{ children: React.ReactNode }> = ({ child
             descriptionAr: c.descriptionAr || c.description || ''
           }));
           setCategories(mapped);
+          try {
+            localStorage.setItem(CATEGORIES_CACHE_KEY, JSON.stringify(mapped));
+          } catch {
+            // Ignore quota errors
+          }
         }
       }
     } catch (err) {
