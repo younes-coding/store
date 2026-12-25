@@ -69,9 +69,9 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   return (
     <div className="fashion-home space-y-24 pb-20">
-      {/* Hero Section: Text & Frosted Cards Over Full-Bleed Modern Luxury Boutique */}
-      <section className="relative min-h-[85vh] lg:min-h-[92vh] flex items-center justify-center pt-28 sm:pt-36 pb-12 sm:pb-16 overflow-hidden bg-brand-50">
-        {/* Full-Bleed Boutique Background Image */}
+      {/* Hero Section: Text & Frosted Cards Over Full-Bleed Tailored Menswear Photography */}
+      <section className="relative min-h-[85vh] lg:min-h-[92vh] flex items-center justify-center pt-28 sm:pt-36 pb-12 sm:pb-16 overflow-hidden bg-[#181815]">
+        {/* Full-Bleed Luxury Tailoring Background Image */}
         <div className="absolute inset-0 pointer-events-none">
           <img
             src={heroImageSrc}
@@ -81,9 +81,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             decoding="async"
             className="w-full h-full object-cover object-center"
           />
-          {/* Luminous Cream Overlay for High Typography Contrast */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#FAF8F5]/80 via-[#FAF8F5]/55 to-[#FAF8F5]/92" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(250,248,245,0.88)_0%,rgba(250,248,245,0.42)_60%,rgba(250,248,245,0.72)_100%)]" />
+          <div className="hero-luxury-scrim absolute inset-0" />
         </div>
 
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center space-y-6 sm:space-y-8">

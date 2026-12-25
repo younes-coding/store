@@ -92,13 +92,12 @@ body { background: var(--paper); color: var(--ink); }
   min-height: 76vh;
   padding-top: 10rem;
   padding-bottom: 3rem;
-  background: #ddd8cc;
+  background: #181815;
 }
-.fashion-home > section:first-child > div:first-child img { object-position: center 42%; }
-.fashion-home > section:first-child > div:first-child > div {
-  background: linear-gradient(90deg, rgba(24,24,21,.55), rgba(24,24,21,.12) 65%, rgba(24,24,21,.26));
+.fashion-home > section:first-child > div:first-child img { object-position: center center; opacity: 1; }
+.fashion-home > section:first-child > div:first-child > div.hero-luxury-scrim {
+  background: linear-gradient(180deg, rgba(16, 16, 14, 0.48) 0%, rgba(16, 16, 14, 0.36) 50%, rgba(16, 16, 14, 0.56) 100%);
 }
-.fashion-home > section:first-child > div:first-child > div + div { display:none; }
 .fashion-home > section:first-child h1 { color:#fff; font-size:clamp(2.7rem,6vw,5.5rem); text-shadow:0 2px 24px #0005; }
 .fashion-home > section:first-child h1 span { color:#e5d7bb; }
 .fashion-home > section:first-child p { color:#f2eee7; }
