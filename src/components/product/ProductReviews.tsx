@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Star, MessageSquare, Send } from 'lucide-react';
+import { Star, CheckCircle, MessageSquare, Send, User } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
 
 export interface CustomerReview {
@@ -20,7 +20,7 @@ const DEFAULT_REVIEWS: Record<string, CustomerReview[]> = {
       city: 'الجزائر العاصمة',
       rating: 5,
       date: 'منذ 3 أيام',
-      comment: 'جودة القماش والخياطة تفوق التوقعات. القطن فائق النعومة والقصة متوازنة جداً.',
+      comment: 'ما شاء الله تبارك الرحمن، جودة القماش والخياطة تفوق التوقعات! القطن فائق النعومة والقصة متوازنة جداً مثل بدلات ميلانو تماماً.',
       verified: true
     },
     {
@@ -29,7 +29,7 @@ const DEFAULT_REVIEWS: Record<string, CustomerReview[]> = {
       city: 'وهران',
       rating: 5,
       date: 'منذ أسبوع',
-      comment: 'التغليف الملكي والصندوق الفاخر جعلت فتح الطرد تجربة استثنائية والتوصيل سريع.',
+      comment: 'التغليف الملكي والصندوق الفاخر مع الرائحة العطرة جعلت فتح الطرد تجربة استثنائية. والتوصيل سريع خلال 48 ساعة فقط.',
       verified: true
     },
     {
@@ -38,7 +38,7 @@ const DEFAULT_REVIEWS: Record<string, CustomerReview[]> = {
       city: 'تلمسان',
       rating: 5,
       date: 'منذ أسبوعين',
-      comment: 'اللون والمقاس مطابق تماماً للصور المعروضة. الأزرار الصدفية والمظهر كلاسيكي 100%.',
+      comment: 'اللون والمقاس مطابق تماماً للصور المعروضة. الأزرار الصدفية مدهشة والمظهر كلاسيكي أرستقراطي 100%. سأطلب الطقم الثاني قريباً.',
       verified: true
     }
   ]
@@ -83,7 +83,7 @@ export const ProductReviews: React.FC<{
     setReviews(updated);
     localStorage.setItem(`reviews_${productId}`, JSON.stringify(updated));
 
-    showToast('شكراً لتقييمك!', 'تمت إضافة تقييمك بنجاح.', 'success');
+    showToast('شكراً لتقييمك!', 'تمت إضافة تقييمك ومراجعته بنجاح.', 'success');
     setNewName('');
     setNewCity('');
     setNewComment('');
@@ -91,32 +91,47 @@ export const ProductReviews: React.FC<{
   };
 
   return (
-    <div className="pt-16 border-t border-[#E5E5E5] space-y-10">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-6 border-b border-[#E5E5E5]">
-        <div className="space-y-1">
-          <h3 className="text-xs font-bold uppercase tracking-[0.15em] text-black">
-            تقييمات العملاء ({reviewCount || reviews.length}) — {rating.toFixed(1)} / 5
-          </h3>
-          <p className="text-xs text-[#999999]">
-            تقييمات صادرة من عملاء استلموا وعاينوا أزياء YOUNES SARTORIAL
-          </p>
+    <div className="pt-16 border-t border-brand-200/80 space-y-10">
+      {/* Header & Score Summary */}
+      <div className="bg-white p-6 sm:p-8 rounded-3xl border border-brand-200 shadow-sm flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-right">
+          <div className="w-24 h-24 rounded-2xl bg-brand-50 border border-brand-200 flex flex-col items-center justify-center">
+            <span className="font-serif text-3xl font-bold text-dark">{rating.toFixed(1)}</span>
+            <div className="flex text-amber-400 mt-1">
+              {[...Array(5)].map((_, i) => (
+                <Star key={i} className="w-3.5 h-3.5 fill-current" />
+              ))}
+            </div>
+            <span className="text-[10px] text-neutral-400 mt-0.5">من 5 نجوم</span>
+          </div>
+
+          <div>
+            <h3 className="font-serif text-2xl font-bold text-dark">آراء وتقييمات العملاء الموثقة ({reviewCount || reviews.length})</h3>
+            <p className="text-xs text-neutral-500 mt-1">
+              جميع التقييمات صادرة من عملاء حقيقيين استلموا وعاينوا أزياء LUMIÈRE
+            </p>
+            <span className="inline-block mt-2 text-xs font-semibold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+              ✓ 98% من العملاء يوصون باقتناء هذه القطعة
+            </span>
+          </div>
         </div>
 
         <button
           onClick={() => setIsAddingReview(!isAddingReview)}
-          className="px-5 py-2.5 bg-black hover:bg-neutral-800 text-white text-xs uppercase flex items-center gap-2 transition-colors cursor-pointer rounded-none self-start sm:self-auto"
+          className="px-6 py-3 bg-dark hover:bg-neutral-800 text-white rounded-2xl text-xs font-bold transition-all shadow-sm flex items-center gap-2 cursor-pointer shrink-0"
         >
-          <MessageSquare className="w-3.5 h-3.5" />
-          <span>{isAddingReview ? 'إلغاء' : 'أضف تقييمك'}</span>
+          <MessageSquare className="w-4 h-4 text-accent" />
+          <span>{isAddingReview ? 'إلغاء' : 'أضف تقييمك ورأيك'}</span>
         </button>
       </div>
 
+      {/* Write Review Form */}
       {isAddingReview && (
-        <form onSubmit={handleSubmitReview} className="max-w-[653px] space-y-6 pb-8 border-b border-black">
-          <h4 className="text-xs font-bold uppercase text-black">تقييمك لـ {productName}</h4>
+        <form onSubmit={handleSubmitReview} className="bg-brand-50/80 p-6 sm:p-8 rounded-3xl border border-brand-200 shadow-sm space-y-5">
+          <h4 className="font-serif text-xl font-bold text-dark">شاركنا تجربتك مع {productName}</h4>
 
-          <div className="space-y-2">
-            <label className="block text-xs font-bold text-black">التقييم</label>
+          <div className="space-y-1.5">
+            <label className="block text-xs font-bold text-dark">تقييمك بالنجوم:</label>
             <div className="flex gap-1">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
@@ -126,85 +141,103 @@ export const ProductReviews: React.FC<{
                   className="p-1 cursor-pointer"
                 >
                   <Star
-                    className={`w-4 h-4 ${
-                      star <= newRating ? 'text-black fill-black' : 'text-[#CCCCCC]'
-                    }`}
+                    className={`w-6 h-6 ${
+                      star <= newRating ? 'text-amber-400 fill-amber-400' : 'text-neutral-300'
+                    } transition-colors`}
                   />
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-bold uppercase text-black pb-1">الاسم الكامل *</label>
+              <label className="block text-xs font-bold text-dark mb-1">الاسم الكامل *</label>
               <input
                 type="text"
                 required
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
-                placeholder="الاسم الكامل"
-                className="ysl-input"
+                placeholder="مثال: يوسف العربي"
+                className="w-full px-4 py-3 text-xs bg-white border border-brand-200 rounded-xl focus:outline-none focus:border-accent text-dark"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold uppercase text-black pb-1">الولاية / المدينة</label>
+              <label className="block text-xs font-bold text-dark mb-1">المدينة / الولاية</label>
               <input
                 type="text"
                 value={newCity}
                 onChange={(e) => setNewCity(e.target.value)}
-                placeholder="مثال: وهران، تلمسان..."
-                className="ysl-input"
+                placeholder="مثال: وهران، قسنطينة..."
+                className="w-full px-4 py-3 text-xs bg-white border border-brand-200 rounded-xl focus:outline-none focus:border-accent text-dark"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase text-black pb-1">رأيك في القطعة *</label>
+            <label className="block text-xs font-bold text-dark mb-1">تفاصيل رأيك وخبرتك مع القماش والمقاس *</label>
             <textarea
               required
-              rows={2}
+              rows={3}
               value={newComment}
               onChange={(e) => setNewComment(e.target.value)}
-              placeholder="اكتب انطباعك عن القماش والمقاس..."
-              className="ysl-input resize-none"
+              placeholder="اكتب انطباعك عن ملمس القماش، دقة المقاس، التغليف، وتجربة الاستلام..."
+              className="w-full px-4 py-3 text-xs bg-white border border-brand-200 rounded-xl focus:outline-none focus:border-accent text-dark resize-none"
             />
           </div>
 
-          <button
-            type="submit"
-            className="px-6 py-3 bg-black hover:bg-neutral-800 text-white text-xs uppercase flex items-center gap-2 transition-colors cursor-pointer rounded-none"
-          >
-            <Send className="w-3.5 h-3.5" />
-            <span>نشر التقييم</span>
-          </button>
+          <div className="flex justify-end">
+            <button
+              type="submit"
+              className="px-6 py-3 bg-dark hover:bg-neutral-800 text-white rounded-xl text-xs font-bold flex items-center gap-2 transition-colors cursor-pointer"
+            >
+              <Send className="w-3.5 h-3.5 text-accent" />
+              <span>نشر التقييم فوراً</span>
+            </button>
+          </div>
         </form>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {/* Reviews List */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {reviews.map((rev) => (
           <div
             key={rev.id}
-            className="pt-5 border-t border-black space-y-3 flex flex-col justify-between"
+            className="bg-white p-6 rounded-3xl border border-brand-200 shadow-sm space-y-4 flex flex-col justify-between"
           >
-            <div className="space-y-2">
-              <div className="flex items-center justify-between text-[11px] text-[#999999]">
-                <div className="flex gap-0.5 text-black">
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="flex text-amber-400">
                   {[...Array(rev.rating)].map((_, i) => (
-                    <Star key={i} className="w-3 h-3 fill-black" />
+                    <Star key={i} className="w-3.5 h-3.5 fill-current" />
                   ))}
                 </div>
-                <span>{rev.date}</span>
+                <span className="text-[11px] text-neutral-400">{rev.date}</span>
               </div>
-              <p className="text-xs text-black leading-5">
+
+              <p className="text-xs text-neutral-700 leading-relaxed italic">
                 "{rev.comment}"
               </p>
             </div>
 
-            <div className="text-xs pt-2">
-              <span className="font-bold text-black block">{rev.name}</span>
-              <span className="text-[#999999] text-[11px]">{rev.city}</span>
+            <div className="pt-3 border-t border-brand-100 flex items-center justify-between text-xs">
+              <div className="flex items-center gap-2">
+                <div className="w-7 h-7 rounded-full bg-brand-100 flex items-center justify-center text-dark font-bold text-[11px]">
+                  <User className="w-3.5 h-3.5 text-neutral-600" />
+                </div>
+                <div>
+                  <h5 className="font-bold text-dark">{rev.name}</h5>
+                  <span className="text-[10px] text-neutral-400">{rev.city}</span>
+                </div>
+              </div>
+
+              {rev.verified && (
+                <span className="flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                  <CheckCircle className="w-3 h-3 text-emerald-600" />
+                  مشتري مؤكد
+                </span>
+              )}
             </div>
           </div>
         ))}

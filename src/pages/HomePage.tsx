@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { ArrowRight, Sparkles, ShieldCheck, Compass, Award } from 'lucide-react';
 import { AnimatedSection } from '../components/common/AnimatedSection';
 import { ProductCard } from '../components/product/ProductCard';
 import { TESTIMONIALS, getLocalizedProduct, getLocalizedCategory, type Product } from '../data/products';
@@ -62,136 +63,228 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   const heritageImg = homepageSettings?.heritageBannerImage || '/products/old-money-outfit-2.jpg';
   const heritageTag = homepageSettings?.heritageBannerTag || 'الفخامة الكلاسيكية والأصالة';
-  const heritageTitle = homepageSettings?.heritageBannerTitle || 'فخامة هادئة تُعبر عنك';
+  const heritageTitle = homepageSettings?.heritageBannerTitle || 'فخامة هادئة تُعبر عنك:';
   const heritageSubtitle = homepageSettings?.heritageBannerSubtitle || 'أناقة كلاسيكية لا تنتهي بمرور الزمن';
-  const heritageText =
-    homepageSettings?.heritageBannerText ||
-    'نختار لك أرقى الأقمشة الإيطالية والإنجليزية المصنوعة بحرفية يدوية استثنائية من صوف الميرينو والقطن المصري والكشمير المنغولي، لتمنحك إطلالة أرستقراطية متكاملة.';
+  const heritageText = homepageSettings?.heritageBannerText || 'نختار لك أرقى الأقمشة الإيطالية والإنجليزية المصنوعة بحرفية يدوية استثنائية من صوف الميرينو والقطن المصري والكشمير المنغولي، لتمنحك إطلالة أرستقراطية متكاملة تبرز حضورك الراقي في كل مناسبة.';
 
   return (
-    <div className="bg-white text-black pb-20 sm:pb-32">
-      {/* 1. Full-Bleed Boutique Campaign Hero (Text Over Photography — YSL Nav-Overlay Style) */}
-      <section className="relative min-h-[82vh] sm:min-h-[88vh] flex items-center justify-center pt-28 pb-16 overflow-hidden bg-black">
-        <img
-          src={heroImageSrc}
-          alt={t('heroBoutiqueTitle')}
-          className="absolute inset-0 w-full h-full object-cover object-center"
-        />
-        {/* Clean Architectural Scrim for Crisp White Typography Contrast */}
-        <div className="absolute inset-0 bg-black/50" />
+    <div className="fashion-home space-y-24 pb-20">
+      {/* Hero Section: Text & Frosted Cards Over Full-Bleed Modern Luxury Boutique */}
+      <section className="relative min-h-[85vh] lg:min-h-[92vh] flex items-center justify-center pt-28 sm:pt-36 pb-12 sm:pb-16 overflow-hidden bg-brand-50">
+        {/* Full-Bleed Boutique Background Image */}
+        <div className="absolute inset-0 pointer-events-none">
+          <img
+            src={heroImageSrc}
+            alt={t('heroBoutiqueTitle')}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="w-full h-full object-cover object-center"
+          />
+          {/* Luminous Cream Overlay for High Typography Contrast */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#FAF8F5]/80 via-[#FAF8F5]/55 to-[#FAF8F5]/92" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(250,248,245,0.88)_0%,rgba(250,248,245,0.42)_60%,rgba(250,248,245,0.72)_100%)]" />
+        </div>
 
-        <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-8 text-center text-white space-y-6">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="text-xs leading-4 font-bold uppercase tracking-[0.2em] text-white/90"
-          >
-            {heroSeasonTagText}
-          </motion.p>
-
-          <motion.h1
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full text-center space-y-6 sm:space-y-8">
+          {/* Top Ornamental Badge */}
+          <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.08 }}
-            className="text-2xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-[0.06em] leading-tight text-white"
+            transition={{ duration: 0.6 }}
+            className="inline-flex items-center justify-center gap-3 sm:gap-4"
+          >
+            <span className="hidden sm:block w-10 h-px bg-accent/70" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-brand-200/80 shadow-sm">
+              <Sparkles className="w-3.5 h-3.5 text-accent shrink-0" />
+              <span className="text-[11px] sm:text-xs font-bold text-brand-700">
+                {heroSeasonTagText}
+              </span>
+            </div>
+            <span className="hidden sm:block w-10 h-px bg-accent/70" />
+          </motion.div>
+
+          {/* Centered Main Headline */}
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.1 }}
+            className="font-serif text-3xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold text-dark tracking-tight leading-[1.2] sm:leading-[1.15]"
           >
             {heroTitleLine1Text}
-            <span className="block mt-2 font-normal text-white/90">{heroTitleLine2Text}</span>
+            <span className="block text-accent mt-1 sm:mt-2">{heroTitleLine2Text}</span>
           </motion.h1>
 
+          {/* Centered Subtitle */}
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.16 }}
-            className="text-xs sm:text-sm leading-6 text-white/85 max-w-xl mx-auto"
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="text-xs sm:text-base lg:text-lg text-neutral-700 max-w-2xl mx-auto leading-relaxed font-medium"
           >
             {heroDescText}
           </motion.p>
 
-          {/* Square-Cornered Monochrome Buttons */}
+          {/* Centered CTA Buttons */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.24 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2"
+            transition={{ duration: 0.7, delay: 0.3 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-1"
           >
             <button
               onClick={() => onNavigateToShop()}
-              className="w-full sm:w-auto px-7 py-3 bg-white text-black hover:bg-[#F8F7F5] text-xs leading-3 uppercase font-bold tracking-wider rounded-none transition-colors cursor-pointer"
+              className="w-full sm:w-auto px-7 sm:px-9 py-3.5 sm:py-4 bg-gradient-to-r from-accent to-brand-500 hover:from-accent-hover hover:to-brand-600 text-white rounded-full font-bold text-xs sm:text-sm tracking-wide flex items-center justify-center gap-2.5 shadow-luxury group transition-all duration-300 cursor-pointer"
             >
-              {t('heroCtaExplore')}
+              <span>{t('heroCtaExplore')}</span>
+              <ArrowRight className="w-4 h-4 group-hover:-translate-x-1 transition-transform rotate-180" />
             </button>
+
             <button
               onClick={() => onNavigateToShop('shirts')}
-              className="w-full sm:w-auto px-7 py-3 bg-black text-white border border-white hover:bg-neutral-900 text-xs leading-3 uppercase tracking-wider rounded-none transition-colors cursor-pointer"
+              className="w-full sm:w-auto px-7 sm:px-9 py-3.5 sm:py-4 bg-white/90 hover:bg-white text-dark border border-brand-300/80 rounded-full font-bold text-xs sm:text-sm tracking-wide transition-colors shadow-sm backdrop-blur-sm cursor-pointer"
             >
               {t('heroCtaClothing')}
             </button>
           </motion.div>
 
-          {/* Minimal Monochrome House Metrics Strip */}
-          <div className="pt-8 mt-4 border-t border-white/25 grid grid-cols-3 gap-4 max-w-lg mx-auto text-center">
-            <div>
-              <span className="block text-xs font-bold uppercase text-white">100%</span>
-              <span className="block text-[11px] text-white/75 mt-1">{t('heroStatFiber')}</span>
+          {/* Bottom 3 Frosted Highlight Cards */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5 pt-4 sm:pt-6 text-right"
+          >
+            <div className="flex items-start gap-3.5 p-4 sm:p-5 rounded-2xl bg-white/85 backdrop-blur-md border border-brand-200/80 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-brand-100/90 flex items-center justify-center text-accent shrink-0">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="font-serif text-sm sm:text-base font-bold text-dark">100% {t('heroStatFiber')}</h3>
+                <p className="text-[11px] sm:text-xs text-neutral-600 mt-0.5 leading-relaxed">
+                  {t('heroCardFiberDesc')}
+                </p>
+              </div>
             </div>
-            <div>
-              <span className="block text-xs font-bold uppercase text-white">4.9★</span>
-              <span className="block text-[11px] text-white/75 mt-1">{t('heroStatRating')}</span>
+
+            <div className="flex items-start gap-3.5 p-4 sm:p-5 rounded-2xl bg-white/85 backdrop-blur-md border border-brand-200/80 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-brand-100/90 flex items-center justify-center text-accent shrink-0">
+                <Award className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="font-serif text-sm sm:text-base font-bold text-dark">4.9★ {t('heroStatRating')}</h3>
+                <p className="text-[11px] sm:text-xs text-neutral-600 mt-0.5 leading-relaxed">
+                  {t('heroCardRatingDesc')}
+                </p>
+              </div>
             </div>
-            <div>
-              <span className="block text-xs font-bold uppercase text-white">تلمسان</span>
-              <span className="block text-[11px] text-white/75 mt-1">المقر الرئيسي</span>
+
+            <div className="flex items-start gap-3.5 p-4 sm:p-5 rounded-2xl bg-white/85 backdrop-blur-md border border-brand-200/80 shadow-sm">
+              <div className="w-10 h-10 rounded-xl bg-brand-100/90 flex items-center justify-center text-accent shrink-0">
+                <Compass className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="font-serif text-sm sm:text-base font-bold text-dark">{t('heroCardLocationTitle')}</h3>
+                <p className="text-[11px] sm:text-xs text-neutral-600 mt-0.5 leading-relaxed">
+                  {t('heroCardLocationDesc')}
+                </p>
+              </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* 2. Centered Editorial Campaign Feature (653px column, 4:5 portrait, YSL rhythm) */}
-      <AnimatedSection className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-24 sm:pt-[120px]">
-        <div className="text-center mb-8">
-          <h2 className="text-xs leading-4 font-bold uppercase tracking-[0.2em] text-black">
-            {t('categorySectionBadge')}
-          </h2>
+      {/* Category Showcase Section */}
+      <AnimatedSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="flex flex-col sm:flex-row items-center justify-between text-center sm:text-right gap-4">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-wider text-accent">{t('categorySectionBadge')}</span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-dark mt-1">
+              {t('categorySectionTitle')}
+            </h2>
+          </div>
+          <button
+            onClick={() => onNavigateToShop()}
+            className="text-xs font-bold uppercase tracking-wider text-dark hover:text-accent flex items-center gap-2 group transition-colors cursor-pointer"
+          >
+            <span>{t('categoryViewAll')}</span>
+            <ArrowRight className="w-4 h-4 group-hover:-translate-x-1 transition-transform rotate-180" />
+          </button>
         </div>
 
-        <div
-          onClick={() => onNavigateToShop()}
-          className="max-w-[653px] mx-auto cursor-pointer group text-center"
-        >
-          <div className="aspect-[4/5] w-full overflow-hidden bg-packshot rounded-none">
-            <img
-              src={heritageImg}
-              alt={heritageTitle}
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-700"
-            />
-          </div>
-          <div className="py-4 space-y-2">
-            <h3 className="text-xs leading-4 font-bold uppercase tracking-wider text-black">
-              {heritageTitle} — {heritageSubtitle}
-            </h3>
-            <span className="inline-block text-xs leading-4 uppercase text-black underline underline-offset-4 group-hover:opacity-60 transition-opacity">
-              {language === 'ar' ? 'اكتشف التشكيلة' : 'DISCOVER'}
-            </span>
-          </div>
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+          {dynamicCategories.map((catRaw) => {
+            const cat = getLocalizedCategory(catRaw, language);
+            const dynamicCategoryProduct = products.find(p => p.category === cat.id && p.images && p.images.length > 0);
+            const displayImage = cat.image || dynamicCategoryProduct?.images?.[0] || '';
+
+            return (
+              <motion.div
+                key={cat.id}
+                whileHover={{ y: -6 }}
+                transition={{ duration: 0.3 }}
+                onClick={() => onNavigateToShop(cat.id)}
+                className="group relative h-64 sm:h-96 rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-floating cursor-pointer border border-brand-200/60 bg-[#15191E]"
+              >
+                {displayImage ? (
+                  <img
+                    src={displayImage}
+                    alt={cat.label}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                  />
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center p-4 sm:p-6 text-center bg-gradient-to-b from-[#1E252D] to-[#12161A]">
+                    <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-2 sm:mb-3">
+                      <span className="font-serif text-xl sm:text-2xl font-bold text-accent">ي</span>
+                    </div>
+                    <span className="text-[11px] sm:text-xs text-accent font-bold">
+                      قسم كلاسيكي
+                    </span>
+                  </div>
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-dark/95 via-dark/40 to-transparent" />
+
+                <div className="absolute inset-0 p-3.5 sm:p-6 flex flex-col justify-between text-white text-right">
+                  <div className="flex justify-start">
+                    <span className="px-2.5 sm:px-3 py-0.5 sm:py-1 bg-white/20 backdrop-blur-md rounded-full text-[10px] sm:text-xs font-bold text-white">
+                      {products.filter(p => p.category === cat.id).length || cat.count} {t('itemsCount')}
+                    </span>
+                  </div>
+
+                  <div className="space-y-1 sm:space-y-2">
+                    <h3 className="font-serif text-base sm:text-2xl font-bold text-white group-hover:text-accent transition-colors">
+                      {cat.label}
+                    </h3>
+                    <p className="hidden sm:block text-xs text-neutral-300 font-normal line-clamp-2 leading-relaxed">
+                      {cat.description}
+                    </p>
+                    <div className="pt-1 sm:pt-2 flex items-center text-[11px] sm:text-xs font-bold text-accent gap-1.5 sm:gap-2 group-hover:-translate-x-1 transition-transform">
+                      <span>{language === 'ar' ? `استكشف التشكيلة` : `Explore`}</span>
+                      <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 rotate-180" />
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            );
+          })}
         </div>
       </AnimatedSection>
 
-      {/* 3. Three-Up Packshot Grid (max-w-[892px] centered, generous 68px desktop gutter) */}
-      <AnimatedSection className="max-w-[892px] mx-auto px-4 sm:px-8 pt-24 sm:pt-[120px]">
-        <div className="text-center mb-8 space-y-2">
-          <h2 className="text-xs leading-4 font-bold uppercase tracking-[0.2em] text-black">
+      {/* Featured / New Arrivals Section */}
+      <AnimatedSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
+        <div className="text-center space-y-2 sm:space-y-3">
+          <span className="text-xs font-bold uppercase tracking-wider text-accent">مختارات النخبة</span>
+          <h2 className="font-serif text-2xl sm:text-4xl font-bold text-dark">
             أحدث القطع والتشكيلات الواصلة
           </h2>
-          <p className="text-xs leading-5 text-[#999999] max-w-md mx-auto">
-            مختارات النخبة من البدلات، القمصان المحبوكة، الأحذية الإيطالية، والساعات الكلاسيكية.
+          <p className="text-xs sm:text-sm text-neutral-600 max-w-xl mx-auto px-2">
+            استكشف تشكيلتنا الفاخرة المنتقاة بعناية من البدلات المفصلة، أحذية اللوفر الجلدية، ساعات اليد الكلاسيكية، ونظارات التورتويس الإيطالية.
           </p>
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-8 sm:gap-x-10 lg:gap-x-[68px] lg:gap-y-10">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
           {featuredProducts.map((product: Product) => (
             <ProductCard
               key={product.id}
@@ -202,136 +295,131 @@ export const HomePage: React.FC<HomePageProps> = ({
           ))}
         </div>
 
-        <div className="text-center pt-10">
+        <div className="text-center pt-2 sm:pt-4">
           <button
             onClick={() => onNavigateToShop()}
-            className="px-6 py-3 bg-black hover:bg-neutral-800 text-white text-xs leading-3 uppercase tracking-wider rounded-none transition-colors cursor-pointer"
+            className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 bg-dark hover:bg-neutral-800 text-white rounded-full font-bold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2.5 sm:gap-3 shadow-luxury transition-all cursor-pointer"
           >
-            عرض جميع القطع ({products.length})
+            <span>تصفح كامل المعروضات ({products.length} قطعة فاخرة)</span>
+            <ArrowRight className="w-4 h-4 text-accent rotate-180" />
           </button>
         </div>
       </AnimatedSection>
 
-      {/* 4. Departments Editorial Grid */}
-      <AnimatedSection className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-24 sm:pt-[120px]">
-        <div className="text-center mb-8 space-y-2">
-          <h2 className="text-xs leading-4 font-bold uppercase tracking-[0.2em] text-black">
-            {t('categorySectionTitle')}
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-8 sm:gap-x-8 lg:gap-x-12">
-          {dynamicCategories.map((catRaw) => {
-            const cat = getLocalizedCategory(catRaw, language);
-            const dynamicCategoryProduct = products.find(p => p.category === cat.id && p.images && p.images.length > 0);
-            const displayImage = cat.image || dynamicCategoryProduct?.images?.[0] || '';
-
-            return (
-              <div
-                key={cat.id}
-                onClick={() => onNavigateToShop(cat.id)}
-                className="group cursor-pointer text-center rounded-none"
+      {/* Heritage Brand Highlight Banner */}
+      <AnimatedSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="relative rounded-2xl sm:rounded-[2.5rem] overflow-hidden bg-dark text-white shadow-2xl border border-neutral-800 grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div className="p-6 sm:p-12 lg:p-16 lg:col-span-7 space-y-4 sm:space-y-6 z-10 text-right">
+            <span className="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-accent/20 border border-accent/40 text-accent text-xs font-bold inline-block">
+              {heritageTag}
+            </span>
+            <h2 className="font-serif text-2xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
+              {heritageTitle} <br />
+              <span className="text-accent">{heritageSubtitle}</span>
+            </h2>
+            <p className="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed max-w-lg">
+              {heritageText}
+            </p>
+            <div className="pt-2">
+              <button
+                onClick={() => onNavigateToShop()}
+                className="w-full sm:w-auto px-6 sm:px-8 py-3.5 sm:py-4 bg-accent hover:bg-accent-hover text-dark font-bold rounded-full text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2 shadow-lg transition-colors cursor-pointer"
               >
-                <div className="aspect-[4/5] w-full overflow-hidden bg-packshot rounded-none">
-                  {displayImage ? (
-                    <img
-                      src={displayImage}
-                      alt={cat.label}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500"
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-packshot text-xs font-bold uppercase tracking-widest text-black">
-                      {cat.label}
-                    </div>
-                  )}
-                </div>
+                <span>استكشف التشكيلة الكاملة</span>
+                <ArrowRight className="w-4 h-4 rotate-180" />
+              </button>
+            </div>
+          </div>
 
-                <div className="py-4 space-y-1">
-                  <h3 className="text-xs leading-4 font-bold uppercase text-black">
-                    {cat.label}
-                  </h3>
-                  <span className="inline-block text-xs leading-4 text-[#999999] group-hover:text-black transition-colors">
-                    {language === 'ar' ? 'عرض' : 'VIEW'} ({products.filter(p => p.category === cat.id).length || cat.count})
-                  </span>
+          <div className="lg:col-span-5 h-64 sm:h-80 lg:h-full min-h-[240px] sm:min-h-[300px] relative bg-gradient-to-br from-[#1d2229] to-[#0d1013] flex items-center justify-center p-6 sm:p-8 text-center">
+            {heritageImg ? (
+              <>
+                <img
+                  src={heritageImg}
+                  loading="lazy"
+                  decoding="async"
+                  alt="تشكيلة متجر يونس سارتوريال"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-l from-dark via-dark/40 to-transparent" />
+              </>
+            ) : (
+              <div className="space-y-4">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-accent/50 mx-auto flex items-center justify-center bg-white/5">
+                  <span className="font-serif text-2xl sm:text-3xl font-bold text-accent">ي</span>
                 </div>
+                <h4 className="font-serif text-lg sm:text-xl font-bold text-white">يونس سارتوريال — المقر الرئيسي (تلمسان، الجزائر)</h4>
+                <p className="text-xs text-neutral-400 max-w-xs mx-auto">
+                  الفخامة الكلاسيكية الهادئة Old Money
+                </p>
               </div>
-            );
-          })}
+            )}
+          </div>
         </div>
       </AnimatedSection>
 
-      {/* 5. Maison Editorial Narrative (653px Centered Column) */}
-      <AnimatedSection className="max-w-[653px] mx-auto px-4 sm:px-8 pt-24 sm:pt-[120px] text-center space-y-6">
-        <span className="block text-xs leading-4 font-bold uppercase tracking-[0.2em] text-black">
-          {heritageTag}
-        </span>
-        <p className="text-xs sm:text-sm leading-6 text-black">
-          {heritageText}
-        </p>
-        <div>
-          <button
-            onClick={() => onNavigateToShop()}
-            className="px-6 py-3 bg-black hover:bg-neutral-800 text-white text-xs leading-3 uppercase tracking-wider rounded-none transition-colors cursor-pointer"
-          >
-            استكشف التشكيلة الكاملة
-          </button>
-        </div>
-      </AnimatedSection>
+      {/* Brand Values */}
+      <AnimatedSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 py-8 sm:py-12 px-6 sm:px-8 rounded-2xl sm:rounded-3xl bg-white border border-brand-200 shadow-sm text-center">
+          <div className="space-y-2 sm:space-y-3">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-brand-100 flex items-center justify-center mx-auto text-accent">
+              <Compass className="w-5 h-5 sm:w-6 sm:h-6" />
+            </div>
+            <h3 className="font-serif text-lg sm:text-xl font-bold text-dark">حياكة كلاسيكية إنجليزية رفيعة</h3>
+            <p className="text-xs text-neutral-500 leading-relaxed">
+              كل قطعة تتبع أدق معايير الأناقة الكلاسيكية بالأكتاف الطبيعية المريحة، والكسرات الأمامية المنسابة، والأزرار الطبيعية الفاخرة.
+            </p>
+          </div>
 
-      {/* 6. House Values & Client Echoes (Flat Hairline Columns) */}
-      <AnimatedSection className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-24 sm:pt-[120px]">
-        <div className="grid grid-cols-1 md:grid-cols-3 border-t border-b border-[#E5E5E5] divide-y md:divide-y-0 md:divide-x md:divide-x-reverse divide-[#E5E5E5] text-center">
-          <div className="py-10 px-6 space-y-2">
-            <h3 className="text-xs leading-4 font-bold uppercase tracking-wider text-black">
-              حياكة كلاسيكية رفيعة
-            </h3>
-            <p className="text-xs leading-5 text-[#666666]">
-              أكتاف طبيعية مريحة، كسرات أمامية متوازنة، وأزرار صدف طبيعي فاخرة.
+          <div className="space-y-2 sm:space-y-3">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-brand-100 flex items-center justify-center mx-auto text-accent">
+              <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6" />
+            </div>
+            <h3 className="font-serif text-lg sm:text-xl font-bold text-dark">أقمشة وألياف نبيلة نقية 100%</h3>
+            <p className="text-xs text-neutral-500 leading-relaxed">
+              منتقاة من أرقى معامل الصوف البكر الإيطالي، ومزارع الكشمير المنغولي النقي، وحقول القطن المصري جيزة 87 طويل التيلة.
             </p>
           </div>
-          <div className="py-10 px-6 space-y-2">
-            <h3 className="text-xs leading-4 font-bold uppercase tracking-wider text-black">
-              أقمشة وألياف نبيلة 100%
-            </h3>
-            <p className="text-xs leading-5 text-[#666666]">
-              صوف بكر إيطالي، كشمير منغولي نقي، وقطن مصري جيزة 87 طويل التيلة.
-            </p>
-          </div>
-          <div className="py-10 px-6 space-y-2">
-            <h3 className="text-xs leading-4 font-bold uppercase tracking-wider text-black">
-              توصيل سريع لـ 69 ولاية
-            </h3>
-            <p className="text-xs leading-5 text-[#666666]">
-              تغليف ملكي فاخر مع إمكانية المعاينة قبل الدفع عند الاستلام.
+
+          <div className="space-y-2 sm:space-y-3">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-brand-100 flex items-center justify-center mx-auto text-accent">
+              <Award className="w-5 h-5 sm:w-6 sm:h-6" />
+            </div>
+            <h3 className="font-serif text-lg sm:text-xl font-bold text-dark">قطع تتوارثها الأجيال</h3>
+            <p className="text-xs text-neutral-500 leading-relaxed">
+              أزياء وتحف صُممت لتزداد عراقة وجمالاً مع مرور السنوات، محتفظة بأناقتها ووقارها عبر الأجيال.
             </p>
           </div>
         </div>
       </AnimatedSection>
 
-      {/* 7. Client Voices */}
-      <AnimatedSection className="max-w-[892px] mx-auto px-4 sm:px-8 pt-24 sm:pt-[120px] space-y-10">
-        <div className="text-center">
-          <h2 className="text-xs leading-4 font-bold uppercase tracking-[0.2em] text-black">
-            آراء عملاء YOUNES SARTORIAL
+      {/* Editorial Testimonials */}
+      <AnimatedSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-10">
+        <div className="text-center space-y-2">
+          <span className="text-xs font-bold uppercase tracking-wider text-accent">آراء وتجارب النخبة</span>
+          <h2 className="font-serif text-2xl sm:text-4xl font-bold text-dark">
+            أصداء عملاء YOUNES SARTORIAL في الجزائر
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-8">
           {TESTIMONIALS.map((testimonial, idx) => (
             <div
               key={idx}
-              className="pt-6 border-t border-black flex flex-col justify-between space-y-4 text-right"
+              className="p-5 sm:p-8 rounded-2xl sm:rounded-3xl bg-brand-50 border border-brand-200 flex flex-col justify-between space-y-4 sm:space-y-6 shadow-sm text-right"
             >
-              <p className="text-xs leading-5 text-black">
+              <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
                 "{testimonial.quoteAr || testimonial.quote || testimonial.comment}"
               </p>
-              <div className="text-xs">
-                <span className="font-bold text-black block">
-                  {testimonial.author || testimonial.name}
-                </span>
-                <span className="text-[#999999] text-[11px]">{testimonial.location}</span>
+
+              <div className="flex items-center gap-3 sm:gap-4 pt-3 sm:pt-4 border-t border-brand-200">
+                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-dark text-accent flex items-center justify-center font-serif text-xs sm:text-sm font-bold border-2 border-accent shrink-0">
+                  {testimonial.author ? testimonial.author.charAt(0) : 'ي'}
+                </div>
+                <div>
+                  <h4 className="text-xs sm:text-sm font-bold text-dark">{testimonial.author || testimonial.name}</h4>
+                  <span className="text-[11px] sm:text-xs text-neutral-500">{testimonial.location}</span>
+                </div>
               </div>
             </div>
           ))}

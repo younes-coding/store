@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { ArrowRight, ShoppingBag } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { ArrowRight, ShoppingBag, CheckCircle, Truck } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
 import { useLanguage } from '../context/LanguageContext';
@@ -124,6 +125,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigateToShop, on
             wilayaShippingRates: data.data.wilayaShippingRates || {},
             wilayas: loadedWilayas
           });
+          // If the default wilaya is not in list, select first available
           if (loadedWilayas.length > 0) {
             setFormData(prev => {
               const exists = loadedWilayas.some((w: any) => w.name === prev.wilaya);
@@ -261,6 +263,7 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigateToShop, on
       console.warn('Backend order API not reachable, falling back to local storage:', err);
     }
 
+    // Fallback if backend is completely offline
     const generatedId = `${Math.floor(10 + Math.random() * 90)}`;
     try {
       localStorage.setItem('younes_last_order_id', generatedId);
@@ -280,7 +283,8 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigateToShop, on
   };
 
   return (
-    <div className="pt-28 sm:pt-32 pb-24 max-w-[1440px] mx-auto px-4 sm:px-8 bg-white text-right">
+    <div className="pt-28 pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* If Order Completed Show Success Confirmation Modal */}
       {completedOrder && (
         <OrderSuccessModal
           orderId={completedOrder.orderId}
@@ -305,44 +309,54 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigateToShop, on
       )}
 
       {/* Header */}
-      <div className="mb-12 text-center space-y-2 pb-6 border-b border-black max-w-[892px] mx-auto">
-        <button
-          onClick={onNavigateToShop}
-          className="text-xs uppercase text-[#999999] hover:text-black inline-flex items-center gap-1.5 mb-2 transition-colors cursor-pointer"
-        >
-          <ArrowRight className="w-3.5 h-3.5" /> العودة إلى المتجر
-        </button>
-        <h1 className="text-sm font-bold uppercase tracking-[0.2em] text-black">
-          إتمام الطلب والدفع عند الاستلام
-        </h1>
-        <p className="text-xs text-[#999999]">
-          * الحقول المطلوبة — لا يلزم إنشاء حساب مسبق
-        </p>
+      <div className="mb-8 flex items-center justify-between pb-6 border-b border-brand-200">
+        <div>
+          <button
+            onClick={onNavigateToShop}
+            className="text-xs font-semibold tracking-wider text-neutral-500 hover:text-dark flex items-center gap-2 mb-2 transition-colors cursor-pointer"
+          >
+            <ArrowRight className="w-4 h-4" /> العودة لحقيبة التسوق
+          </button>
+          <h1 className="font-serif text-3xl sm:text-4xl font-light text-dark">
+            إتمام الطلب والدفع
+          </h1>
+          <p className="text-xs text-neutral-500 mt-1">
+            لا يلزم إنشاء حساب مسبق. أدخل بيانات التوصيل مباشرة لتأكيد طلبك وتجهيزه.
+          </p>
+        </div>
       </div>
 
       {cart.length === 0 && !completedOrder ? (
-        <div className="text-center py-20 max-w-[653px] mx-auto border border-[#E5E5E5] p-8 space-y-4 rounded-none">
-          <ShoppingBag className="w-6 h-6 text-black mx-auto" />
-          <h3 className="text-xs font-bold uppercase tracking-wider text-black">حقيبة التسوق فارغة حالياً</h3>
+        <div className="text-center py-20 bg-white rounded-3xl border border-brand-200 p-8 space-y-4 shadow-sm">
+          <div className="w-16 h-16 bg-brand-100 rounded-full flex items-center justify-center mx-auto text-neutral-400">
+            <ShoppingBag className="w-8 h-8 text-brand-400" />
+          </div>
+          <h3 className="font-serif text-2xl text-dark">حقيبة التسوق فارغة حالياً</h3>
           <button
             onClick={onNavigateToShop}
-            className="px-6 py-3 bg-black text-white text-xs uppercase tracking-wider hover:bg-neutral-800 transition-colors cursor-pointer rounded-none"
+            className="px-6 py-3 bg-dark text-white rounded-full text-xs font-semibold uppercase tracking-widest hover:bg-neutral-800 transition-colors cursor-pointer"
           >
-            استعراض التشكيلات
+            استعراض التشكيلات الفاخرة
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="max-w-[1040px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          {/* Underline-only Form Column (YSL DESIGN.md 40px vertical rhythm) */}
-          <div className="lg:col-span-7 space-y-10">
-            <div className="space-y-8">
-              <h3 className="text-xs font-bold uppercase tracking-[0.15em] text-black pb-2 border-b border-black">
-                01 / بيانات العميل
-              </h3>
+        <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left Column: Delivery Form */}
+          <div className="lg:col-span-7 space-y-8">
+            {/* Step 1: Customer Contact Info */}
+            <div className="bg-white p-6 sm:p-8 rounded-3xl border border-brand-200 shadow-sm space-y-6">
+              <div className="flex items-center gap-3 pb-4 border-b border-brand-100">
+                <span className="w-7 h-7 rounded-full bg-dark text-white text-xs font-bold flex items-center justify-center">
+                  ١
+                </span>
+                <h3 className="font-serif text-xl font-medium text-dark">
+                  بيانات العميل والتواصل
+                </h3>
+              </div>
 
-              <div className="space-y-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold uppercase text-black pb-1">
+                  <label className="block text-xs font-bold text-dark mb-2">
                     الاسم الكامل *
                   </label>
                   <input
@@ -352,12 +366,12 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigateToShop, on
                     value={formData.fullName}
                     onChange={handleInputChange}
                     placeholder="مثال: يونس محمد"
-                    className="ysl-input text-base sm:text-xs"
+                    className="w-full px-4 py-3 text-base sm:text-xs bg-brand-50 border border-brand-200 rounded-xl focus:outline-none focus:border-accent text-dark font-medium"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold uppercase text-black pb-1">
+                  <label className="block text-xs font-bold text-dark mb-2">
                     رقم الهاتف الجوال *
                   </label>
                   <input
@@ -367,28 +381,34 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigateToShop, on
                     value={formData.phone}
                     onChange={handleInputChange}
                     placeholder="05 / 06 / 07 XX XX XX XX"
-                    className="ysl-input text-base sm:text-xs"
+                    className="w-full px-4 py-3 text-base sm:text-xs bg-brand-50 border border-brand-200 rounded-xl focus:outline-none focus:border-accent text-dark font-medium"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="space-y-8 pt-4">
-              <h3 className="text-xs font-bold uppercase tracking-[0.15em] text-black pb-2 border-b border-black">
-                02 / عنوان التوصيل
-              </h3>
+            {/* Step 2: Shipping Destination */}
+            <div className="bg-white p-5 sm:p-8 rounded-3xl border border-brand-200 shadow-sm space-y-6">
+              <div className="flex items-center gap-3 pb-4 border-b border-brand-100">
+                <span className="w-7 h-7 rounded-full bg-dark text-white text-xs font-bold flex items-center justify-center">
+                  ٢
+                </span>
+                <h3 className="font-serif text-xl font-medium text-dark">
+                  عنوان التوصيل
+                </h3>
+              </div>
 
-              <div className="space-y-8">
-                <div>
-                  <label className="block text-xs font-bold uppercase text-black pb-1">
-                    الولاية ({availableWilayas.length} ولاية) *
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-dark mb-2">
+                    الولاية ({availableWilayas.length} ولاية / منطقة) *
                   </label>
                   <select
                     name="wilaya"
                     required
                     value={formData.wilaya}
                     onChange={handleInputChange}
-                    className="ysl-input text-base sm:text-xs cursor-pointer"
+                    className="w-full px-4 py-3 text-base sm:text-xs bg-brand-50 border border-brand-200 rounded-xl focus:outline-none focus:border-accent text-dark font-semibold cursor-pointer max-h-48"
                   >
                     {availableWilayas.map((wilaya) => (
                       <option key={wilaya} value={wilaya}>
@@ -396,16 +416,25 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigateToShop, on
                       </option>
                     ))}
                   </select>
-                  <div className="mt-2 flex items-center justify-between text-xs text-[#666666]">
-                    <span>تكلفة التوصيل إلى {formData.wilaya.split('(')[0].trim()}</span>
-                    <span className="font-bold text-black">
-                      {wilayaShippingCost === 0 ? 'توصيل مجاني' : formatPrice(wilayaShippingCost)}
+
+                  {/* Dynamic Shipping Badge based on selected Wilaya */}
+                  <div className="mt-2.5 p-3 rounded-xl bg-brand-100/70 border border-brand-200 flex items-center justify-between text-xs transition-all">
+                    <div className="flex items-center gap-2 text-dark font-medium">
+                      <Truck className="w-4 h-4 text-accent" />
+                      <span>تكلفة التوصيل إلى <strong>{formData.wilaya.split('(')[0].trim()}</strong>:</span>
+                    </div>
+                    <span className="font-bold text-dark">
+                      {wilayaShippingCost === 0 ? (
+                        <span className="text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full text-xs font-bold">توصيل مجاني</span>
+                      ) : (
+                        <span className="text-dark font-serif text-sm">{formatPrice(wilayaShippingCost)}</span>
+                      )}
                     </span>
                   </div>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-bold uppercase text-black pb-1">
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-dark mb-2">
                     البلدية / المدينة *
                   </label>
                   <input
@@ -414,13 +443,13 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigateToShop, on
                     required
                     value={formData.city}
                     onChange={handleInputChange}
-                    placeholder="مثال: تلمسان، المنصورة، شتوان..."
-                    className="ysl-input text-base sm:text-xs"
+                    placeholder="مثال: تلمسان، المنصورة، شتوان، ندرومة، الحناية..."
+                    className="w-full px-4 py-3 text-base sm:text-xs bg-brand-50 border border-brand-200 rounded-xl focus:outline-none focus:border-accent text-dark font-medium"
                   />
                 </div>
 
-                <div>
-                  <label className="block text-xs font-bold uppercase text-black pb-1">
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-dark mb-2">
                     اسم الشارع والحي ورقم المبنى *
                   </label>
                   <input
@@ -429,84 +458,98 @@ export const CheckoutPage: React.FC<CheckoutPageProps> = ({ onNavigateToShop, on
                     required
                     value={formData.address}
                     onChange={handleInputChange}
-                    placeholder="مثال: حي إمامة، شارع باستور، عمارة 5"
-                    className="ysl-input text-base sm:text-xs"
+                    placeholder="مثال: حي إمامة، شارع باستور، عمارة 5 شقة 12"
+                    className="w-full px-4 py-3 text-base sm:text-xs bg-brand-50 border border-brand-200 rounded-xl focus:outline-none focus:border-accent text-dark font-medium"
                   />
                 </div>
 
-                <div>
-                  <label className="block text-xs font-bold uppercase text-black pb-1">
-                    ملاحظات التوصيل والتغليف (اختياري)
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-bold text-dark mb-2">
+                    ملاحظات خاصة بالتوصيل والتغليف (اختياري)
                   </label>
                   <textarea
                     name="notes"
-                    rows={2}
+                    rows={3}
                     value={formData.notes}
                     onChange={handleInputChange}
-                    placeholder="توجيهات لمسؤول التوصيل أو طلب تغليف خاص..."
-                    className="ysl-input text-base sm:text-xs resize-none"
+                    placeholder="طلب تغليف هدايا ملكي، توجيهات لمسؤول التوصيل..."
+                    className="w-full px-4 py-3 text-base sm:text-xs bg-brand-50 border border-brand-200 rounded-xl focus:outline-none focus:border-accent text-dark font-medium resize-none"
                   />
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Minimalist Hairline Order Summary */}
-          <div className="lg:col-span-5 sticky top-32 bg-packshot p-6 sm:p-8 space-y-6 rounded-none">
-            <h3 className="text-xs font-bold uppercase tracking-[0.15em] text-black pb-3 border-b border-black">
-              ملخص الطلب ({cart.length})
-            </h3>
+          {/* Right Column: Order Summary Sidebar */}
+          <div className="lg:col-span-5 sticky top-32 space-y-6">
+            <div className="bg-white p-6 sm:p-8 rounded-3xl border border-brand-200 shadow-sm space-y-6">
+              <h3 className="font-serif text-2xl font-light text-dark pb-4 border-b border-brand-200">
+                ملخص الطلب
+              </h3>
 
-            <div className="space-y-4 max-h-72 overflow-y-auto pl-1">
-              {cart.map(item => (
-                <div key={item.id} className="flex gap-3 text-xs pb-3 border-b border-[#E5E5E5]">
-                  <img
-                    src={item.product.images[0]}
-                    alt={item.product.name}
-                    className="w-14 h-16 object-cover bg-white shrink-0 rounded-none"
-                  />
-                  <div className="flex-1 min-w-0">
-                    <h4 className="font-bold text-black truncate">{item.product.name}</h4>
-                    <p className="text-[#666666] mt-0.5">
-                      {item.selectedColor.nameAr || item.selectedColor.name} • {item.selectedSize}
-                    </p>
-                    <span className="text-[#999999]">الكمية: {item.quantity}</span>
+              {/* Items List */}
+              <div className="space-y-4 max-h-72 overflow-y-auto pl-1">
+                {cart.map(item => (
+                  <div key={item.id} className="flex gap-3 text-xs">
+                    <img
+                      src={item.product.images[0]}
+                      alt={item.product.name}
+                      className="w-14 h-16 object-cover rounded-xl shrink-0"
+                    />
+                    <div className="flex-1 min-w-0">
+                      <h4 className="font-semibold text-dark truncate">{item.product.name}</h4>
+                      <p className="text-neutral-500 mt-0.5">
+                        {item.selectedColor.nameAr || item.selectedColor.name} • المقاس: {item.selectedSize}
+                      </p>
+                      <span className="text-neutral-400">الكمية: {item.quantity}</span>
+                    </div>
+                    <span className="font-bold text-dark shrink-0 font-serif">
+                      {formatPrice(item.product.price * item.quantity)}
+                    </span>
                   </div>
-                  <span className="font-bold text-black shrink-0">
-                    {formatPrice(item.product.price * item.quantity)}
+                ))}
+              </div>
+
+              {/* Totals */}
+              <div className="space-y-2 text-xs text-neutral-600 pt-4 border-t border-brand-200">
+                <div className="flex justify-between">
+                  <span>المجموع الفرعي للأزياء</span>
+                  <span className="font-semibold text-dark font-serif">{formatPrice(subtotal)}</span>
+                </div>
+
+                <div className="flex justify-between items-center">
+                  <span>رسوم التوصيل ({formData.wilaya.split('(')[0].trim()})</span>
+                  <span className={`font-semibold ${wilayaShippingCost === 0 ? 'text-emerald-700 font-bold' : 'text-dark font-serif'}`}>
+                    {wilayaShippingCost === 0 ? 'توصيل مجاني' : formatPrice(wilayaShippingCost)}
                   </span>
                 </div>
-              ))}
+
+                <div className="flex justify-between text-base font-bold text-dark pt-3 border-t border-brand-200">
+                  <span>المبلغ الإجمالي المستحق</span>
+                  <span className="text-xl text-dark font-serif">{formatPrice(orderGrandTotal)}</span>
+                </div>
+              </div>
+
+              {/* Submit CTA */}
+              <motion.button
+                whileTap={{ scale: 0.98 }}
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full py-4 bg-dark hover:bg-neutral-800 disabled:bg-neutral-400 text-white rounded-xl font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-luxury transition-all cursor-pointer"
+              >
+                {isSubmitting ? (
+                  <span className="flex items-center gap-2">
+                    <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    جاري تأكيد وتجهيز الطلب...
+                  </span>
+                ) : (
+                  <>
+                    <CheckCircle className="w-4 h-4 text-accent" />
+                    <span>تأكيد وإرسال الطلب ({formatPrice(orderGrandTotal)})</span>
+                  </>
+                )}
+              </motion.button>
             </div>
-
-            <div className="space-y-2 text-xs text-black pt-2">
-              <div className="flex justify-between">
-                <span className="text-[#666666]">المجموع الفرعي</span>
-                <span>{formatPrice(subtotal)}</span>
-              </div>
-
-              <div className="flex justify-between">
-                <span className="text-[#666666]">رسوم التوصيل</span>
-                <span>{wilayaShippingCost === 0 ? 'مجاني' : formatPrice(wilayaShippingCost)}</span>
-              </div>
-
-              <div className="flex justify-between text-xs font-bold pt-4 border-t border-black">
-                <span className="uppercase">المبلغ الإجمالي</span>
-                <span>{formatPrice(orderGrandTotal)}</span>
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full py-3.5 px-5 bg-black hover:bg-neutral-800 disabled:bg-[#999999] text-white text-xs leading-3 uppercase tracking-wider transition-colors cursor-pointer rounded-none"
-            >
-              {isSubmitting ? 'جاري تأكيد الطلب...' : `تأكيد وإرسال الطلب — ${formatPrice(orderGrandTotal)}`}
-            </button>
-
-            <p className="text-[11px] text-[#666666] text-center">
-              الدفع نقداً عند الاستلام بعد معاينة القطع
-            </p>
           </div>
         </form>
       )}
