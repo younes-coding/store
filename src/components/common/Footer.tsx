@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, MessageCircle, Truck, RotateCcw, ShieldCheck, PhoneCall } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import { type ViewMode } from './Navbar';
 
 interface FooterProps {
@@ -14,160 +14,154 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenPolicy }) => {
   };
 
   return (
-    <footer className="bg-dark text-brand-100 pt-16 pb-12 border-t border-neutral-800 text-right">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Top Badges Row */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 pb-12 border-b border-neutral-800">
-          <button
-            onClick={() => onOpenPolicy('shipping')}
-            className="flex items-center gap-3 p-4 rounded-2xl bg-neutral-900/60 border border-neutral-800 hover:border-accent/40 transition-colors text-right cursor-pointer"
-          >
-            <Truck className="w-6 h-6 text-accent shrink-0" />
-            <div>
-              <h5 className="text-xs font-bold text-white">توصيل لـ 69 ولاية</h5>
-              <p className="text-[11px] text-neutral-400">معاينة قبل الدفع</p>
-            </div>
-          </button>
-
-          <button
-            onClick={() => onOpenPolicy('returns')}
-            className="flex items-center gap-3 p-4 rounded-2xl bg-neutral-900/60 border border-neutral-800 hover:border-accent/40 transition-colors text-right cursor-pointer"
-          >
-            <RotateCcw className="w-6 h-6 text-accent shrink-0" />
-            <div>
-              <h5 className="text-xs font-bold text-white">استبدال سهل</h5>
-              <p className="text-[11px] text-neutral-400">ضمان الرضا 100%</p>
-            </div>
-          </button>
-
-          <button
-            onClick={() => onOpenPolicy('authenticity')}
-            className="flex items-center gap-3 p-4 rounded-2xl bg-neutral-900/60 border border-neutral-800 hover:border-accent/40 transition-colors text-right cursor-pointer"
-          >
-            <ShieldCheck className="w-6 h-6 text-accent shrink-0" />
-            <div>
-              <h5 className="text-xs font-bold text-white">أقمشة نبيلة أصلية</h5>
-              <p className="text-[11px] text-neutral-400">كشمير وصوف مصري وإيطالي</p>
-            </div>
-          </button>
-
-          <button
-            onClick={() => onOpenPolicy('contact')}
-            className="flex items-center gap-3 p-4 rounded-2xl bg-neutral-900/60 border border-neutral-800 hover:border-accent/40 transition-colors text-right cursor-pointer"
-          >
-            <PhoneCall className="w-6 h-6 text-accent shrink-0" />
-            <div>
-              <h5 className="text-xs font-bold text-white">خدمة العملاء</h5>
-              <p className="text-[11px] text-neutral-400">0657533005</p>
-            </div>
-          </button>
-        </div>
-
-        {/* Main Footer Row */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
-          {/* Brand Col */}
-          <div className="lg:col-span-4 space-y-4">
-            <span className="font-serif text-2xl sm:text-3xl font-bold text-white tracking-[0.15em] uppercase block">
-              YOUNES SARTORIAL
-            </span>
-            <span className="text-xs tracking-[0.25em] text-accent font-bold uppercase block">
-              يونس سارتوريال — الفخامة الكلاسيكية الهادئة
-            </span>
-            <p className="text-xs text-neutral-400 leading-relaxed font-light">
-              وجهتكم الأولى للأناقة الأرستقراطية بنمط Old Money الهادئ. نبتكر قطعاً تدمج بين الأصالة الإيطالية والأقمشة النبيلة لتعكس مكانتكم وذوقكم الرفيع.
-            </p>
-            <div className="flex items-center gap-2 text-accent font-bold text-xs pt-1">
-              <MapPin className="w-4 h-4 text-accent shrink-0" />
-              <span>المقر الرئيسي: تلمسان، الجزائر</span>
-            </div>
-          </div>
-
-          {/* Quick Links */}
-          <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-xs font-bold text-white tracking-wider uppercase pb-2 border-b border-neutral-800">
-              أقسام المتجر
+    <footer className="bg-white text-black pt-16 sm:pt-24 pb-12 border-t border-[#E5E5E5] text-right">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 space-y-14">
+        {/* 4 Equal Architectural Columns (YSL DESIGN.md) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+          {/* Column 1: Shipping & Atelier */}
+          <div className="space-y-4">
+            <h4 className="text-xs leading-4 font-bold uppercase tracking-wider text-black">
+              الشحن والمقر الرئيسي
             </h4>
-            <ul className="space-y-2 text-xs text-neutral-400">
+            <ul className="space-y-2.5 text-xs leading-4 text-black">
               <li>
-                <button onClick={() => onNavigate('home')} className="hover:text-accent transition-colors cursor-pointer">
-                  الرئيسية
+                <button
+                  onClick={() => onOpenPolicy('shipping')}
+                  className="hover:opacity-60 transition-opacity cursor-pointer"
+                >
+                  التوصيل إلى الجزائر (69 ولاية) ‹
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('shop')} className="hover:text-accent transition-colors cursor-pointer">
-                  جميع التشكيلات
+                <button
+                  onClick={() => onOpenPolicy('shipping')}
+                  className="hover:opacity-60 transition-opacity cursor-pointer"
+                >
+                  المعاينة قبل الدفع عند الاستلام ‹
                 </button>
               </li>
               <li>
-                <button onClick={() => onNavigate('track')} className="hover:text-accent transition-colors cursor-pointer text-brand-200 font-semibold">
-                  تتبع مسار شحنتك
+                <button
+                  onClick={() => onOpenPolicy('contact')}
+                  className="hover:opacity-60 transition-opacity cursor-pointer"
+                >
+                  المقر الرئيسي: تلمسان، الجزائر ‹
                 </button>
               </li>
             </ul>
           </div>
 
-          {/* Customer Care & Policies */}
-          <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-xs font-bold text-white tracking-wider uppercase pb-2 border-b border-neutral-800">
+          {/* Column 2: Client Service */}
+          <div className="space-y-4">
+            <h4 className="text-xs leading-4 font-bold uppercase tracking-wider text-black">
               خدمة العملاء
             </h4>
-            <ul className="space-y-2 text-xs text-neutral-400">
+            <ul className="space-y-2.5 text-xs leading-4 text-black">
               <li>
-                <button onClick={() => onOpenPolicy('shipping')} className="hover:text-accent transition-colors cursor-pointer">
-                  الشحن لكافة الـ 69 ولاية
+                <button
+                  onClick={() => onNavigate('track')}
+                  className="hover:opacity-60 transition-opacity cursor-pointer"
+                >
+                  تتبع مسار شحنتك ‹
                 </button>
               </li>
               <li>
-                <button onClick={() => onOpenPolicy('returns')} className="hover:text-accent transition-colors cursor-pointer">
-                  سياسة الاستبدال والإرجاع
+                <button
+                  onClick={() => onOpenPolicy('returns')}
+                  className="hover:opacity-60 transition-opacity cursor-pointer"
+                >
+                  سياسة الاستبدال والإرجاع ‹
                 </button>
               </li>
               <li>
-                <button onClick={() => onOpenPolicy('authenticity')} className="hover:text-accent transition-colors cursor-pointer">
-                  ضمان الأصالة والجودة
+                <button
+                  onClick={() => onOpenPolicy('faq')}
+                  className="hover:opacity-60 transition-opacity cursor-pointer"
+                >
+                  الأسئلة الشائعة ‹
                 </button>
               </li>
               <li>
-                <button onClick={() => onOpenPolicy('faq')} className="hover:text-accent transition-colors cursor-pointer">
-                  الأسئلة الشائعة (FAQ)
-                </button>
-              </li>
-              <li>
-                <button onClick={() => onOpenPolicy('contact')} className="hover:text-accent transition-colors cursor-pointer">
-                  تواصل مع الكونسيرج
+                <button
+                  onClick={() => onOpenPolicy('contact')}
+                  className="hover:opacity-60 transition-opacity cursor-pointer"
+                >
+                  اتصل بالكونسيرج: 0657533005 ‹
                 </button>
               </li>
             </ul>
           </div>
 
-          {/* Direct Concierge Contact */}
-          <div className="lg:col-span-4 space-y-4">
-            <h4 className="text-xs font-bold text-white tracking-wider uppercase pb-2 border-b border-neutral-800">
-              خدمة الكونسيرج والتواصل المباشر
+          {/* Column 3: Collections & House */}
+          <div className="space-y-4">
+            <h4 className="text-xs leading-4 font-bold uppercase tracking-wider text-black">
+              الدار والتشكيلات
             </h4>
-            <p className="text-xs text-neutral-400 leading-relaxed font-light">
-              فريق خدمة العملاء متواجد لمساعدتكم في اختيار المقاسات الملائمة، وتأكيد الطلبات، وتقديم استشارات الأناقة الشخصية.
-            </p>
+            <ul className="space-y-2.5 text-xs leading-4 text-black">
+              <li>
+                <button
+                  onClick={() => onNavigate('home')}
+                  className="hover:opacity-60 transition-opacity cursor-pointer"
+                >
+                  الرئيسية ‹
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onNavigate('shop')}
+                  className="hover:opacity-60 transition-opacity cursor-pointer"
+                >
+                  جميع التشكيلات ‹
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => onOpenPolicy('authenticity')}
+                  className="hover:opacity-60 transition-opacity cursor-pointer"
+                >
+                  ضمان الأصالة والأقمشة النبيلة ‹
+                </button>
+              </li>
+            </ul>
+          </div>
 
-            {/* Direct WhatsApp Concierge Button */}
+          {/* Column 4: Direct Concierge */}
+          <div className="space-y-4">
+            <h4 className="text-xs leading-4 font-bold uppercase tracking-wider text-black">
+              خدمة الكونسيرج المباشرة
+            </h4>
+            <p className="text-xs leading-5 text-[#666666]">
+              فريق مستشاري الأناقة في خدمتك لاختيار المقاس المناسب وتأكيد الطلبات الفاخرة.
+            </p>
             <button
               onClick={handleWhatsAppChat}
-              className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-sm"
+              className="w-full py-2.5 px-5 bg-black hover:bg-neutral-800 text-white text-xs leading-3 uppercase flex items-center justify-center gap-2 transition-colors cursor-pointer rounded-none"
             >
-              <MessageCircle className="w-4 h-4" />
-              <span>محادثة فورية مع خدمة العملاء عبر WhatsApp</span>
+              <MessageCircle className="w-3.5 h-3.5" />
+              <span>محادثة عبر WHATSAPP</span>
             </button>
           </div>
         </div>
 
-        {/* Clean Bottom Copyright Bar */}
-        <div className="pt-8 border-t border-neutral-800 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 font-light gap-4">
-          <p>© {new Date().getFullYear()} YOUNES SARTORIAL (يونس سارتوريال للأزياء الكلاسيكية الفاخرة) — جميع الحقوق محفوظة.</p>
-          <div className="flex items-center gap-4 text-[11px]">
-            <button onClick={() => onOpenPolicy('returns')} className="hover:text-accent cursor-pointer">الخصوصية والشروط</button>
-            <span>•</span>
-            <button onClick={() => onOpenPolicy('shipping')} className="hover:text-accent cursor-pointer">التوصيل والدفع</button>
+        {/* Centered Brand Row & Copyright */}
+        <div className="pt-10 border-t border-[#E5E5E5] flex flex-col items-center text-center space-y-4">
+          <span className="text-sm font-bold tracking-[0.25em] uppercase text-black">
+            YOUNES SARTORIAL
+          </span>
+          <div className="flex flex-wrap items-center justify-center gap-6 text-xs text-black uppercase">
+            <button onClick={() => onOpenPolicy('shipping')} className="hover:opacity-60 cursor-pointer">
+              التوصيل والدفع
+            </button>
+            <button onClick={() => onOpenPolicy('returns')} className="hover:opacity-60 cursor-pointer">
+              الخصوصية والشروط
+            </button>
+            <button onClick={() => onOpenPolicy('authenticity')} className="hover:opacity-60 cursor-pointer">
+              الأصالة والجودة
+            </button>
           </div>
+          <p className="text-[11px] text-[#999999]">
+            © {new Date().getFullYear()} YOUNES SARTORIAL — جميع الحقوق محفوظة.
+          </p>
         </div>
       </div>
     </footer>

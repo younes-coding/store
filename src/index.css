@@ -3,148 +3,89 @@
 
 @layer base {
   html {
+    scroll-behavior: smooth;
     direction: rtl;
   }
-  
+
   body {
-    @apply bg-[#FAF8F5] text-[#1A1A1A] antialiased overflow-x-hidden;
-    font-family: 'Cairo', 'Tajawal', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    @apply bg-white text-black antialiased overflow-x-hidden;
+    font-family: 'Helvetica Neue', Helvetica, Arial, 'Tajawal', 'Cairo', sans-serif;
   }
 
   h1, h2, h3, h4, .font-serif {
-    font-family: 'Amiri', 'Cairo', serif;
+    font-family: 'Helvetica Neue', Helvetica, Arial, 'Cairo', 'Tajawal', sans-serif;
   }
 }
 
-/* Custom Scrollbar */
+/* Minimal Architectural Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 4px;
+  height: 4px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF8F5;
+  background: #FFFFFF;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D5BE9F;
-  border-radius: 3px;
+  background: #000000;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #BE9E75;
+  background: #333333;
 }
 
-/* Skeleton Loading Shimmer */
+/* Tonal Packshot Skeleton Shimmer */
 .skeleton-shimmer {
   background: linear-gradient(
     90deg,
-    #E8D9C5 0%,
-    #F4ECE1 50%,
-    #E8D9C5 100%
+    #F8F7F5 0%,
+    #EFECE8 50%,
+    #F8F7F5 100%
   );
   background-size: 200% 100%;
   animation: shimmer 1.8s infinite linear;
 }
 
-/* Glassmorphism helpers */
+/* Flat Architectural Surfaces (YSL DESIGN.md) */
 .glass-panel {
-  background: rgba(250, 248, 245, 0.9);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(229, 217, 197, 0.6);
+  background: #FFFFFF;
+  border-bottom: 1px solid #E5E5E5;
 }
 
 .glass-panel-dark {
-  background: rgba(18, 18, 18, 0.92);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.85);
 }
 
-/* Hide scrollbar for clean UI element slider */
+/* Underline-only Luxury Form Field */
+.ysl-input {
+  width: 100%;
+  background: #FFFFFF;
+  color: #000000;
+  border: 0;
+  border-bottom: 1px solid #000000;
+  border-radius: 0px;
+  padding: 12px 0px;
+  font-size: 12px;
+  line-height: 16px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.ysl-input::placeholder {
+  color: #999999;
+}
+
+.ysl-input:disabled {
+  color: #999999;
+  border-bottom-color: #CCCCCC;
+}
+
+/* Hide scrollbar for clean horizontal strips */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
-
-/* Quiet editorial styling for the storefront */
-:root {
-  --ink: #20201d;
-  --paper: #f7f5f0;
-  --line: #dedbd2;
-  --olive: #696b54;
-}
-
-body { background: var(--paper); color: var(--ink); }
-
-.editorial-navbar > div:first-child { background:#292a24; border-color:#45453e; }
-.editorial-navbar nav { background:rgba(247,245,240,.97); backdrop-filter:blur(8px); border-color:var(--line); box-shadow:none; }
-.editorial-navbar nav .rounded-full { border-radius:2px; }
-.editorial-navbar nav button { letter-spacing:0; }
-
-.fashion-home { gap: 6rem; }
-.fashion-home > section:first-child {
-  min-height: 76vh;
-  padding-top: 10rem;
-  padding-bottom: 3rem;
-  background: #ddd8cc;
-}
-.fashion-home > section:first-child > div:first-child img { object-position: center 42%; }
-.fashion-home > section:first-child > div:first-child > div {
-  background: linear-gradient(90deg, rgba(24,24,21,.55), rgba(24,24,21,.12) 65%, rgba(24,24,21,.26));
-}
-.fashion-home > section:first-child > div:first-child > div + div { display:none; }
-.fashion-home > section:first-child h1 { color:#fff; font-size:clamp(2.7rem,6vw,5.5rem); text-shadow:0 2px 24px #0005; }
-.fashion-home > section:first-child h1 span { color:#e5d7bb; }
-.fashion-home > section:first-child p { color:#f2eee7; }
-.fashion-home > section:first-child button { border-radius:2px; box-shadow:none; }
-.fashion-home > section:first-child button:first-child { background:#262720; }
-.fashion-home > section:first-child button:nth-child(2) { background:#f6f3ec; border-color:transparent; }
-.fashion-home > section:first-child .rounded-full { border-radius:2px; }
-.fashion-home > section:first-child .grid > div { border-radius:2px; background:rgba(30,30,26,.68); border-color:#ffffff35; box-shadow:none; }
-.fashion-home > section:not(:first-child) h2 { letter-spacing:-.025em; }
-.fashion-home > section:not(:first-child) [class*="rounded-3xl"] { border-radius:3px; }
-.fashion-home > section:not(:first-child) [class*="rounded-2xl"] { border-radius:3px; }
-
-.fashion-product { border:0; border-radius:0; background:transparent; box-shadow:none; }
-.fashion-product:hover { box-shadow:none; transform:translateY(-2px); }
-.fashion-product > div:first-child { background:#ece9e1; }
-.fashion-product > div:first-child img { transition:transform .7s ease; }
-.fashion-product > div:first-child img:hover { transform:scale(1.025); }
-.fashion-product > div:first-child .rounded-full { border-radius:2px; }
-.fashion-product > div:first-child button { border-radius:2px; }
-.fashion-product > div:last-child { padding:1rem 0; background:transparent; }
-.fashion-product > div:last-child h3 { font-family:'Cairo',sans-serif; font-size:.94rem; font-weight:600; }
-.fashion-product > div:last-child button { border-radius:2px; background:var(--ink); box-shadow:none; }
-.fashion-product > div:last-child .border-t { border-color:var(--line); }
-
-@media (max-width: 640px) {
-  .fashion-home { gap:4rem; }
-  .fashion-home > section:first-child { min-height:78vh; }
-  .fashion-product > div:last-child { padding:.65rem 0; }
-}
-
-/* Consistent finish across storefront controls and content surfaces. */
-:focus-visible { outline: 2px solid #81734f; outline-offset: 3px; }
-button, a { -webkit-tap-highlight-color: transparent; }
-.fashion-home > section:not(:first-child) { scroll-margin-top: 7rem; }
-.fashion-home > section:not(:first-child) > div:first-child h2 { line-height:1.25; }
-.fashion-home > section:not(:first-child) button { transition:color .18s ease, background-color .18s ease; }
-.fashion-product > div:last-child button { min-height:2.6rem; }
-.editorial-navbar nav .bg-dark { background:#262720; }
-.editorial-navbar nav .text-accent { color:#766b4d; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
-}
-
-@media (max-width: 768px) {
-  .backdrop-blur-sm, .backdrop-blur-md, .backdrop-blur-xl { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
-  .editorial-navbar nav { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
-  .fashion-product { content-visibility:auto; contain-intrinsic-size:auto 23rem; }
 }

@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useCallback, useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CheckCircle, AlertCircle, Info, X } from 'lucide-react';
+import { Check, AlertCircle, Info, X } from 'lucide-react';
 
 export type ToastType = 'success' | 'error' | 'info';
 
@@ -50,33 +50,27 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           {toasts.map(toast => (
             <motion.div
               key={toast.id}
-              initial={{ opacity: 0, y: 20, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 10, scale: 0.95 }}
-              transition={{ duration: 0.25 }}
-              className="pointer-events-auto flex items-start gap-3 p-4 rounded-xl bg-dark text-white shadow-floating border border-white/10"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 8 }}
+              transition={{ duration: 0.2 }}
+              className="pointer-events-auto flex items-start gap-3 p-4 bg-black text-white border border-white/20 rounded-none"
             >
-              {toast.type === 'success' && (
-                <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
-              )}
-              {toast.type === 'error' && (
-                <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
-              )}
-              {toast.type === 'info' && (
-                <Info className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-              )}
+              {toast.type === 'success' && <Check className="w-4 h-4 text-white shrink-0 mt-0.5" />}
+              {toast.type === 'error' && <AlertCircle className="w-4 h-4 text-white shrink-0 mt-0.5" />}
+              {toast.type === 'info' && <Info className="w-4 h-4 text-white shrink-0 mt-0.5" />}
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold tracking-wide text-white">{toast.title}</p>
+                <p className="text-xs font-bold uppercase text-white">{toast.title}</p>
                 {toast.description && (
-                  <p className="text-xs text-neutral-400 mt-0.5 leading-relaxed">{toast.description}</p>
+                  <p className="text-[11px] text-white/75 mt-0.5 leading-4">{toast.description}</p>
                 )}
               </div>
               <button
                 onClick={() => removeToast(toast.id)}
-                className="text-neutral-400 hover:text-white transition-colors p-0.5"
+                className="text-white/70 hover:text-white transition-colors p-0.5 cursor-pointer"
                 aria-label="Close notification"
               >
-                <X className="w-4 h-4" />
+                <X className="w-3.5 h-3.5" />
               </button>
             </motion.div>
           ))}

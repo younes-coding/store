@@ -1,12 +1,9 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Star,
   ShoppingBag,
   Heart,
   ChevronLeft,
-  Truck,
-  RotateCcw,
   Check,
   Share2,
   MessageCircle
@@ -42,7 +39,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
   const { formatPrice } = useCurrency();
 
   const [activeImageIndex, setActiveImageIndex] = useState(0);
-  const [selectedColor, setSelectedColor] = useState<ProductColor>(product.colors[0] || { name: 'افتراضي', hex: '#1A1A1A' });
+  const [selectedColor, setSelectedColor] = useState<ProductColor>(product.colors[0] || { name: 'افتراضي', hex: '#000000' });
   const [selectedSize, setSelectedSize] = useState<string>(product.sizes[0] || '48 (M)');
   const [quantity, setQuantity] = useState(1);
 
@@ -75,74 +72,65 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
   const { products } = useProducts();
 
-  // Find related products
   const relatedProducts = products.filter(p =>
     (product.relatedIds && product.relatedIds.includes(p.id)) || (p.category === product.category && p.id !== product.id)
   ).slice(0, 3);
 
   return (
-    <div className="pt-28 pb-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-right">
-
-      {/* Breadcrumb Navigation */}
-      <nav className="flex items-center gap-2 text-xs text-neutral-500 mb-8 overflow-x-auto whitespace-nowrap">
-        <button onClick={onNavigateToShop} className="hover:text-dark transition-colors font-bold cursor-pointer">
+    <div className="pt-28 sm:pt-32 pb-24 max-w-[1440px] mx-auto px-4 sm:px-8 text-right bg-white">
+      {/* Breadcrumb */}
+      <nav className="flex items-center gap-2 text-xs text-[#999999] mb-10 overflow-x-auto whitespace-nowrap uppercase">
+        <button onClick={onNavigateToShop} className="hover:text-black transition-colors cursor-pointer">
           الرئيسية
         </button>
-        <ChevronLeft className="w-3.5 h-3.5 text-neutral-400" />
-        <button
-          onClick={() => onNavigateToShop()}
-          className="hover:text-dark transition-colors font-bold cursor-pointer"
-        >
+        <ChevronLeft className="w-3.5 h-3.5" />
+        <button onClick={onNavigateToShop} className="hover:text-black transition-colors cursor-pointer">
           {product.categoryLabel}
         </button>
-        <ChevronLeft className="w-3.5 h-3.5 text-neutral-400" />
-        <span className="text-dark font-bold truncate">{product.name}</span>
+        <ChevronLeft className="w-3.5 h-3.5" />
+        <span className="text-black font-bold truncate">{product.name}</span>
       </nav>
 
       {/* Main Detail Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-24">
-        {/* Right Column in RTL: Image Gallery */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start mb-24">
+        {/* Image Gallery (4:5 on Packshot #F8F7F5, 0px radius) */}
         <div className="lg:col-span-7 space-y-4">
-          <div className="relative aspect-[3/4] w-full rounded-3xl overflow-hidden bg-brand-100/50 shadow-md border border-brand-200">
+          <div className="relative aspect-[4/5] w-full overflow-hidden bg-packshot rounded-none">
             {product.images && product.images.length > 0 && product.images[activeImageIndex] ? (
               <AnimatePresence mode="wait">
                 <motion.img
                   key={activeImageIndex}
-                  initial={{ opacity: 0, scale: 0.98 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0.4 }}
+                  animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.35 }}
+                  transition={{ duration: 0.25 }}
                   src={product.images[activeImageIndex]}
                   alt={product.name}
                   className="w-full h-full object-cover"
                 />
               </AnimatePresence>
             ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-brand-100/80 to-brand-50 p-8 text-center select-none">
-                <div className="w-24 h-24 rounded-full bg-white shadow-md border border-brand-200 flex items-center justify-center mb-4">
-                  <span className="font-serif text-3xl font-bold text-accent">L</span>
-                </div>
-                <h3 className="font-serif text-xl font-bold text-dark mb-2">{product.name}</h3>
-                <p className="text-xs text-neutral-500 max-w-sm">{product.subtitle}</p>
-                <div className="mt-4 px-4 py-2 rounded-full bg-white/90 border border-brand-200 shadow-sm text-xs text-accent font-bold">
-                  LUMIÈRE Sartorial
-                </div>
+              <div className="w-full h-full flex flex-col items-center justify-center bg-packshot p-8 text-center">
+                <span className="text-xs font-bold tracking-[0.25em] uppercase text-black">
+                  YOUNES SARTORIAL
+                </span>
+                <p className="text-xs text-[#999999] mt-2">{product.name}</p>
               </div>
             )}
 
-            {/* Share & Wishlist overlay buttons */}
+            {/* Minimal Square Controls */}
             <div className="absolute top-4 left-4 flex gap-2">
               <button
                 onClick={handleShare}
-                className="p-3 rounded-full bg-white/90 backdrop-blur-md text-dark hover:bg-dark hover:text-white transition-colors shadow-sm cursor-pointer"
+                className="p-2.5 bg-white text-black hover:bg-black hover:text-white transition-colors rounded-none cursor-pointer"
                 title="مشاركة الرابط"
               >
                 <Share2 className="w-4 h-4" />
               </button>
               <button
                 onClick={handleWishlistToggle}
-                className={`p-3 rounded-full backdrop-blur-md transition-colors shadow-sm cursor-pointer ${
-                  isLiked ? 'bg-rose-500 text-white' : 'bg-white/90 text-dark hover:bg-white hover:text-rose-500'
+                className={`p-2.5 transition-colors rounded-none cursor-pointer ${
+                  isLiked ? 'bg-black text-white' : 'bg-white text-black hover:bg-black hover:text-white'
                 }`}
                 title="حفظ في المفضلة"
               >
@@ -150,26 +138,21 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
               </button>
             </div>
 
-            {/* Live Stock Badge */}
             {product.stockCount <= 5 && (
-              <div className="absolute bottom-4 right-4 bg-dark/90 text-white backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold border border-amber-500/30 flex items-center gap-1.5 shadow-lg">
-                <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
-                <span>إصدار محدود — متبقي {product.stockCount} قطع فقط</span>
+              <div className="absolute bottom-4 right-4 bg-black text-white px-3 py-1.5 text-[11px] uppercase tracking-wider rounded-none">
+                متبقي {product.stockCount} قطع فقط
               </div>
             )}
           </div>
 
-          {/* Thumbnails Row */}
           {product.images && product.images.length > 1 && (
-            <div className="flex gap-4 overflow-x-auto pb-2">
+            <div className="flex gap-3 overflow-x-auto pb-2">
               {product.images.map((img, idx) => (
                 <button
                   key={idx}
                   onClick={() => setActiveImageIndex(idx)}
-                  className={`w-20 h-24 rounded-2xl overflow-hidden border-2 transition-all shrink-0 cursor-pointer ${
-                    activeImageIndex === idx
-                      ? 'border-accent ring-2 ring-accent/40 shadow-sm'
-                      : 'border-transparent opacity-70 hover:opacity-100'
+                  className={`w-20 h-24 overflow-hidden border transition-opacity shrink-0 cursor-pointer rounded-none bg-packshot ${
+                    activeImageIndex === idx ? 'border-black opacity-100' : 'border-transparent opacity-60 hover:opacity-100'
                   }`}
                 >
                   <img src={img} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
@@ -179,58 +162,50 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           )}
         </div>
 
-        {/* Left Column in RTL: Product Info & Purchase Form */}
+        {/* Product Information & Controls */}
         <div className="lg:col-span-5 space-y-6">
-          <div>
-            <div className="flex items-center justify-between text-xs text-neutral-500 mb-2">
-              <span className="font-bold text-accent text-sm tracking-wider">
-                {product.categoryLabel}
-              </span>
-              <div className="flex items-center gap-1.5 text-amber-500 font-bold">
-                <Star className="w-4 h-4 fill-amber-400" />
-                <span>{product.rating}</span>
-                <span className="text-neutral-400 font-normal">({product.reviewCount} تقييم حقيقي)</span>
-              </div>
-            </div>
-
-            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-dark leading-tight">
+          <div className="space-y-2 pb-6 border-b border-[#E5E5E5]">
+            <span className="text-xs uppercase tracking-wider text-[#999999] block">
+              {product.categoryLabel}
+            </span>
+            <h1 className="text-sm sm:text-base font-bold uppercase tracking-wider text-black">
               {product.name}
             </h1>
-            <p className="text-xs text-neutral-500 mt-1">{product.subtitle}</p>
+            <p className="text-xs text-[#666666]">{product.subtitle}</p>
 
-            <div className="flex items-baseline gap-3 mt-4 pt-4 border-t border-brand-200/80">
-              <span className="font-bold text-3xl text-dark font-serif">{formatPrice(product.price)}</span>
+            <div className="flex items-baseline gap-3 pt-2">
+              <span className="text-sm font-bold text-black">{formatPrice(product.price)}</span>
               {product.originalPrice && (
-                <span className="text-base text-neutral-400 line-through">
+                <span className="text-xs text-[#999999] line-through">
                   {formatPrice(product.originalPrice)}
                 </span>
               )}
             </div>
           </div>
 
-          <p className="text-xs text-neutral-700 leading-relaxed font-normal">
+          <p className="text-xs leading-6 text-black">
             {product.description}
           </p>
 
-          {/* Color Selection (Text-based buttons) */}
+          {/* Color Selector (packshot-inspired flat square buttons) */}
           <div className="space-y-2 pt-2">
-            <label className="block text-xs font-bold text-dark">
-              اللون المختار: <span className="text-accent font-bold">{selectedColor.nameAr || selectedColor.name}</span>
+            <label className="block text-xs font-bold uppercase text-black">
+              اللون: {selectedColor.nameAr || selectedColor.name}
             </label>
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-wrap gap-2">
               {product.colors.map(color => {
                 const isSelected = (selectedColor.nameAr && color.nameAr && selectedColor.nameAr === color.nameAr) || selectedColor.name === color.name;
                 return (
                   <button
                     key={color.nameAr || color.name}
                     onClick={() => setSelectedColor(color)}
-                    className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 cursor-pointer border ${
+                    className={`px-4 py-2 text-xs transition-colors flex items-center gap-1.5 cursor-pointer rounded-none border ${
                       isSelected
-                        ? 'bg-dark text-white border-dark ring-2 ring-accent/50 shadow-sm'
-                        : 'bg-white text-neutral-700 border-neutral-300 hover:border-dark hover:bg-brand-50'
+                        ? 'bg-black text-white border-black font-bold'
+                        : 'bg-packshot text-black border-transparent hover:border-black'
                     }`}
                   >
-                    {isSelected && <Check className="w-3.5 h-3.5 text-accent" />}
+                    {isSelected && <Check className="w-3 h-3" />}
                     <span>{color.nameAr || color.name}</span>
                   </button>
                 );
@@ -238,22 +213,20 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
             </div>
           </div>
 
-          {/* Size Selection */}
+          {/* Size Selector */}
           <div className="space-y-2 pt-2">
-            <div className="text-xs">
-              <label className="font-bold text-dark">
-                المقاس الإيطالي المعتمد
-              </label>
-            </div>
-            <div className="flex flex-wrap gap-2.5">
+            <label className="block text-xs font-bold uppercase text-black">
+              المقاس
+            </label>
+            <div className="flex flex-wrap gap-2">
               {product.sizes.map(size => (
                 <button
                   key={size}
                   onClick={() => setSelectedSize(size)}
-                  className={`px-4 py-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-4 py-2.5 text-xs transition-colors cursor-pointer rounded-none border ${
                     selectedSize === size
-                      ? 'bg-dark text-white shadow-md'
-                      : 'bg-brand-50 text-dark border border-brand-200 hover:border-dark'
+                      ? 'bg-black text-white border-black font-bold'
+                      : 'bg-packshot text-black border-transparent hover:border-black'
                   }`}
                 >
                   {size}
@@ -264,18 +237,18 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
           {/* Quantity & Actions */}
           <div className="space-y-3 pt-4">
-            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
-              <div className="flex items-center justify-between sm:justify-start border border-brand-200 rounded-xl bg-brand-50 px-3 py-1 sm:py-0">
+            <div className="flex flex-col sm:flex-row gap-3">
+              <div className="flex items-center justify-between sm:justify-start border border-black bg-white px-2 rounded-none">
                 <button
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="text-neutral-500 hover:text-dark p-2 font-bold cursor-pointer text-sm"
+                  className="text-black p-2.5 font-bold cursor-pointer text-xs"
                 >
                   -
                 </button>
-                <span className="w-8 text-center text-xs font-bold text-dark">{quantity}</span>
+                <span className="w-8 text-center text-xs font-bold text-black">{quantity}</span>
                 <button
                   onClick={() => setQuantity(quantity + 1)}
-                  className="text-neutral-500 hover:text-dark p-2 font-bold cursor-pointer text-sm"
+                  className="text-black p-2.5 font-bold cursor-pointer text-xs"
                 >
                   +
                 </button>
@@ -283,38 +256,56 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
 
               <button
                 onClick={handleAddToCart}
-                className="flex-1 py-3.5 sm:py-4 bg-dark hover:bg-neutral-800 text-white rounded-xl font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2.5 sm:gap-3 shadow-luxury transition-all group cursor-pointer"
+                className="flex-1 py-3.5 px-5 bg-black hover:bg-neutral-800 text-white text-xs leading-3 uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer rounded-none"
               >
-                <ShoppingBag className="w-4 h-4 text-accent group-hover:scale-110 transition-transform" />
-                <span>إضافة لحقيبة التسوق — {formatPrice(product.price * quantity)}</span>
+                <ShoppingBag className="w-3.5 h-3.5" />
+                <span>إضافة إلى الحقيبة — {formatPrice(product.price * quantity)}</span>
               </button>
             </div>
 
-            {/* Direct Instant WhatsApp Order Button */}
             <button
               onClick={handleWhatsAppQuickOrder}
-              className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer"
+              className="w-full py-3.5 px-5 bg-white hover:bg-packshot text-black border border-black text-xs leading-3 uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer rounded-none"
             >
-              <MessageCircle className="w-4 h-4" />
-              <span>طلب مباشر بنقرة واحدة عبر WhatsApp (دفع عند الاستلام)</span>
+              <MessageCircle className="w-3.5 h-3.5" />
+              <span>طلب مباشر عبر WHATSAPP (دفع عند الاستلام)</span>
             </button>
           </div>
 
-          {/* Trust value props */}
-          <div className="grid grid-cols-2 gap-2 sm:gap-3 py-4 border-y border-brand-200/80 text-[11px] sm:text-xs text-neutral-700 font-bold">
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <Truck className="w-4 h-4 text-accent shrink-0" />
-              <span>توصيل لـ 69 ولاية مع المعاينة</span>
+          {/* Craft & Fabric Details */}
+          {(product.details?.length > 0 || product.fabricCare?.length > 0) && (
+            <div className="pt-6 border-t border-[#E5E5E5] space-y-4 text-xs">
+              {product.fabricCare?.length > 0 && (
+                <div>
+                  <h4 className="font-bold uppercase text-black mb-1.5">الخامات والعناية</h4>
+                  <ul className="space-y-1 text-[#666666]">
+                    {product.fabricCare.map((item, idx) => (
+                      <li key={idx}>— {item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {product.details?.length > 0 && (
+                <div>
+                  <h4 className="font-bold uppercase text-black mb-1.5">التفاصيل</h4>
+                  <ul className="space-y-1 text-[#666666]">
+                    {product.details.map((item, idx) => (
+                      <li key={idx}>— {item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
-            <div className="flex items-center gap-1.5 sm:gap-2">
-              <RotateCcw className="w-4 h-4 text-accent shrink-0" />
-              <span>ضمان استبدال المقاس مجاناً</span>
-            </div>
+          )}
+
+          <div className="grid grid-cols-2 gap-4 py-4 border-y border-[#E5E5E5] text-xs text-black">
+            <span>توصيل لـ 69 ولاية مع المعاينة</span>
+            <span>استبدال المقاس مجاناً خلال 3 أيام</span>
           </div>
         </div>
       </div>
 
-      {/* Customer Reviews Section */}
+      {/* Reviews */}
       <ProductReviews
         productId={product.id}
         productName={product.name}
@@ -322,17 +313,16 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
         reviewCount={product.reviewCount}
       />
 
-      {/* Related Products Grid */}
+      {/* Related Products (Three-Up Packshot Grid) */}
       {relatedProducts.length > 0 && (
-        <div className="space-y-6 sm:space-y-8 pt-12 sm:pt-16 border-t border-brand-200 mt-12 sm:mt-16">
-          <div className="text-right">
-            <span className="text-xs font-bold uppercase tracking-wider text-accent">مختارات متناسقة</span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-dark">
-              قطع تكمل أناقتك الكلاسيكية
+        <div className="max-w-[892px] mx-auto space-y-8 pt-20 border-t border-[#E5E5E5] mt-20">
+          <div className="text-center">
+            <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-black">
+              قطع مكملة للإطلالة
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-8">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-4 gap-y-8 sm:gap-x-10 lg:gap-x-[68px]">
             {relatedProducts.map(rel => (
               <ProductCard
                 key={rel.id}
@@ -345,18 +335,15 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
         </div>
       )}
 
-      {/* Sticky Bottom Quick Add Bar for Mobile */}
-      <div className="fixed bottom-13 inset-x-0 z-30 lg:hidden bg-white/95 backdrop-blur-xl border-t border-brand-200/90 p-2.5 sm:p-3 shadow-[0_-4px_20px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3">
-        <div className="text-right pr-1">
-          <span className="text-[10px] text-neutral-400 block font-medium">السعر</span>
-          <span className="font-serif text-sm sm:text-base font-bold text-dark">{formatPrice(product.price * quantity)}</span>
-        </div>
+      {/* Sticky Bottom Quick Add Bar on Mobile */}
+      <div className="fixed bottom-13 inset-x-0 z-30 lg:hidden bg-white border-t border-black p-3 flex items-center justify-between gap-3">
+        <span className="text-xs font-bold text-black">{formatPrice(product.price * quantity)}</span>
         <button
           onClick={handleAddToCart}
-          className="flex-1 py-2.5 sm:py-3 bg-dark hover:bg-neutral-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 shadow-sm transition-all"
+          className="flex-1 py-3 px-4 bg-black text-white text-xs uppercase flex items-center justify-center gap-2 rounded-none"
         >
-          <ShoppingBag className="w-3.5 h-3.5 text-accent" />
-          <span>إضافة سريعة للحقيبة</span>
+          <ShoppingBag className="w-3.5 h-3.5" />
+          <span>إضافة للحقيبة</span>
         </button>
       </div>
     </div>
